@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LEX / L3X — Alex González Martos</title>
   <meta name="description" content="Espacio digital de Alex González Martos (Lex / L3x): informática, hardware, desarrollo web, 15 comunidades de Discord, edición audiovisual y proyectos personales." />
-  <meta name="theme-color" content="#07060b" />
+  <meta name="theme-color" content="#080808" />
   <link rel="canonical" href="https://l3xssj.github.io/" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
@@ -15,6 +15,8 @@
   <meta property="og:description" content="Informática, diseño web, 15 comunidades de Discord y creación audiovisual." />
   <meta property="og:url" content="https://l3xssj.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://l3xssj.github.io/assets/img/proyecto-web.jpg" />
+  <meta name="twitter:image" content="https://l3xssj.github.io/assets/img/proyecto-web.jpg" />
   <meta name="twitter:title" content="LEX / L3X — Alex González Martos" />
   <meta name="twitter:description" content="Informática, diseño web, 15 comunidades de Discord y creación audiovisual." />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alex González Martos","alternateName":["Lex","L3x"],"url":"https://l3xssj.github.io/","email":"contactol3x@gmail.com","sameAs":["https://github.com/L3xATM","https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/","https://instagram.com/l3xssj","https://x.com/l3xssj"]}</script>
@@ -83,11 +85,17 @@
             LEX / L3X · ALEX GONZÁLEZ MARTOS
             <span class="availability"><i></i> BCN · ES · En evolución constante</span>
           </p>
-          <h1 id="hero-title">Sistemas que responden.<br /><span class="accent-text">Espacios con carácter.</span></h1>
+          <h1 id="hero-title">LEX<span class="h1-slash">/</span><span class="accent-text">L3X</span><br />Sistemas que responden.<br /><span class="accent-text">Espacios con carácter.</span></h1>
+          <p class="hero-name">Alex González Martos — informática, web, comunidades y audiovisual</p>
           <p class="hero-text">
             Trabajo entre la informática de hardware, el desarrollo web, las comunidades de Discord y la creación audiovisual.
             Desmonto, optimizo, organizo y diseño para que cada proyecto funcione por dentro y tenga presencia propia por fuera.
           </p>
+          <ul class="hero-proof" aria-label="Ámbitos principales">
+            <li><strong>15</strong><span>Comunidades<br />de Discord</span></li>
+            <li><strong>SMR + AV</strong><span>Sistemas e<br />Imagen y Sonido</span></li>
+            <li><strong>WEB</strong><span>HTML · CSS · JS<br />GitHub Pages</span></li>
+          </ul>
           <div class="button-row">
             <a class="button button-dark" href="#proyectos">Explorar proyectos</a>
             <a class="button button-light" href="#comunidades">15 Comunidades Discord</a>
@@ -153,11 +161,13 @@
         </aside>
       </div>
 
+      <div class="hero-giant" aria-hidden="true">L<em>3</em>X</div>
       <a class="scroll-cue" href="#sobre-mi"><span>EXPLORAR ESPACIO</span><i aria-hidden="true"></i></a>
     </section>
 
     <!-- SIGNAL STRIP -->
     <div class="signal-strip" aria-hidden="true">
+      <!-- marquee -->
       <div class="signal-track">
         <div class="signal-item"><span>01</span><strong>Hardware &amp; Optimización PC</strong></div>
         <div class="signal-item"><span>02</span><strong>Web &amp; Proyectos Digitales</strong></div>
@@ -443,6 +453,11 @@
             <button type="button" class="filter-pill" data-filter="comunidad" aria-pressed="false">Comunidad &amp; Social (6)</button>
             <button type="button" class="filter-pill" data-filter="pendiente" aria-pressed="false">Sin verificar (1)</button>
           </div>
+          <label class="discord-search">
+            <span class="sr-only">Buscar una comunidad por nombre, canal o temática</span>
+            <input type="search" data-discord-search placeholder="Buscar comunidad, canal o temática…" autocomplete="off" />
+          </label>
+          <p class="discord-count" data-discord-count aria-live="polite">15 comunidades</p>
           <div class="view-switcher" role="group" aria-label="Modo de visualización">
             <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">Galería</button>
             <button type="button" class="view-btn" data-view="list" aria-pressed="false">Índice</button>
