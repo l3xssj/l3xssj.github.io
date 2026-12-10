@@ -74,7 +74,7 @@
       if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 860 && menu.classList.contains('is-open')) setMenu(false);
+      if (window.innerWidth > 1000 && menu.classList.contains('is-open')) setMenu(false);
     });
   }
 
@@ -83,7 +83,7 @@
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   const applyTheme = (mode) => {
     root.dataset.theme = mode;
-    if (metaTheme) metaTheme.content = mode === 'light' ? '#f5f3f9' : '#07060b';
+    if (metaTheme) metaTheme.content = mode === 'light' ? '#f5f3f9' : '#080808';
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', mode === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
     }
@@ -203,22 +203,43 @@
   const filterPills = $$('.filter-pill');
   const viewBtns = $$('.view-btn');
 
-  if (filterPills.length && discordCards.length) {
+  if (discordCards.length) {
+    let activeFilter = 'all';
+    const searchInput = document.querySelector('[data-discord-search]');
+    const countEl = document.querySelector('[data-discord-count]');
+    const norm = (v) => (v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const emptyEl = document.createElement('p');
+    emptyEl.className = 'discord-empty';
+    emptyEl.hidden = true;
+    emptyEl.textContent = 'Ninguna comunidad coincide con ese filtro y búsqueda. Prueba con otro término.';
+    if (discordGrid) discordGrid.append(emptyEl);
+    const applyDiscordFilter = () => {
+      const q = norm(searchInput ? searchInput.value.trim() : '');
+      let visible = 0;
+      discordCards.forEach(card => {
+        const cat = card.dataset.category || '';
+        const catOk = activeFilter === 'all' || cat === activeFilter;
+        const hay = norm([card.dataset.name, card.dataset.desc, card.dataset.channel, card.dataset.features, card.dataset.categoryLabel, card.textContent].join(' '));
+        const match = catOk && (!q || hay.includes(q));
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      emptyEl.hidden = visible !== 0;
+      if (countEl) countEl.textContent = visible === discordCards.length ? `${visible} comunidades` : `${visible} de ${discordCards.length} comunidades`;
+    };
     filterPills.forEach(pill => {
       pill.addEventListener('click', () => {
-        const filter = pill.dataset.filter || 'all';
+        activeFilter = pill.dataset.filter || 'all';
         filterPills.forEach(p => {
           const active = p === pill;
           p.classList.toggle('is-active', active);
           p.setAttribute('aria-pressed', String(active));
         });
-        discordCards.forEach(card => {
-          const cat = card.dataset.category || '';
-          const match = filter === 'all' || cat === filter;
-          card.hidden = !match;
-        });
+        applyDiscordFilter();
       });
     });
+    if (searchInput) searchInput.addEventListener('input', applyDiscordFilter);
+    applyDiscordFilter();
   }
 
   if (viewBtns.length && discordGrid) {
