@@ -4,6 +4,12 @@ Web personal de Alex González Martos («Lex») que fusiona su **currículum** (
 `l3xssj/l3xssj.github.io`) con el **catálogo de servicios LEX**. Next.js (App Router) + TypeScript,
 CSS propio (sin librerías de UI) y PostgreSQL con Drizzle para el formulario de solicitudes.
 
+## Estado del repositorio y despliegue
+
+La fuente rastreada que está publicada desde este repositorio es la web multipágina estática: `index.html`, las páginas HTML adicionales, `styles.css`, `script.js` y `assets/`. `.nojekyll`, `sitemap.xml` y `robots.txt` son propios del despliegue en GitHub Pages. No hay directorio `src/`, componentes de Next.js ni implementación API/Drizzle en el checkout actual; los ficheros de configuración y la documentación Next/PostgreSQL que aparecen en la raíz no describen la aplicación que hoy se está sirviendo. Por ello los cambios de interfaz mantienen el HTML estático y no activan una infraestructura de servidor imaginaria. La guía histórica de Next.js de más abajo debe tratarse como documentación heredada y no como instrucciones válidas para esta versión.
+
+La experiencia de formulario/contacto visible en el sitio está basada en enlaces de correo y acciones de contacto, no en un endpoint de solicitudes. No se afirma que un envío se haya guardado en una base de datos.
+
 ## Cómo actualizar la web (sin tocar componentes)
 
 Todo el contenido vive en `src/data/`. Edita solo estos archivos:
