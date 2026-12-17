@@ -124,7 +124,7 @@ function world(L3X) {
   let A = fit(art), S = fit(smear), cur = -1, view = 'world', vis = false, raf = 0, pulse = 0, heard = new Set(L3X.store.get('heard', []));
   const icons = DISCORD.map(d => { const i = new Image(); i.src = d.icon; return i; });
 
-  nav.innerHTML = TRACKS.map((tr, i) => `<button type="button" data-track="${i}" aria-label="${L(ui.track)} ${i + 1}, ${nameOf(tr)}">${String(i + 1).padStart(2, '0')}</button>`).join('');
+  nav.innerHTML = TRACKS.map((tr, i) => `<button type="button" data-track="${i}" aria-label="${String(i + 1).padStart(2, '0')} · ${L(ui.track)} ${i + 1}, ${nameOf(tr)}">${String(i + 1).padStart(2, '0')}</button>`).join('');
   const N = TRACKS.length;
   const idxFromScroll = () => { const r = sec.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, r.height - innerHeight)); return Math.min(N - 1, p * N | 0); };
   const scrollToTrack = i => { const top = sec.getBoundingClientRect().top + scrollY; const span = sec.offsetHeight - innerHeight; scrollTo({ top: top + span * (i + .5) / N, behavior: L3X.reduced ? 'auto' : 'smooth' }); };
@@ -143,7 +143,7 @@ function world(L3X) {
     let fs = Math.max(30, Math.min(128, avail / (nameOf(tr).length * .9))); tt.style.fontSize = fs + 'px';
     for (let k = 0; k < 8 && tt.scrollWidth > avail; k++) { fs *= avail / tt.scrollWidth * .98; tt.style.fontSize = fs + 'px'; }
     info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
-    sheet.innerHTML = `<div class="ws-card"><p class="mono">${L(ui.sheetT)} ${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}</p><h4>${nameOf(tr)}</h4><ol>${L(tr.sheet).map(x => `<li>${x}</li>`).join('')}</ol><a class="btn btn-primary btn-sm" href="${tr.to}" data-wgo>${L(ui.go)} →</a></div>`;
+    sheet.innerHTML = `<div class="ws-card"><p class="mono">${L(ui.sheetT)} ${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}</p><h3 class="ws-h">${nameOf(tr)}</h3><ol>${L(tr.sheet).map(x => `<li>${x}</li>`).join('')}</ol><a class="btn btn-primary btn-sm" href="${tr.to}" data-wgo>${L(ui.go)} →</a></div>`;
   }
   function setView(v) {
     view = v; sheet.hidden = v !== 'sheet'; sec.dataset.view = v;

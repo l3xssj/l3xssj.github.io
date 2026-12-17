@@ -70,11 +70,18 @@
     };
     navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'));
     $$('a', menu).forEach(link => link.addEventListener('click', () => setMenu(false)));
+    $$('.sub-toggle', menu).forEach(btn => btn.addEventListener('click', e => {
+      e.preventDefault();
+      const li = btn.parentElement, open = !li.classList.contains('is-open');
+      $$('.has-sub', menu).forEach(x => { x.classList.remove('is-open'); x.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false'); });
+      li.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open));
+    }));
+    document.addEventListener('click', e => { if (!e.target.closest('.has-sub')) $$('.has-sub.is-open', menu).forEach(x => { x.classList.remove('is-open'); x.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false'); }); });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
+      if (e.key === 'Escape') { const sub = $$('.has-sub.is-open', menu); if (sub.length) { sub.forEach(x => { x.classList.remove('is-open'); x.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false'); }); return; } if (menu.classList.contains('is-open')) setMenu(false); }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1000 && menu.classList.contains('is-open')) setMenu(false);
+      if (window.innerWidth > 1180 && menu.classList.contains('is-open')) setMenu(false);
     });
   }
 
