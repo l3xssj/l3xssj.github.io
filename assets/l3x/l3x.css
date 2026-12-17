@@ -1183,3 +1183,4 @@ main { position: relative; z-index: 1; }
   .fastlane span { flex-basis: 100%; }
 }
 @media print { .jr-item { opacity: 1; transform: none; } }
+.mw-page { margin: 26px 0 0; }

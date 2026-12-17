@@ -114,6 +114,8 @@ Object.assign(D.en, {
   'ct.t1': 'Shall we talk?', 'ct.t2': 'Work, a project or an idea.', 'ct.why': 'WHY ARE YOU WRITING?', 'ct.tip4': 'If it’s a job offer: the role, the company and the next steps.',
 });
 
+Object.assign(D.ca, { 'ft.dc': 'Comunitats', 'ft.world': 'El meu món', 'ft.creative': 'Creatiu', 'ft.journey': 'Trajectòria', 'ft.profile': 'Perfil professional', 'mw.page': 'Pàgina completa: el meu món digital ↗', 'cr.page': 'Veure la pàgina de projectes creatius ↗', 'jr.page': 'Veure la meva trajectòria completa ↗', 'dc.page': 'Les 14 en una pàgina ↗' });
+Object.assign(D.en, { 'ft.dc': 'Communities', 'ft.world': 'My world', 'ft.creative': 'Creative', 'ft.journey': 'Journey', 'ft.profile': 'Professional profile', 'mw.page': 'Full page: my digital world ↗', 'cr.page': 'See the creative projects page ↗', 'jr.page': 'See my full journey ↗', 'dc.page': 'All 14 on one page ↗' });
 let lang = document.documentElement.lang || 'es';
 const original = new Map();
 
