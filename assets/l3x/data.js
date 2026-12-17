@@ -14,7 +14,7 @@ export const LINKS = {
   instagram: 'https://instagram.com/l3xssj',
   telegram: 'https://t.me/l3xssj',
   tiktok: 'https://www.tiktok.com/@aaleeexxgonzalez',
-  x: 'https://twitter.com/L3x_25',
+  x: 'https://x.com/l3xssj',
   twitch: 'https://www.twitch.tv/l3xssj',
   lastfm: 'https://www.last.fm/user/L3xer_',
   cv: 'assets/cv/Alex-Gonzalez-CV-ES.pdf',
@@ -29,7 +29,7 @@ export const SOCIALS = [
   { id: 'telegram', label: 'Telegram', handle: '@l3xssj', url: LINKS.telegram },
   { id: 'tiktok', label: 'TikTok', handle: '@aaleeexxgonzalez', url: LINKS.tiktok },
   { id: 'twitch', label: 'Twitch', handle: 'l3xssj', url: LINKS.twitch },
-  { id: 'x', label: 'X', handle: '@L3x_25', url: LINKS.x },
+  { id: 'x', label: 'X', handle: '@l3xssj', url: LINKS.x },
   { id: 'lastfm', label: 'Last.fm', handle: 'L3xer_', url: LINKS.lastfm },
 ];
 
