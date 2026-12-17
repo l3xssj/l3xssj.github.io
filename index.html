@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LEX / L3X — The Digital Universe · Alex González Martos</title>
-  <meta name="description" content="El universo digital de Alex González Martos (Lex / L3X): informática y hardware, desarrollo web, 15 comunidades de Discord y creación audiovisual. Explora L3X OS, la terminal, el arcade y los secretos." />
+  <meta name="description" content="El universo digital de Alex González Martos (Lex / L3X): informática y hardware, desarrollo web, 14 comunidades de Discord y creación audiovisual. Explora L3X OS, la terminal, el arcade y los secretos." />
   <meta name="theme-color" content="#050507" />
   <link rel="canonical" href="https://l3xssj.github.io/" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -15,12 +15,12 @@
   <meta property="og:site_name" content="LEX / L3X" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="LEX / L3X — The Digital Universe" />
-  <meta property="og:description" content="No es un portfolio. Es un universo: L3X OS, terminal, arcade, mapa navegable, 15 comunidades de Discord y secretos." />
+  <meta property="og:description" content="No es un portfolio. Es un universo: L3X OS, terminal, arcade, mapa navegable, 14 comunidades de Discord y secretos." />
   <meta property="og:url" content="https://l3xssj.github.io/" />
   <meta property="og:image" content="https://l3xssj.github.io/assets/img/proyecto-web.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LEX / L3X — The Digital Universe" />
-  <meta name="twitter:description" content="Informática, web, 15 comunidades de Discord y audiovisual. Explora L3X OS, la terminal y el arcade." />
+  <meta name="twitter:description" content="Informática, web, 14 comunidades de Discord y audiovisual. Explora L3X OS, la terminal y el arcade." />
   <meta name="twitter:image" content="https://l3xssj.github.io/assets/img/proyecto-web.jpg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alex González Martos","alternateName":["Lex","L3X"],"url":"https://l3xssj.github.io/","email":"contactol3x@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://github.com/l3xssj","https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/","https://instagram.com/l3xssj","https://x.com/l3xssj","https://t.me/l3xssj"]}</script>
   <script>
@@ -94,6 +94,7 @@
   <!-- ═══════════ DOCK — navegación por capítulos ═══════════ -->
   <nav class="dock" id="dock" aria-label="Capítulos">
     <a href="#entrada" data-ch="0" data-tip="00 Entry"><span>00</span><b data-i18n="nav.entry">Entrada</b></a>
+    <a href="#mundo" class="dock-world" data-tip="L3X WORLD"><span>W</span><b>World</b></a>
     <a href="#identidad" data-ch="1" data-tip="01 Identity"><span>01</span><b data-i18n="nav.identity">Identidad</b></a>
     <a href="#universo" data-ch="2" data-tip="02 Universe"><span>02</span><b data-i18n="nav.universe">Universo</b></a>
     <a href="#laboratorio" data-ch="3" data-tip="03 Creation"><span>03</span><b data-i18n="nav.lab">Proyectos</b></a>
@@ -110,7 +111,7 @@
   <aside class="telemetry" aria-label="Telemetría local de la sesión" id="telemetry">
     <div><span>SESSION</span><b id="tm-time">00:00</b></div>
     <div><span>CHAPTERS</span><b id="tm-ch">1/9</b></div>
-    <div><span>DISCOVERIES</span><b id="tm-disc">00/12</b></div>
+    <div><span>DISCOVERIES</span><b id="tm-disc">00/14</b></div>
   </aside>
 
   <main id="contenido">
@@ -137,13 +138,49 @@
       </div>
 
       <ul class="hero-chips mono" aria-label="Datos clave">
-        <li style="--x:68%;--y:16%"><b>15</b> <span data-i18n="chip.discord">comunidades Discord</span></li>
+        <li style="--x:68%;--y:16%"><b>14</b> <span data-i18n="chip.discord">comunidades Discord</span></li>
         <li style="--x:82%;--y:46%"><b>SMR + AV</b> <span data-i18n="chip.study">sistemas · imagen y sonido</span></li>
         <li style="--x:64%;--y:74%"><b>WEB</b> <span>HTML · CSS · JS · WebGL</span></li>
         <li style="--x:88%;--y:82%"><b>ES · CA · EN</b></li>
       </ul>
       <p class="hero-hint mono" aria-hidden="true" data-i18n="hero.hint">el núcleo responde · pulsa · arrastra · o simplemente escribe</p>
       <a class="scroll-cue mono" href="#identidad"><i></i><span data-i18n="hero.scroll">DESCENDER</span></a>
+    </section>
+
+    <!-- ═══════════ PORTAL · trama de puntos que se abre con el scroll ═══════════ -->
+    <section class="portal" id="portal" aria-labelledby="portal-title">
+      <div class="portal-stick">
+        <canvas class="portal-canvas" id="portal-canvas" aria-hidden="true"></canvas>
+        <div class="portal-paper" aria-hidden="true"></div>
+        <p class="portal-scroll mono" aria-hidden="true">SCROLL ↓</p>
+        <div class="portal-final">
+          <h2 class="portal-title" id="portal-title"><span>L3X</span><span class="sr-only"> — </span><small data-i18n="portal.sub">un mundo en siete pistas</small></h2>
+          <nav class="portal-doors" aria-label="Elige tu camino">
+            <a href="#mundo" class="door" data-door="world"><b>L3XWORLD</b><span class="mono" data-i18n="portal.world">Entrar al mundo ↓</span></a>
+            <a href="#sistemas" class="door" data-door="way"><b>L3XWAY</b><span class="mono" data-i18n="portal.way">Directo a lo útil →</span></a>
+          </nav>
+          <div class="portal-foot mono"><span>LEX · ALEX GONZÁLEZ MARTOS<br><b data-i18n="portal.open">SEÑAL ABIERTA ↗</b></span><span>L3X · <span data-year>2026</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ L3X WORLD · siete pistas ═══════════ -->
+    <section class="world" id="mundo" aria-labelledby="world-h" data-world>
+      <h2 class="sr-only" id="world-h">L3X WORLD</h2>
+      <div class="world-stick">
+        <canvas class="world-smear" id="world-smear" aria-hidden="true"></canvas>
+        <canvas class="world-art" id="world-art" aria-hidden="true"></canvas>
+        <div class="world-sheet" id="world-sheet" hidden></div>
+        <header class="world-bar">
+          <nav class="world-tracks mono" id="world-tracks" aria-label="Las siete pistas"></nav>
+          <div class="world-view" role="group" aria-label="Vista">
+            <button type="button" data-wview="world" aria-pressed="true" data-i18n="world.v1">Mundo</button>
+            <button type="button" data-wview="sheet" aria-pressed="false" data-i18n="world.v2">Ficha</button>
+          </div>
+        </header>
+        <div class="world-info" id="world-info" aria-live="polite"></div>
+        <p class="world-progress mono" aria-hidden="true"><span id="world-num">01</span> / 07</p>
+      </div>
     </section>
 
     <!-- ═══════════ 01 · IDENTITY ═══════════ -->
@@ -237,9 +274,9 @@
       <header class="ch-head ch-head-row">
         <div>
           <p class="ch-num mono">CHAPTER 04 · L3X COMMUNITY ARCHIVE</p>
-          <h2 id="t-discord" class="ch-title"><span data-i18n="dc.t1">Quince comunidades.</span> <span class="accent" data-i18n="dc.t2">Ninguna plantilla.</span></h2>
+          <h2 id="t-discord" class="ch-title"><span data-i18n="dc.t1">Catorce comunidades.</span> <span class="accent" data-i18n="dc.t2">Ninguna plantilla.</span></h2>
         </div>
-        <p class="ch-intro" data-i18n="dc.intro">He creado y configurado 15 servidores de Discord adaptando canales, roles, permisos, verificación, bienvenida y bots al propósito de cada comunidad. Las líneas del modo red unen servidores que comparten categoría o módulos reales; no representan actividad en directo.</p>
+        <p class="ch-intro" data-i18n="dc.intro">He creado y configurado 14 servidores de Discord adaptando canales, roles, permisos, verificación, bienvenida y bots al propósito de cada comunidad. Las líneas del modo red unen servidores que comparten categoría o módulos reales; no representan actividad en directo.</p>
       </header>
 
       <div class="dc-controls">

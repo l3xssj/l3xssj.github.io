@@ -266,7 +266,7 @@
     sheet.setAttribute('aria-labelledby', 'sheet-title');
     sheet.innerHTML = `
       <div class="sheet-head">
-        <span id="sheet-index">DISCORD COMMUNITIES · 01 / 15</span>
+        <span id="sheet-index">DISCORD COMMUNITIES · 01 / 14</span>
         <button type="button" class="sheet-close" aria-label="Cerrar detalle">×</button>
       </div>
       <div class="sheet-body">

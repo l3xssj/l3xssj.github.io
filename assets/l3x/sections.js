@@ -1,6 +1,6 @@
 /* L3X — SECTIONS. Renderiza los capítulos a partir de data.js y les da vida. */
 import { t, getLang } from './i18n.js';
-import { DISCORD, DISCORD_CATS, VERIF, PROJECTS, SERVICES, PROCESS, CHECKLIST, FAQ, EDUCATION, SELF_TAUGHT, LANGS, TRAITS, INTERESTS, SOCIALS, LINKS } from './data.js';
+import { DISCORD, DISCORD_CATS, VERIF, PROJECTS, SERVICES, PROCESS, CHECKLIST, FAQ, EDUCATION, SELF_TAUGHT, LANGS, TRAITS, INTERESTS, SOCIALS, LINKS, DISCOVERIES } from './data.js';
 
 let L3X, $, $$, sfx;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -146,16 +146,15 @@ function openProject(id, card) {
 
 /* ═════════ 04 DISCORD ARCHIVE ═════════ */
 const dc = { mode: 'network', cat: 'all', q: '', focus: 0, sel: null, net: null };
-const hueOf = d => d.retired ? 0 : DISCORD_CATS[d.cat].hue;
+const hueOf = d => DISCORD_CATS[d.cat].hue;
 function dcList() {
   const q = dc.q.toLowerCase().trim();
-  return DISCORD.filter(d => (dc.cat === 'all' || d.cat === dc.cat || (dc.cat === 'retired' && d.retired)) &&
+  return DISCORD.filter(d => (dc.cat === 'all' || d.cat === dc.cat) &&
     (!q || [d.name, d.channel, d.code, ...d.features, t(d.desc), d.cat ? t(DISCORD_CATS[d.cat]) : ''].join(' ').toLowerCase().includes(q)));
 }
 function dcCard(d) {
-  if (d.retired) return `<article class="dc-card is-retired" data-n="${d.n}"><div class="dc-card-top"><span class="dc-ghost" style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;border:1px dashed var(--mute);font:700 12px var(--f-mono);color:var(--mute)">#12</span><div><span class="dc-n">12 / 15 · ${t('ui.retired').toUpperCase()}</span><h3>— — —</h3></div></div><p>${esc(t(d.desc))}</p><div class="dc-actions"><button type="button" class="btn btn-ghost btn-sm" data-dc="${d.n}">${t('ui.details')}</button></div></article>`;
   return `<article class="dc-card" style="--h:${hueOf(d)}" data-n="${d.n}">
-    <div class="dc-card-top"><img src="${d.icon}" alt="" loading="lazy" width="48" height="48"><div><span class="dc-n">${String(d.n).padStart(2, '0')} / 15 · ${esc(t(DISCORD_CATS[d.cat])).toUpperCase()}</span><h3>${esc(d.name)}</h3></div></div>
+    <div class="dc-card-top"><img src="${d.icon}" alt="" loading="lazy" width="48" height="48"><div><span class="dc-n">${String(d.n).padStart(2, '0')} / ${DISCORD.length} · ${esc(t(DISCORD_CATS[d.cat])).toUpperCase()}</span><h3>${esc(d.name)}</h3></div></div>
     <p>${esc(t(d.desc))}</p>
     <div class="dc-row"><span>${esc(d.channel)}</span><span>${esc(t(VERIF[d.verif]))}</span></div>
     <div class="dc-actions"><a class="btn btn-primary btn-sm" href="${d.url}" target="_blank" rel="noopener noreferrer">${t('ui.visit')}</a><button type="button" class="btn btn-ghost btn-sm" data-dc="${d.n}">${t('ui.details')}</button></div>
@@ -164,8 +163,8 @@ function dcCard(d) {
 function dcDrawer(d) {
   return `<aside class="dc-drawer" role="dialog" aria-label="${esc(d.name)}" style="--h:${hueOf(d)}">
     <button type="button" class="icon-btn x" data-dc-close aria-label="${t('ui.close')}">✕</button>
-    ${d.retired ? '<span class="dc-ghost" style="width:72px;height:72px;border-radius:20px;display:grid;place-items:center;border:2px dashed var(--mute);font:700 16px var(--f-mono);color:var(--mute)">#12</span>' : `<img src="${d.icon}" alt="">`}
-    <p class="mono" style="font-size:10.5px;color:var(--acc);letter-spacing:.14em;margin:12px 0 0">${String(d.n).padStart(2, '0')} / 15</p>
+    <img src="${d.icon}" alt="">
+    <p class="mono" style="font-size:10.5px;color:var(--acc);letter-spacing:.14em;margin:12px 0 0">${String(d.n).padStart(2, '0')} / ${DISCORD.length}</p>
     <h3>${d.retired ? t('ui.retired') : esc(d.name)}</h3>
     <p style="color:var(--soft)">${esc(t(d.desc))}</p>
     ${d.retired ? `<p class="mono" style="font-size:11px;color:var(--mute)" data-ghost-hint>404 · signal lost</p>` : `
@@ -174,15 +173,14 @@ function dcDrawer(d) {
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="${d.url}" target="_blank" rel="noopener noreferrer">${t('ui.visit')}</a><button type="button" class="btn btn-ghost btn-sm" data-copy="${d.url}">${t('ui.copy')}</button></div>`}
   </aside>`;
 }
-let ghostClicks = 0;
 function dcRender() {
   const stage = $('#dc-stage'), view = $('#dc-view');
   stage.dataset.mode = dc.mode;
   $$('#dc-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === dc.mode)));
-  const cats = [['all', `${t('ui.all')} (15)`], ...Object.entries(DISCORD_CATS).map(([k, v]) => [k, `${t(v)} (${DISCORD.filter(d => d.cat === k).length})`]), ['retired', `${t('ui.retired')} (1)`]];
+  const cats = [['all', `${t('ui.all')} (${DISCORD.length})`], ...Object.entries(DISCORD_CATS).map(([k, v]) => [k, `${t(v)} (${DISCORD.filter(d => d.cat === k).length})`])];
   $('#dc-filters').innerHTML = cats.map(([k, n]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${dc.cat === k}">${esc(n)}</button>`).join('');
   const list = dcList();
-  $('#dc-count').textContent = `${list.length} / 15 ${t('ui.communities')}`;
+  $('#dc-count').textContent = `${list.length} / ${DISCORD.length} ${t('ui.communities')}`;
   if (dc.mode === 'grid') view.innerHTML = `<div class="dc-grid">${list.map(dcCard).join('')}</div>`;
   else if (dc.mode === 'index') view.innerHTML = `<div class="dc-table-wrap"><table class="dc-index"><thead><tr><th>#</th><th>${getLang() === 'en' ? 'SERVER' : 'SERVIDOR'}</th><th>${t('ui.category').toUpperCase()}</th><th>${t('ui.channel').toUpperCase()}</th><th>${t('ui.verif').toUpperCase()}</th><th></th></tr></thead><tbody>${list.map(d => `<tr><td class="mono">${String(d.n).padStart(2, '0')}</td><td>${d.retired ? `<span class="muted">— ${t('ui.retired')}</span>` : `<img src="${d.icon}" alt="" loading="lazy">${esc(d.name)}`}</td><td class="mono">${d.cat ? esc(t(DISCORD_CATS[d.cat])) : '—'}</td><td class="mono">${esc(d.channel)}</td><td class="mono">${d.verif != null ? esc(t(VERIF[d.verif])) : '404'}</td><td>${d.retired ? `<button type="button" class="btn btn-ghost btn-sm" data-dc="${d.n}">${t('ui.details')}</button>` : `<a class="text-link" href="${d.url}" target="_blank" rel="noopener noreferrer">${t('ui.open')} ↗</a>`}</td></tr>`).join('')}</tbody></table></div>`;
   else if (dc.mode === 'focus') {
@@ -190,14 +188,14 @@ function dcRender() {
     dc.focus = (dc.focus + list.length) % list.length;
     const d = list[dc.focus];
     view.innerHTML = `<div class="dc-focus"><button type="button" class="dc-arrow" data-focus="-1" aria-label="${t('ui.prev')}">←</button>
-      <div class="dc-focus-card" style="--h:${hueOf(d)}">${d.retired ? '<span class="dc-ghost">#12</span>' : `<img src="${d.icon}" alt="">`}
-        <div><p class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--acc);margin:0">${String(d.n).padStart(2, '0')} / 15 · ${d.cat ? esc(t(DISCORD_CATS[d.cat])).toUpperCase() : t('ui.retired').toUpperCase()}</p>
+      <div class="dc-focus-card" style="--h:${hueOf(d)}"><img src="${d.icon}" alt="">
+        <div><p class="mono" style="font-size:11px;letter-spacing:.16em;color:var(--acc);margin:0">${String(d.n).padStart(2, '0')} / ${DISCORD.length} · ${d.cat ? esc(t(DISCORD_CATS[d.cat])).toUpperCase() : t('ui.retired').toUpperCase()}</p>
         <h3>${d.retired ? '— — —' : esc(d.name)}</h3><p>${esc(t(d.desc))}</p>
         ${d.retired ? '' : `<ul class="feat">${d.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p class="mono" style="font-size:12px;color:var(--mute)">${esc(d.channel)} · ${esc(t(VERIF[d.verif]))}</p><a class="btn btn-primary" href="${d.url}" target="_blank" rel="noopener noreferrer">${t('ui.visit')}</a>`}</div></div>
       <button type="button" class="dc-arrow" data-focus="1" aria-label="${t('ui.next')}">→</button></div>`;
   } else {
     // RED: nodos DOM accesibles + líneas en canvas
-    view.innerHTML = list.map(d => `<button type="button" class="dc-node" data-dc="${d.n}" style="--h:${hueOf(d)}" aria-label="${esc(d.retired ? '#12 ' + t('ui.retired') : d.name)}">${d.retired ? '<span class="dc-ghost">12</span>' : `<img src="${d.icon}" alt="" loading="lazy">`}<span>${esc(d.retired ? '#12 · 404' : d.name)}</span></button>`).join('');
+    view.innerHTML = list.map(d => `<button type="button" class="dc-node" data-dc="${d.n}" style="--h:${hueOf(d)}" aria-label="${esc(d.name)}"><img src="${d.icon}" alt="" loading="lazy"><span>${esc(d.name)}</span></button>`).join('');
     import('./graph.js').then(m => { dc.net?.destroy(); dc.net = m.discordNet($('#dc-network'), view, list, L3X, n => openDrawer(n)); });
   }
   if (dc.mode !== 'network') { dc.net?.destroy(); dc.net = null; }
@@ -206,16 +204,11 @@ function dcRender() {
 function openDrawer(n) {
   const d = DISCORD.find(x => x.n === +n); if (!d) return;
   sfx.open();
-  if (d.retired) {
-    ghostClicks++;
-    if (ghostClicks >= 3) { ghostClicks = 0; L3X.goBackrooms(); return; }
-  }
   dc.sel = d.n;
   $('.dc-drawer')?.remove();
   $('#dc-view').insertAdjacentHTML('beforeend', dcDrawer(d));
   dc.net?.select(d.n);
   $('.dc-drawer [data-dc-close]')?.focus();
-  if (d.retired && ghostClicks === 2) { const h = $('[data-ghost-hint]'); if (h) h.textContent = '404 · signal lost · …but something is still listening. One more time.'; }
 }
 function discord() {
   $('#dc-modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; dc.mode = b.dataset.mode; dc.sel = null; sfx.click(); dcRender(); });
@@ -233,7 +226,7 @@ function discord() {
   // en móvil la red arranca como galería: más cómoda con el dedo
   if (innerWidth < 600) dc.mode = 'grid';
   lazyWhenNear('#comunidades', dcRender);
-  dcRender.call && $('#dc-count') && ($('#dc-count').textContent = `15 ${t('ui.communities')}`);
+  dcRender.call && $('#dc-count') && ($('#dc-count').textContent = `${DISCORD.length} ${t('ui.communities')}`);
 }
 
 /* ═════════ 05 SYSTEMS ═════════ */
@@ -304,7 +297,7 @@ export const GAMES = [
   { id: 'memory', hue: 320, name: 'MEMORY GRID', tag: { es: 'MEMORIA · 3 NIVELES', ca: 'MEMÒRIA · 3 NIVELLS', en: 'MEMORY · 3 LEVELS' }, d: { es: 'Glifos iluminados que se esconden. Encuentra las parejas contra el reloj.', ca: 'Glifs il·luminats que s’amaguen. Troba les parelles contra rellotge.', en: 'Lit glyphs that hide. Find the pairs against the clock.' } },
   { id: 'reaction', hue: 170, name: 'REACTION TEST', tag: { es: 'TIEMPO DE REACCIÓN', ca: 'TEMPS DE REACCIÓ', en: 'REACTION TIME' }, d: { es: 'Espera la señal cian. Pulsa. Cinco intentos y tu media.', ca: 'Espera el senyal cian. Prem. Cinc intents i la teva mitjana.', en: 'Wait for the cyan signal. Hit it. Five tries and your average.' } },
   { id: 'challenge', hue: 120, name: 'TERMINAL CHALLENGE', tag: { es: 'COMANDOS · CONTRARRELOJ', ca: 'ORDRES · CONTRARELLOTGE', en: 'COMMANDS · TIME TRIAL' }, d: { es: 'Te doy instrucciones, tú tecleas el comando correcto. Rápido.', ca: 'Et dono instruccions, tu tecleges l’ordre correcta. Ràpid.', en: 'I give instructions, you type the right command. Fast.' } },
-  { id: 'secret', hue: 45, name: 'DISCOVER THE SECRET', tag: { es: 'EXPLORACIÓN · TODA LA WEB', ca: 'EXPLORACIÓ · TOTA LA WEB', en: 'EXPLORATION · WHOLE SITE' }, d: { es: 'Doce descubrimientos escondidos por el universo. Aquí ves tu progreso y pistas.', ca: 'Dotze descobertes amagades per l’univers. Aquí veus el progrés i pistes.', en: 'Twelve discoveries hidden across the universe. See your progress and hints.' } },
+  { id: 'secret', hue: 45, name: 'DISCOVER THE SECRET', tag: { es: 'EXPLORACIÓN · TODA LA WEB', ca: 'EXPLORACIÓ · TOTA LA WEB', en: 'EXPLORATION · WHOLE SITE' }, d: { es: 'Catorce descubrimientos escondidos por el universo. Aquí ves tu progreso y pistas.', ca: 'Catorze descobertes amagades per l’univers. Aquí veus el progrés i pistes.', en: 'Fourteen discoveries hidden across the universe. See your progress and hints.' } },
 ];
 function cabArt(g, cv) {
   const c = cv.getContext('2d'), W = cv.width = 320, H = cv.height = 180, h = g.hue;
@@ -321,7 +314,7 @@ function arcade() {
   const box = $('#cabinets');
   box.innerHTML = GAMES.map(g => {
     const best = L3X.store.get('best:' + g.id, null);
-    const bestTxt = g.id === 'secret' ? `${String(L3X.found.size).padStart(2, '0')}/12` : best != null ? `${t('ui.best')}: ${best}${g.id === 'reaction' ? 'ms' : ''}` : '';
+    const bestTxt = g.id === 'secret' ? `${String(L3X.found.size).padStart(2, '0')}/${DISCOVERIES.length}` : best != null ? `${t('ui.best')}: ${best}${g.id === 'reaction' ? 'ms' : ''}` : '';
     return `<button type="button" class="cab" style="--h:${g.hue}" data-game="${g.id}" data-cursor="PLAY">
       <span class="cab-screen"><canvas aria-hidden="true"></canvas>${bestTxt ? `<span class="cab-best">${bestTxt}</span>` : ''}</span>
       <span class="cab-info"><small>${esc(t(g.tag))}</small><b>${g.name}</b><span>${esc(t(g.d))}</span></span></button>`;

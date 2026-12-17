@@ -5,7 +5,7 @@
    (OS, terminal, arcade, escena, frecuencia) se cargan bajo demanda.
    ════════════════════════════════════════════════════════════════════════ */
 import { t, setLang, getLang, applyI18n } from './i18n.js';
-import { configure as configureAudio, sfx } from './sound.js';
+import { configure as configureAudio, sfx, getCtx, getMaster } from './sound.js';
 import { DISCOVERIES, DISCORD, PROJECTS, SERVICES, SOCIALS, LINKS } from './data.js';
 
 const root = document.documentElement;
@@ -32,6 +32,7 @@ export const L3X = window.L3X = {
   get reduced() { return S.reduced ?? sysReduced; },
   set, unlock, toast, open, goto, copy, announce, glitch, applySettings, getLang,
   core: null, os: null,
+  audio: { ctx: getCtx, out: getMaster },
 };
 
 function set(patch, silent) {
@@ -356,7 +357,7 @@ function commands() {
     { g: 'SYSTEM', ico: '@', label: { es: 'Copiar email', ca: 'Copiar correu', en: 'Copy email' }[L], kw: 'copy email mail correo', run: () => copy(LINKS.email) },
     { g: 'SYSTEM', ico: 'CV', label: { es: 'Descargar CV (PDF)', ca: 'Descarregar CV (PDF)', en: 'Download CV (PDF)' }[L], kw: 'cv curriculum pdf resume', run: () => { const a = document.createElement('a'); a.href = LINKS.cv; a.download = ''; a.click(); } },
     { g: 'SYSTEM', ico: S.sound ? '♪' : '∅', label: S.sound ? { es: 'Silenciar sonido', ca: 'Silenciar so', en: 'Mute sound' }[L] : { es: 'Activar sonido', ca: 'Activar so', en: 'Enable sound' }[L], kw: 'sound sonido audio mute', run: () => set({ sound: !S.sound }) },
-    ...['midnight', 'violet', 'mono', 'aurora', 'terminal', 'minimal'].map(th => ({ g: 'THEMES', ico: '◐', label: `Theme: ${th}`, kw: 'theme tema ' + th, run: () => set({ theme: th }) })),
+    ...['midnight', 'violet', 'mono', 'aurora', 'terminal', 'minimal', 'halftone'].map(th => ({ g: 'THEMES', ico: '◐', label: `Theme: ${th}`, kw: 'theme tema ' + th, run: () => set({ theme: th }) })),
     ...[['es', 'Español'], ['ca', 'Català'], ['en', 'English']].map(([c, n]) => ({ g: 'LANGUAGE', ico: c.toUpperCase(), label: n, kw: 'language idioma lang ' + c, run: () => changeLang(c) })),
     ...[['classic', 'Portfolio / Classic'], ['experimental', 'Experimental'], ['workspace', 'Workspace (L3X OS)'], ['minimal', 'Minimal']].map(([m, n]) => ({ g: 'MODES', ico: '◇', label: 'Mode: ' + n, kw: 'mode modo ' + m, run: () => { set({ mode: m }); if (m === 'workspace') open('os'); } })),
     ...PROJECTS.map(p => ({ g: 'PROJECTS', ico: p.code.slice(-3), label: t(p.title), kw: 'project proyecto ' + p.tags.join(' '), run: () => { goto('#laboratorio'); setTimeout(() => document.dispatchEvent(new CustomEvent('l3x:project', { detail: p.id })), 500); } })),
@@ -430,7 +431,7 @@ function openPalette() {
 export function renderSettings(box, { inOS = false } = {}) {
   const L = getLang();
   const tx = (es, ca, en) => ({ es, ca, en })[L];
-  const themes = [['midnight', '#050507', '#b69cff'], ['violet', '#0a0614', '#d4b8ff'], ['mono', '#050507', '#ffffff'], ['aurora', '#03080b', '#7cf0d8'], ['terminal', '#020602', '#4dff7a'], ['minimal', '#f3f2ee', '#5b2fd1']];
+  const themes = [['midnight', '#050507', '#b69cff'], ['violet', '#0a0614', '#d4b8ff'], ['mono', '#050507', '#ffffff'], ['aurora', '#03080b', '#7cf0d8'], ['terminal', '#020602', '#4dff7a'], ['minimal', '#f3f2ee', '#5b2fd1'], ['halftone', '#f2f1ee', '#e0141e']];
   const secret = [['ssj', '#070500', '#ffd23f'], ['atleti', '#0a0405', '#e30613'], ['kuromi', '#08050a', '#ff8ad8']].filter(([k]) => store.get('theme-' + k, false));
   const tog = (k, label, val, path) => `<label class="toggle"><span>${label}</span><input type="checkbox" data-k="${k}" ${path ? `data-path="${path}"` : ''} ${val ? 'checked' : ''}></label>`;
   const modes = [['classic', 'Portfolio', tx('Limpio y directo, sin intro.', 'Net i directe, sense intro.', 'Clean and direct, no intro.')], ['experimental', 'Experimental', tx('Todo encendido.', 'Tot encès.', 'Everything on.')], ['workspace', 'Workspace', tx('Arranca en L3X OS.', 'Arrenca a L3X OS.', 'Boots into L3X OS.')], ['minimal', 'Minimal', tx('Sin efectos ni 3D.', 'Sense efectes ni 3D.', 'No effects, no 3D.')]];
@@ -522,6 +523,8 @@ const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'ar
 let kseq = [];
 const TRAVEL = [
   [['inicio', 'home', 'entrada', 'entry', 'inici', 'top'], '#entrada'],
+  [['mundo', 'world', 'mon', 'l3xworld', 'pistas', 'tracks'], '#mundo'],
+  [['portal', 'puertas', 'doors', 'trama', 'halftone'], '#portal'],
   [['sobre', 'about', 'identidad', 'identity', 'identitat', 'lex', 'alex', 'yo', 'whoami'], '#identidad'],
   [['mapa', 'map', 'universo', 'universe', 'univers', 'nodos', 'nodes'], '#universo'],
   [['proyectos', 'projects', 'projectes', 'lab', 'laboratorio'], '#laboratorio'],
@@ -603,7 +606,7 @@ function initLogo() {
       n = 0; unlock('logo'); glitch(); L3X.core?.pulse(2.2);
       const order = ['midnight', 'violet', 'aurora', 'mono', 'terminal'];
       let i = 0; const prev = S.theme;
-      const iv = setInterval(() => { root.dataset.theme = order[i++ % order.length]; L3X.core?.recolor(); if (i > 9) { clearInterval(iv); set({ theme: prev }); toast(getLang() === 'en' ? 'Signal overload. Server #12 never really left…' : getLang() === 'ca' ? 'Sobrecàrrega de senyal. El servidor #12 mai no se’n va anar del tot…' : 'Sobrecarga de señal. El servidor #12 nunca se fue del todo…', { icon: '!!', label: 'SIGNAL OVERLOAD', ms: 6000 }); } }, L3X.reduced ? 400 : 110);
+      const iv = setInterval(() => { root.dataset.theme = order[i++ % order.length]; L3X.core?.recolor(); if (i > 9) { clearInterval(iv); set({ theme: prev }); toast(getLang() === 'en' ? 'Signal overload. Some doors are a single pixel wide…' : getLang() === 'ca' ? 'Sobrecàrrega de senyal. Algunes portes fan un sol píxel…' : 'Sobrecarga de señal. Algunas puertas miden un solo píxel…', { icon: '!!', label: 'SIGNAL OVERLOAD', ms: 6000 }); } }, L3X.reduced ? 400 : 110);
     }
   });
   $('#foot-pixel').addEventListener('click', goBackrooms);
@@ -638,6 +641,7 @@ initHero();
 initKeys();
 initLogo();
 initMagnetic();
+import('./world.js').then(m => m.init(L3X)).catch(e => console.error(e));
 import('./sections.js').then(m => m.init(L3X)).then(initReveal).catch(e => { console.error(e); initReveal(); });
 boot();
 updateTelemetry();
