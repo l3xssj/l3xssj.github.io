@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Alex González Martos (Lex / L3X) — Perfil profesional</title>
+  <meta name="description" content="Presentación profesional de Alex González Martos (Lex / L3X): informática, tecnología y creación digital. Perfil, habilidades, proyectos, formación e idiomas. Disponible en español, catalán e inglés." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="canonical" href="https://l3xssj.github.io/perfil.html" />
+  <link rel="alternate" hreflang="es" href="https://l3xssj.github.io/perfil.html" />
+  <link rel="alternate" hreflang="ca" href="https://l3xssj.github.io/perfil.html?lang=ca" />
+  <link rel="alternate" hreflang="en" href="https://l3xssj.github.io/perfil.html?lang=en" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050507; --bg2: #0d0d14; --ink: #eef0f7; --soft: #b9bccb; --mute: #7d8094; --line: rgba(238,240,247,.12); --acc: #b69cff; --acc2: #8b5cf6; --ok: #7cf0b0; --warn: #ffcf70;
+      --fd: "Archivo", "Inter", system-ui, sans-serif; --fs: "Inter", system-ui, sans-serif; --fm: "JetBrains Mono", ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--fs); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: radial-gradient(900px 500px at 90% -10%, rgba(139,92,246,.22), transparent 70%), var(--bg); min-height: 100vh; }
+    a { color: var(--acc); }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; padding: 12px clamp(16px, 4vw, 40px); background: rgba(5,5,7,.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); font: 500 11px var(--fm); letter-spacing: .12em; }
+    .bar a { color: var(--soft); text-decoration: none; }
+    .bar a:hover { color: var(--acc); }
+    .bar .r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lang a, .bar .btn { padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); }
+    .lang a[aria-current="true"] { background: var(--acc); color: #0b0614; border-color: var(--acc); }
+    .bar .btn { color: var(--ink); border-color: var(--acc); }
+    .sheet { max-width: 980px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) 80px; }
+    header.top { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font: 500 11px var(--fm); letter-spacing: .2em; color: var(--acc); margin: 0 0 10px; text-transform: uppercase; }
+    h1 { margin: 0; font: 900 clamp(44px, 7vw, 82px)/.88 var(--fd); font-stretch: 70%; letter-spacing: -.03em; }
+    h1 span { color: var(--acc); font-weight: 300; font-style: italic; font-stretch: 100%; }
+    .role { margin: 12px 0 0; font: 600 clamp(16px, 2vw, 20px) var(--fd); font-stretch: 100%; color: var(--soft); }
+    .contact { list-style: none; margin: 0; padding: 0; font: 13px/1.8 var(--fm); text-align: right; }
+    .contact a { color: var(--ink); text-decoration: none; }
+    main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0 46px; }
+    section { padding: 26px 0 4px; }
+    .item, .skill, h2 { break-inside: avoid; } h2 { break-after: avoid; }
+    h2 { margin: 0 0 12px; font: 500 11px var(--fm); letter-spacing: .2em; color: var(--acc); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    p { margin: 0 0 10px; color: var(--soft); }
+    .lead { font-size: 1.08em; color: var(--ink); }
+    ul.list { margin: 0; padding-left: 18px; color: var(--soft); }
+    ul.list li { margin: 3px 0; }
+    .item { margin: 0 0 14px; }
+    .item b { display: block; font: 700 16px/1.25 var(--fd); font-stretch: 92%; color: var(--ink); }
+    .item small { display: block; font: 11px var(--fm); color: var(--mute); letter-spacing: .06em; margin: 2px 0 4px; }
+    .st { display: inline-block; font: 600 9.5px var(--fm); letter-spacing: .12em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; border: 1px solid currentColor; margin-left: 6px; vertical-align: 2px; }
+    .st-done { color: var(--ok); } .st-personal { color: var(--acc); } .st-experiment { color: #7ad9ff; } .st-wip, .st-prep { color: var(--warn); }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 0; padding: 0; list-style: none; }
+    .tags li { font: 11.5px var(--fm); padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); }
+    .skill { margin: 0 0 12px; }
+    .skill b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; }
+    .skill span { color: var(--soft); font-size: 13.5px; }
+    .note { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font: 11px var(--fm); color: var(--mute); letter-spacing: .04em; }
+    @media (max-width: 760px) { main, header.top { grid-template-columns: 1fr; } .contact { text-align: left; } }
+    /* Impresión / PDF: claro, limpio y en una o dos páginas */
+    @page { size: A4; margin: 11mm 12mm; }
+    @media print {
+      :root { --bg: #fff; --ink: #111118; --soft: #33333d; --mute: #6b6b78; --line: #dcdce4; --acc: #5b2fd1; --ok: #0f7a45; --warn: #9a5b00; }
+      html { font-size: 9pt; line-height: 1.42; background: #fff; }
+      body { background: #fff; }
+      .bar { display: none; }
+      .sheet { padding: 0; max-width: none; }
+      header.top { grid-template-columns: 1fr auto; }
+      .contact { text-align: right; }
+      main { grid-template-columns: 1.55fr 1fr; gap: 0 26px; }
+      section { padding-top: 10px; }
+      h1 { font-size: 32pt; }
+      .note { display: none; }
+      header.top { padding-bottom: 14px; }
+      p { margin-bottom: 6px; }
+      .item { margin-bottom: 8px; }
+      .skill { margin-bottom: 6px; }
+      .note { margin-top: 14px; padding-top: 8px; }
+      a { color: inherit; text-decoration: none; }
+      .tags li { border-color: #cfcfd8; padding: 1px 6px; font-size: 8pt; }
+      .skill span { font-size: 8.8pt; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Perfil">
+    <a href="index.html" id="back">← L3X</a>
+    <div class="r">
+      <span class="lang" role="group" aria-label="Idioma / Language"><a href="?lang=es" data-l="es">ES</a> <a href="?lang=ca" data-l="ca">CA</a> <a href="?lang=en" data-l="en">EN</a></span>
+      <a class="btn" id="pdf" href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download>PDF ↓</a>
+    </div>
+  </nav>
+
+  <div class="sheet" id="sheet">
+    <header class="top">
+      <div>
+        <p class="eyebrow" data-k="eyebrow"></p>
+        <h1>Alex González <span>/ Lex</span></h1>
+        <p class="role" data-k="role"></p>
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:contactol3x@gmail.com">contactol3x@gmail.com</a></li>
+        <li><a href="tel:+34683269557">683 26 95 57</a></li>
+        <li><a href="https://l3xssj.github.io/">l3xssj.github.io</a></li>
+        <li><a href="https://github.com/l3xssj">github.com/l3xssj</a></li>
+        <li data-k="city"></li>
+      </ul>
+    </header>
+
+    <main>
+      <div>
+        <section><h2 data-k="h.about"></h2><div id="about"></div></section>
+        <section><h2 data-k="h.projects"></h2><div id="projects"></div></section>
+        <section><h2 data-k="h.offer"></h2><ul class="list" id="offer"></ul></section>
+        <section><h2 data-k="h.beyond"></h2><p id="beyond"></p></section>
+      </div>
+      <div>
+        <section><h2 data-k="h.edu"></h2><div id="edu"></div></section>
+        <section><h2 data-k="h.langs"></h2><div id="langs"></div></section>
+        <section><h2 data-k="h.skills"></h2><div id="skills"></div></section>
+        <section><h2 data-k="h.traits"></h2><ul class="tags" id="traits"></ul></section>
+        <section><h2 data-k="h.progress"></h2><div id="progress"></div></section>
+      </div>
+    </main>
+    <p class="note" data-k="note"></p>
+  </div>
+
+  <script>
+  /* Presentación profesional · los datos coinciden con el CV actual. Nada inventado. */
+  const T = {
+    es: {
+      title: 'Alex González Martos (Lex / L3X) — Perfil profesional',
+      eyebrow: 'Perfil profesional', role: 'Informática, tecnología y creación digital', city: 'Barcelona, España',
+      'h.about': 'Sobre mí', 'h.projects': 'Proyectos', 'h.offer': 'Qué puedo aportar', 'h.edu': 'Formación', 'h.langs': 'Idiomas', 'h.skills': 'Habilidades', 'h.traits': 'Cualidades', 'h.progress': 'En preparación', 'h.beyond': 'Fuera del trabajo',
+      about: ['<p class="lead">Soy Alex, apasionado por la informática y la tecnología. Ayudo con PCs, optimización y soluciones digitales, y creo proyectos online y contenido.</p>', '<p>Me gusta aprender, crear y usar la tecnología para ayudar a otras personas, mientras convierto esa pasión en algo profesional. No lo sé todo: soy paciente, mantengo la calma cuando algo falla e investigo hasta resolverlo. Busco mi primera oportunidad profesional para crecer en atención al cliente y entornos tecnológicos o digitales.</p>'],
+      projects: [
+        ['Espacio digital LEX / L3X', 'personal', 'Web personal · HTML, CSS, JavaScript · GitHub Pages', 'Diseñada y programada por mí, sin frameworks. Empezó como un currículum online (05/2026) y ha evolucionado hasta un universo interactivo.'],
+        ['14 comunidades de Discord', 'done', 'Discord · roles, permisos, onboarding, bots, moderación', 'Servidores creados y configurados para streamers, una liga de simracing y comunidades sociales, cada uno adaptado a su propósito.'],
+        ['Optimización, diagnóstico y soporte', 'personal', 'Windows · Linux / Ubuntu · hardware', 'Método propio para revisar equipos lentos o inestables: procesos, drivers, almacenamiento, temperaturas y compatibilidad.'],
+        ['YouTube + IA y Twitch', 'wip', 'Edición · OBS · overlays · identidad visual', 'Dos proyectos de contenido en construcción. Todavía sin canal publicado.'],
+      ],
+      st: { done: 'Terminado', personal: 'Proyecto personal', experiment: 'Experimento', wip: 'En desarrollo', prep: 'En preparación' },
+      offer: ['Interés real por la tecnología y ganas de aprender rápido.', 'Autoaprendizaje e iniciativa: proyectos propios de principio a fin.', 'Trato paciente y orientado a resolver el problema de la otra persona.', 'Perfil técnico y creativo a la vez: equipos, web, comunidades y contenido.', 'Soltura en entornos digitales y con herramientas nuevas, incluida la IA.'],
+      edu: [['Educación Secundaria Obligatoria (ESO)', 'Institut de Lliçà d’Amunt · 2016 – 2020']],
+      langs: [['Español', 'Nativo'], ['Catalán', 'Nativo'], ['Inglés', 'B2']],
+      skills: [['Informática', 'Windows, Linux/Ubuntu, montaje de PC, hardware, optimización, mantenimiento'], ['Web', 'HTML, CSS, JavaScript, diseño responsive, Git, GitHub Pages'], ['Comunidades', 'Discord: estructura, roles y permisos, onboarding, bots, moderación'], ['Contenido', 'Edición de vídeo e imagen (Premiere, After Effects, Sony Vegas, Photoshop, GIMP), OBS'], ['Herramientas', 'IA, automatizaciones, nuevas apps']],
+      traits: ['Paciencia', 'Resolver problemas', 'Ganas de aprender', 'Calma', 'Interés por la tecnología', 'Curiosidad', 'Iniciativa'],
+      progress: [['Examen de inglés nivel Advanced', 'En preparación · no obtenido todavía'], ['Permiso de conducir', 'En preparación · no obtenido todavía']],
+      beyond: 'Montar y optimizar PCs, simracing (Assetto Corsa, iRacing) y motorsport, videojuegos de PC, música y playlists, edición de vídeo y creación de contenido.',
+      note: 'Datos según mi CV actual. Versión interactiva: l3xssj.github.io',
+      pdf: 'assets/cv/Alex-Gonzalez-CV-ES.pdf', back: '← Volver a L3X',
+    },
+    ca: {
+      title: 'Alex González Martos (Lex / L3X) — Perfil professional',
+      eyebrow: 'Perfil professional', role: 'Informàtica, tecnologia i creació digital', city: 'Barcelona, Espanya',
+      'h.about': 'Sobre mi', 'h.projects': 'Projectes', 'h.offer': 'Què puc aportar', 'h.edu': 'Formació', 'h.langs': 'Idiomes', 'h.skills': 'Habilitats', 'h.traits': 'Qualitats', 'h.progress': 'En preparació', 'h.beyond': 'Fora de la feina',
+      about: ['<p class="lead">Soc l’Alex, apassionat per la informàtica i la tecnologia. Ajudo amb PCs, optimització i solucions digitals, i creo projectes en línia i contingut.</p>', '<p>M’agrada aprendre, crear i fer servir la tecnologia per ajudar altres persones, mentre converteixo aquesta passió en alguna cosa professional. No ho sé tot: soc pacient, mantinc la calma quan alguna cosa falla i investigo fins a resoldre-ho. Busco la meva primera oportunitat professional per créixer en atenció al client i entorns tecnològics o digitals.</p>'],
+      projects: [
+        ['Espai digital LEX / L3X', 'personal', 'Web personal · HTML, CSS, JavaScript · GitHub Pages', 'Dissenyada i programada per mi, sense frameworks. Va començar com un currículum en línia (05/2026) i ha evolucionat fins a un univers interactiu.'],
+        ['14 comunitats de Discord', 'done', 'Discord · rols, permisos, onboarding, bots, moderació', 'Servidors creats i configurats per a streamers, una lliga de simracing i comunitats socials, cadascun adaptat al seu propòsit.'],
+        ['Optimització, diagnòstic i suport', 'personal', 'Windows · Linux / Ubuntu · maquinari', 'Mètode propi per revisar equips lents o inestables: processos, drivers, emmagatzematge, temperatures i compatibilitat.'],
+        ['YouTube + IA i Twitch', 'wip', 'Edició · OBS · overlays · identitat visual', 'Dos projectes de contingut en construcció. Encara sense canal publicat.'],
+      ],
+      st: { done: 'Acabat', personal: 'Projecte personal', experiment: 'Experiment', wip: 'En desenvolupament', prep: 'En preparació' },
+      offer: ['Interès real per la tecnologia i ganes d’aprendre ràpid.', 'Autoaprenentatge i iniciativa: projectes propis de principi a fi.', 'Tracte pacient i orientat a resoldre el problema de l’altra persona.', 'Perfil tècnic i creatiu alhora: equips, web, comunitats i contingut.', 'Facilitat en entorns digitals i amb eines noves, inclosa la IA.'],
+      edu: [['Educació Secundària Obligatòria (ESO)', 'Institut de Lliçà d’Amunt · 2016 – 2020']],
+      langs: [['Castellà', 'Natiu'], ['Català', 'Natiu'], ['Anglès', 'B2']],
+      skills: [['Informàtica', 'Windows, Linux/Ubuntu, muntatge de PC, maquinari, optimització, manteniment'], ['Web', 'HTML, CSS, JavaScript, disseny responsive, Git, GitHub Pages'], ['Comunitats', 'Discord: estructura, rols i permisos, onboarding, bots, moderació'], ['Contingut', 'Edició de vídeo i imatge (Premiere, After Effects, Sony Vegas, Photoshop, GIMP), OBS'], ['Eines', 'IA, automatitzacions, apps noves']],
+      traits: ['Paciència', 'Resoldre problemes', 'Ganes d’aprendre', 'Calma', 'Interès per la tecnologia', 'Curiositat', 'Iniciativa'],
+      progress: [['Examen d’anglès nivell Advanced', 'En preparació · encara no obtingut'], ['Permís de conduir', 'En preparació · encara no obtingut']],
+      beyond: 'Muntar i optimitzar PCs, simracing (Assetto Corsa, iRacing) i motorsport, videojocs de PC, música i playlists, edició de vídeo i creació de contingut.',
+      note: 'Dades segons el meu CV actual. Versió interactiva: l3xssj.github.io',
+      pdf: 'assets/cv/Alex-Gonzalez-CV-ES.pdf', back: '← Tornar a L3X',
+    },
+    en: {
+      title: 'Alex González Martos (Lex / L3X) — Professional profile',
+      eyebrow: 'Professional profile', role: 'Computing, technology and digital creation', city: 'Barcelona, Spain',
+      'h.about': 'About me', 'h.projects': 'Projects', 'h.offer': 'What I bring', 'h.edu': 'Education', 'h.langs': 'Languages', 'h.skills': 'Skills', 'h.traits': 'Strengths', 'h.progress': 'In progress', 'h.beyond': 'Outside work',
+      about: ['<p class="lead">I’m Alex, passionate about computing and technology. I help with PCs, optimisation and digital solutions, and I create online projects and content.</p>', '<p>I like learning, creating and using technology to help other people, while turning that passion into something professional. I don’t know everything: I’m patient, I stay calm when something breaks and I research until it’s solved. I’m looking for my first professional opportunity to grow in customer service and tech or digital environments.</p>'],
+      projects: [
+        ['LEX / L3X digital space', 'personal', 'Personal website · HTML, CSS, JavaScript · GitHub Pages', 'Designed and coded by me, no frameworks. It started as an online CV (05/2026) and has grown into an interactive universe.'],
+        ['14 Discord communities', 'done', 'Discord · roles, permissions, onboarding, bots, moderation', 'Servers built and configured for streamers, a simracing league and social communities, each fitted to its purpose.'],
+        ['Optimisation, diagnostics & support', 'personal', 'Windows · Linux / Ubuntu · hardware', 'My own method for checking slow or unstable machines: processes, drivers, storage, temperatures and compatibility.'],
+        ['YouTube + AI and Twitch', 'wip', 'Editing · OBS · overlays · visual identity', 'Two content projects under construction. No channel published yet.'],
+      ],
+      st: { done: 'Finished', personal: 'Personal project', experiment: 'Experiment', wip: 'In development', prep: 'Preparing' },
+      offer: ['A genuine interest in technology and eagerness to learn fast.', 'Self-learning and initiative: my own projects from start to finish.', 'A patient approach focused on solving the other person’s problem.', 'Both technical and creative: machines, web, communities and content.', 'Comfortable in digital environments and with new tools, including AI.'],
+      edu: [['Compulsory Secondary Education (ESO, Spain)', 'Institut de Lliçà d’Amunt · 2016 – 2020']],
+      langs: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'B2']],
+      skills: [['Computing', 'Windows, Linux/Ubuntu, PC building, hardware, optimisation, maintenance'], ['Web', 'HTML, CSS, JavaScript, responsive design, Git, GitHub Pages'], ['Communities', 'Discord: structure, roles & permissions, onboarding, bots, moderation'], ['Content', 'Video and image editing (Premiere, After Effects, Sony Vegas, Photoshop, GIMP), OBS'], ['Tools', 'AI, automations, new apps']],
+      traits: ['Patience', 'Problem-solving', 'Eager to learn', 'Calm', 'Interest in technology', 'Curiosity', 'Initiative'],
+      progress: [['English Advanced-level exam', 'Preparing · not obtained yet'], ['Driving licence', 'Preparing · not obtained yet']],
+      beyond: 'Building and optimising PCs, simracing (Assetto Corsa, iRacing) and motorsport, PC games, music and playlists, video editing and content creation.',
+      note: 'Details as per my current CV. Interactive version: l3xssj.github.io',
+      pdf: 'assets/cv/Alex-Gonzalez-CV-EN.pdf', back: '← Back to L3X',
+    },
+  };
+  const q = new URLSearchParams(location.search);
+  let saved = ''; try { saved = JSON.parse(localStorage.getItem('l3x:settings') || '{}').lang || ''; } catch (e) {}
+  const L = T[q.get('lang')] ? q.get('lang') : T[saved] ? saved : 'es';
+  const D = T[L], $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.documentElement.lang = L; document.title = D.title;
+  document.querySelectorAll('[data-k]').forEach(el => { el.textContent = D[el.dataset.k]; });
+  document.querySelectorAll('[data-l]').forEach(a => a.setAttribute('aria-current', String(a.dataset.l === L)));
+  $('#pdf').href = D.pdf; $('#back').textContent = D.back; $('#back').href = 'index.html' + (L === 'es' ? '' : '?lang=' + L);
+  $('#about').innerHTML = D.about.join('');
+  $('#projects').innerHTML = D.projects.map(([n, s, k, d]) => `<div class="item"><b>${esc(n)}<span class="st st-${s}">${esc(D.st[s])}</span></b><small>${esc(k)}</small><p>${esc(d)}</p></div>`).join('');
+  $('#offer').innerHTML = D.offer.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#edu').innerHTML = D.edu.map(([n, w]) => `<div class="item"><b>${esc(n)}</b><small>${esc(w)}</small></div>`).join('');
+  $('#langs').innerHTML = D.langs.map(([n, l]) => `<div class="skill"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#skills').innerHTML = D.skills.map(([n, l]) => `<div class="skill"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#traits').innerHTML = D.traits.map(x => `<li>${esc(x)}</li>`).join('');
+  $('#progress').innerHTML = D.progress.map(([n, w]) => `<div class="item"><b>${esc(n)}</b><small class="st-prep">${esc(w)}</small></div>`).join('');
+  $('#beyond').textContent = D.beyond;
+  </script>
+</body>
+</html>

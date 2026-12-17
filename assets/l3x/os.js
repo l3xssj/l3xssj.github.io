@@ -253,10 +253,10 @@ function render(name, body, w, arg) {
   const L = getLang();
   if (name === 'about') {
     body.innerHTML = `<div class="app"><p class="mono" style="font-size:10.5px;color:var(--acc);letter-spacing:.16em;margin:0 0 8px">L3X // IDENTITY</p><h2>Alex González Martos</h2>
-      <dl class="kv"><dt>Alias</dt><dd>Lex / L3X</dd><dt>${tx('Edad', 'Edat', 'Age')}</dt><dd>22</dd><dt>Base</dt><dd>${t({ es: 'Barcelona, España', ca: 'Barcelona, Espanya', en: 'Barcelona, Spain' })}</dd><dt>${tx('Idiomas', 'Idiomes', 'Languages')}</dt><dd>ES · CA · EN B1–B2</dd></dl>
+      <dl class="kv"><dt>Alias</dt><dd>Lex / L3X</dd><dt>${tx('Edad', 'Edat', 'Age')}</dt><dd>22</dd><dt>Base</dt><dd>${t({ es: 'Barcelona, España', ca: 'Barcelona, Espanya', en: 'Barcelona, Spain' })}</dd><dt>${tx('Idiomas', 'Idiomes', 'Languages')}</dt><dd>ES · CA · EN B2</dd></dl>
       <p>${esc(t('id.p1'))}</p><p>${esc(t('id.p2'))}</p><p>${esc(t('id.p3'))}</p>
       <h3>${tx('Intereses', 'Interessos', 'Interests')}</h3><div class="traits">${INTERESTS.map(i => `<span title="${esc(i[L][1])}">${esc(i[L][0])}</span>`).join('')}</div>
-      <h3>${tx('Formación', 'Formació', 'Education')}</h3><ul class="app-list">${EDUCATION.map(e => `<li><button type="button" data-goto="#conocimiento"><span><b>${esc(t(e.title))}</b><small>${esc(e.when)} · ${esc(e.where)}</small></span></button></li>`).join('')}</ul>
+      <h3>${tx('Formación', 'Formació', 'Education')}</h3><ul class="app-list">${EDUCATION.map(e => `<li><button type="button" data-goto="#perfil"><span><b>${esc(t(e.title))}</b><small>${esc(e.when)} · ${esc(e.where)}</small></span></button></li>`).join('')}</ul>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><a class="btn btn-primary btn-sm" href="${LINKS.cv}" download>CV PDF ↓</a><a class="btn btn-ghost btn-sm" href="sobre-l3x.html">${tx('Historia completa', 'Història completa', 'Full story')} ↗</a></div></div>`;
   }
   if (name === 'projects') {
@@ -320,7 +320,7 @@ function render(name, body, w, arg) {
       <ul class="app-list">${SOCIALS.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer"><span><b>${esc(s.label)}</b><small>${esc(s.handle)}</small></span></a></li>`).join('')}</ul></div>`;
   }
   if (name === 'media') {
-    const imgs = [{ src: 'assets/img/proyecto-web.jpg', cap: tx('Versión anterior del portfolio', 'Versió anterior del portfolio', 'Previous version of the portfolio') }, ...DISCORD.filter(d => d.code).map(d => ({ src: d.icon, cap: d.name + ' · Discord' }))];
+    const imgs = [{ src: 'assets/img/proyecto-web-2026.jpg', cap: tx('La web actual', 'La web actual', 'The current site') }, ...DISCORD.filter(d => d.code).map(d => ({ src: d.icon, cap: d.name + ' · Discord' }))];
     body.innerHTML = `<div class="app"><h2>MEDIA</h2><p>${tx('Material real del proyecto: capturas e iconos de las comunidades.', 'Material real del projecte: captures i icones de les comunitats.', 'Real project material: screenshots and community icons.')}</p>
       <div class="gallery">${imgs.map((m, i) => `<button type="button" data-img="${i}" aria-label="${esc(m.cap)}"><img src="${m.src}" alt="" loading="lazy"></button>`).join('')}</div>
       <h3>Frequency Lab</h3><p>${esc(t('fq.p'))}</p><button type="button" class="btn btn-primary btn-sm" data-goto="#frecuencia">▶ Frequency Lab</button></div>`;
@@ -342,7 +342,7 @@ function render(name, body, w, arg) {
     const FS = {
       '/': [['pages', 'dir'], ['docs', 'dir'], ['communities', 'dir'], ['secret', unlocked ? 'dir' : 'lock']],
       '/pages': [['sobre-l3x.html', 'sobre-l3x.html'], ['proyectos.html', 'proyectos.html'], ['habilidades.html', 'habilidades.html'], ['formacion.html', 'formacion.html'], ['experiencia.html', 'experiencia.html'], ['recursos.html', 'recursos.html'], ['contacto.html', 'contacto.html']],
-      '/docs': [['Alex-Gonzalez-Martos-CV.pdf', LINKS.cv], ['proyecto-web.jpg', 'assets/img/proyecto-web.jpg']],
+      '/docs': [['Alex-Gonzalez-CV-ES.pdf', LINKS.cv], ['Alex-Gonzalez-CV-EN.pdf', LINKS.cvEn], ['proyecto-web-2026.jpg', 'assets/img/proyecto-web-2026.jpg']],
       '/communities': DISCORD.filter(d => d.code).map(d => [d.code + '.inv', d.url]),
       '/secret': [['README.l3x', 'readme'], ['level-0', 'backrooms'], ['themes.cfg', 'themes']],
     };
