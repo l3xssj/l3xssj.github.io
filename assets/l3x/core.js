@@ -240,22 +240,26 @@ function updateTelemetry() {
   const td = $('#tm-disc'); if (td) td.textContent = `${String(found.size).padStart(2, '0')}/${DISCOVERIES.length}`;
 }
 function initChapters() {
-  const chs = $$('.ch');
+  // capítulos principales (00–08) y subcapítulos (.ch-sub) que heredan el número del anterior
+  const all = $$('.ch');
+  const chs = all.filter(c => !c.classList.contains('ch-sub'));
+  const idxOf = new Map(); let cur = 0;
+  all.forEach(c => { if (!c.classList.contains('ch-sub')) cur = chs.indexOf(c); idxOf.set(c, cur); });
   const links = $$('.dock a[data-ch]');
   const num = $('#hud-num'), name = $('#hud-name'), prog = $('#hud-progress');
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      const i = chs.indexOf(e.target);
+      const i = idxOf.get(e.target);
       num.textContent = String(i).padStart(2, '0');
       name.textContent = e.target.dataset.chName;
       document.documentElement.classList.toggle('past-entry', i > 0);
-      links.forEach((l, j) => { l.classList.toggle('is-active', j === i); if (j === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      links.forEach(l => { const on = +l.dataset.ch === i; l.classList.toggle('is-active', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
       if (!visited.has(i)) { visited.add(i); updateTelemetry(); if (visited.size === chs.length) unlock('traveler'); }
       document.dispatchEvent(new CustomEvent('l3x:chapter', { detail: { i, id: e.target.id } }));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  chs.forEach(c => io.observe(c));
+  all.forEach(c => io.observe(c));
   let ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
@@ -272,7 +276,7 @@ function initChapters() {
 
 /* revelado progresivo */
 function initReveal() {
-  const sel = '.ch-head, .identity-grid > *, .pillars, .universe, .lab-card, .dc-controls, .procs, .flow li, .diag, .faq, .gitlog, .stack > *, .cab, .freq, .mailblock, .connect-grid > *, .dc-bridge';
+  const sel = '.ch-head, .identity-grid > *, .pillars, .universe, .lab-card, .dc-controls, .procs, .flow li, .diag, .faq, .gitlog, .stack > *, .cab, .freq, .mailblock, .connect-grid > *, .dc-bridge, .pf-card, .pf-side > *, .pf-skills-head, .sg, .pf-self, .mw, .cr-card, .purpose';
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   const scan = () => $$(sel).forEach((el, i) => { if (el.classList.contains('rv')) return; el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
   scan();
@@ -342,20 +346,25 @@ function commands() {
   const sec = (id, n, label, kw) => ({ g: 'SECTIONS', ico: n, label, kw, run: () => goto('#' + id) });
   const list = [
     sec('entrada', '00', { es: 'Ir a inicio', ca: 'Anar a l’inici', en: 'Go home' }[L], 'home inicio entry top'),
-    sec('identidad', '01', { es: 'Abrir sobre mí', ca: 'Obrir sobre mi', en: 'Open about' }[L], 'about sobre identidad quien whoami'),
-    sec('universo', '02', { es: 'Mapa del universo', ca: 'Mapa de l’univers', en: 'Universe map' }[L], 'map mapa universo nodes skills'),
-    sec('laboratorio', '03', { es: 'Abrir proyectos', ca: 'Obrir projectes', en: 'Open projects' }[L], 'projects proyectos lab'),
-    sec('comunidades', '04', { es: 'Abrir Discord', ca: 'Obrir Discord', en: 'Open Discord' }[L], 'discord comunidades servers'),
-    sec('sistemas', '05', { es: 'Abrir servicios', ca: 'Obrir serveis', en: 'Open services' }[L], 'services servicios pc ayuda faq diagnostico'),
-    sec('conocimiento', '06', { es: 'Formación y habilidades', ca: 'Formació i habilitats', en: 'Education & skills' }[L], 'skills habilidades formacion education stack'),
-    sec('arcade', '07', 'Arcade', 'games juegos arcade play'),
+    sec('identidad', '01', { es: 'Sobre mí', ca: 'Sobre mi', en: 'About me' }[L], 'about sobre identidad quien whoami'),
+    sec('perfil', '02', { es: 'Perfil profesional en 30 s', ca: 'Perfil professional en 30 s', en: 'Professional profile in 30 s' }[L], 'perfil profile cv formacion education skills habilidades idiomas empresa recruiter'),
+    sec('laboratorio', '03', { es: 'Mi trabajo: proyectos', ca: 'La meva feina: projectes', en: 'My work: projects' }[L], 'projects proyectos lab trabajo work'),
+    sec('comunidades', '03B', { es: 'Las 14 comunidades de Discord', ca: 'Les 14 comunitats de Discord', en: 'The 14 Discord communities' }[L], 'discord comunidades servers'),
+    sec('sistemas', '04', { es: 'Lo que puedo hacer', ca: 'El que puc fer', en: 'What I can do' }[L], 'services servicios pc ayuda faq diagnostico'),
+    sec('mi-mundo', '05', { es: 'Mi mundo digital', ca: 'El meu món digital', en: 'My digital world' }[L], 'mundo world hobbies intereses gaming simracing musica'),
+    sec('mundo', 'W', 'L3X WORLD', 'world pistas tracks portal'),
+    sec('universo', '05C', { es: 'Mapa del universo', ca: 'Mapa de l’univers', en: 'Universe map' }[L], 'map mapa universo nodes'),
+    sec('creativo', '06', { es: 'Proyectos creativos', ca: 'Projectes creatius', en: 'Creative projects' }[L], 'youtube twitch streaming obs creativo creative'),
+    sec('arcade', '06B', 'Arcade', 'games juegos arcade play'),
     sec('frecuencia', 'FQ', 'Frequency Lab', 'music musica visualizer sequencer techno'),
-    sec('conexion', '08', { es: 'Abrir contacto', ca: 'Obrir contacte', en: 'Open contact' }[L], 'contact contacto email mail'),
+    sec('trayectoria', '07', { es: 'Mi trayectoria', ca: 'La meva trajectòria', en: 'My journey' }[L], 'journey trayectoria timeline camino historia'),
+    sec('conexion', '08', { es: 'Contacto', ca: 'Contacte', en: 'Contact' }[L], 'contact contacto email mail'),
     { g: 'SYSTEM', ico: 'OS', label: { es: 'Arrancar L3X OS', ca: 'Arrencar L3X OS', en: 'Boot L3X OS' }[L], kw: 'os desktop escritorio workspace', run: () => open('os') },
     { g: 'SYSTEM', ico: '>_', label: { es: 'Abrir terminal', ca: 'Obrir terminal', en: 'Open terminal' }[L], kw: 'terminal shell console cli', run: () => open('terminal') },
     { g: 'SYSTEM', ico: '⚙', label: t('ui.settings'), kw: 'settings ajustes config accesibilidad', run: () => open('settings') },
     { g: 'SYSTEM', ico: '@', label: { es: 'Copiar email', ca: 'Copiar correu', en: 'Copy email' }[L], kw: 'copy email mail correo', run: () => copy(LINKS.email) },
-    { g: 'SYSTEM', ico: 'CV', label: { es: 'Descargar CV (PDF)', ca: 'Descarregar CV (PDF)', en: 'Download CV (PDF)' }[L], kw: 'cv curriculum pdf resume', run: () => { const a = document.createElement('a'); a.href = LINKS.cv; a.download = ''; a.click(); } },
+    { g: 'SYSTEM', ico: 'CV', label: { es: 'Descargar CV (PDF)', ca: 'Descarregar CV (PDF)', en: 'Download CV (PDF)' }[L], kw: 'cv curriculum pdf resume', run: () => { const a = document.createElement('a'); a.href = L === 'en' ? LINKS.cvEn : LINKS.cv; a.download = ''; a.click(); } },
+    { g: 'SYSTEM', ico: 'IN', label: { es: 'Presentación profesional online', ca: 'Presentació professional en línia', en: 'Online professional profile' }[L], kw: 'perfil profile presentacion english cv', run: () => { location.href = LINKS.profile + (L === 'es' ? '' : '?lang=' + L); } },
     { g: 'SYSTEM', ico: S.sound ? '♪' : '∅', label: S.sound ? { es: 'Silenciar sonido', ca: 'Silenciar so', en: 'Mute sound' }[L] : { es: 'Activar sonido', ca: 'Activar so', en: 'Enable sound' }[L], kw: 'sound sonido audio mute', run: () => set({ sound: !S.sound }) },
     ...['midnight', 'violet', 'mono', 'aurora', 'terminal', 'minimal', 'halftone'].map(th => ({ g: 'THEMES', ico: '◐', label: `Theme: ${th}`, kw: 'theme tema ' + th, run: () => set({ theme: th }) })),
     ...[['es', 'Español'], ['ca', 'Català'], ['en', 'English']].map(([c, n]) => ({ g: 'LANGUAGE', ico: c.toUpperCase(), label: n, kw: 'language idioma lang ' + c, run: () => changeLang(c) })),
@@ -526,11 +535,15 @@ const TRAVEL = [
   [['mundo', 'world', 'mon', 'l3xworld', 'pistas', 'tracks'], '#mundo'],
   [['portal', 'puertas', 'doors', 'trama', 'halftone'], '#portal'],
   [['sobre', 'about', 'identidad', 'identity', 'identitat', 'lex', 'alex', 'yo', 'whoami'], '#identidad'],
+  [['perfil', 'profile', 'cv', 'curriculum', 'resume', 'empresa'], '#perfil'],
+  [['mimundo', 'hobbies', 'intereses', 'beyond'], '#mi-mundo'],
+  [['creativo', 'creative', 'youtube', 'twitch', 'stream', 'obs'], '#creativo'],
+  [['trayectoria', 'journey', 'camino', 'timeline', 'historia'], '#trayectoria'],
   [['mapa', 'map', 'universo', 'universe', 'univers', 'nodos', 'nodes'], '#universo'],
   [['proyectos', 'projects', 'projectes', 'lab', 'laboratorio'], '#laboratorio'],
   [['discord', 'comunidades', 'communities', 'comunitats', 'servers', 'servidores'], '#comunidades'],
   [['servicios', 'services', 'serveis', 'ayuda', 'help', 'pc', 'faq'], '#sistemas'],
-  [['skills', 'habilidades', 'formacion', 'education', 'formacio', 'stack', 'saber'], '#conocimiento'],
+  [['skills', 'habilidades', 'formacion', 'education', 'formacio', 'stack', 'saber'], '#perfil'],
   [['arcade', 'juegos', 'games', 'jocs', 'play'], '#arcade'],
   [['musica', 'music', 'techno', 'frecuencia', 'frequency', 'dj', 'seq'], '#frecuencia'],
   [['contacto', 'contact', 'contacte', 'email', 'mail', 'hola', 'hello'], '#conexion'],

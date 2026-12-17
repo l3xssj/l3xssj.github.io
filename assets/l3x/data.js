@@ -17,7 +17,9 @@ export const LINKS = {
   x: 'https://x.com/l3xssj',
   phone: 'tel:+34683269557',
   phoneLabel: '683 26 95 57',
-  cv: 'assets/cv/Alex-Gonzalez-Martos-CV.pdf',
+  cv: 'assets/cv/Alex-Gonzalez-CV-ES.pdf',
+  cvEn: 'assets/cv/Alex-Gonzalez-CV-EN.pdf',
+  profile: 'perfil.html',
 };
 
 export const SOCIALS = [
@@ -34,7 +36,7 @@ export const PROFILE = {
   alias: 'Lex / L3X',
   age: 22,
   city: { es: 'Barcelona, España', ca: 'Barcelona, Espanya', en: 'Barcelona, Spain' },
-  languages: { es: 'ES · CA · EN (B1–B2)', ca: 'ES · CA · EN (B1–B2)', en: 'ES · CA · EN (B1–B2)' },
+  languages: { es: 'ES · CA (nativo) · EN B2', ca: 'ES · CA (natiu) · EN B2', en: 'ES · CA (native) · EN B2' },
 };
 
 /* ───────── DISCORD — L3X COMMUNITY ARCHIVE ─────────
@@ -128,7 +130,20 @@ export const VERIF = {
 
 /* ───────── PROJECT LAB ───────── */
 export const PROJECTS = [
-  { id: 'web', code: 'PRJ-001', kind: 'web', hue: 268, cover: 'assets/img/proyecto-web.jpg',
+  { id: 'web', status: 'personal', skills: ['web','ai'],
+    evolution: [
+      { when: '05 / 2026', t: { es: 'Primera versión en GitHub Pages: un currículum online.', ca: 'Primera versió a GitHub Pages: un currículum en línia.', en: 'First version on GitHub Pages: an online CV.' } },
+      { when: '10 / 2026', t: { es: 'Reconstrucción completa: nuevas páginas y estructura.', ca: 'Reconstrucció completa: pàgines i estructura noves.', en: 'Full rebuild: new pages and structure.' } },
+      { when: '12 / 2026', t: { es: 'Rediseño profesional y, después, el universo L3X: núcleo 3D, L3X OS, terminal, arcade y L3X WORLD.', ca: 'Redisseny professional i, després, l’univers L3X: nucli 3D, L3X OS, terminal, arcade i L3X WORLD.', en: 'Professional redesign, then the L3X universe: 3D core, L3X OS, terminal, arcade and L3X WORLD.' } },
+      { when: '12 / 2026', t: { es: 'Esta versión: la web cuenta quién soy, no solo qué hago.', ca: 'Aquesta versió: la web explica qui soc, no només què faig.', en: 'This version: the site tells who I am, not only what I do.' } },
+    ],
+    decisions: { es: ['Sin frameworks pesados: HTML, CSS y JavaScript a mano.', 'El contenido vive en un archivo de datos, separado del diseño, para poder ampliarlo fácil.', 'Primero el móvil y la accesibilidad; los efectos se apagan si pides menos movimiento.'],
+      ca: ['Sense frameworks pesants: HTML, CSS i JavaScript a mà.', 'El contingut viu en un fitxer de dades, separat del disseny, per poder-lo ampliar fàcilment.', 'Primer el mòbil i l’accessibilitat; els efectes s’apaguen si demanes menys moviment.'],
+      en: ['No heavy frameworks: hand-written HTML, CSS and JavaScript.', 'Content lives in a data file, separate from the design, so it’s easy to extend.', 'Mobile and accessibility first; effects switch off if you ask for less motion.'] },
+    learn: { es: ['Organizar un proyecto grande por módulos.', 'Usar Git y GitHub para guardar cada versión.', 'Que una web bonita también tiene que cargar rápido y leerse bien.'],
+      ca: ['Organitzar un projecte gran per mòduls.', 'Fer servir Git i GitHub per desar cada versió.', 'Que una web bonica també ha de carregar ràpid i llegir-se bé.'],
+      en: ['Organising a large project into modules.', 'Using Git and GitHub to keep every version.', 'A good-looking site also has to load fast and read well.'] },
+    code: 'PRJ-001', kind: 'web', hue: 268, cover: 'assets/img/proyecto-web-2026.jpg',
     title: { es: 'Espacio digital LEX / L3X', ca: 'Espai digital LEX / L3X', en: 'LEX / L3X digital space' },
     kicker: { es: 'Arquitectura web', ca: 'Arquitectura web', en: 'Web architecture' },
     body: { es: 'Mi web personal, diseñada y programada por mí con HTML, CSS y JavaScript sin frameworks pesados y publicada en GitHub Pages. Empezó como un currículum estático y hoy es este universo: L3X OS, terminal, arcade, mapa navegable y archivo de comunidades.',
@@ -136,7 +151,7 @@ export const PROJECTS = [
       en: 'My personal site, designed and coded by me in HTML, CSS and JavaScript with no heavy frameworks, published on GitHub Pages. It started as a static CV and is now this universe: L3X OS, terminal, arcade, a navigable map and a community archive.' },
     tags: ['HTML5', 'CSS3', 'JavaScript', 'WebGL', 'Web Audio', 'GitHub Pages'],
     links: [{ l: { es: 'Web en vivo', ca: 'Web en viu', en: 'Live site' }, u: LINKS.web }, { l: { es: 'Código', ca: 'Codi', en: 'Code' }, u: LINKS.repo }] },
-  { id: 'discord', code: 'PRJ-002', kind: 'community', hue: 300,
+  { id: 'discord', status: 'done', skills: ['comm'], code: 'PRJ-002', kind: 'community', hue: 300,
     title: { es: 'Colección Discord Communities', ca: 'Col·lecció Discord Communities', en: 'Discord Communities collection' },
     kicker: { es: 'Comunidades digitales', ca: 'Comunitats digitals', en: 'Digital communities' },
     body: { es: 'Diseño estructural, permisos, canales, pantallas de bienvenida, bots y verificación en 14 servidores de Discord para streamers, ligas de simracing y comunidades sociales. Ninguno usa la misma plantilla.',
@@ -144,7 +159,7 @@ export const PROJECTS = [
       en: 'Structure, permissions, channels, welcome screens, bots and verification across 14 Discord servers for streamers, simracing leagues and social communities. No two share a template.' },
     tags: ['Discord', 'Onboarding', 'Roles', 'Bots', 'Moderación'],
     links: [{ l: { es: 'Abrir archivo', ca: 'Obrir arxiu', en: 'Open archive' }, u: '#comunidades' }] },
-  { id: 'systems', code: 'PRJ-003', kind: 'systems', hue: 190,
+  { id: 'systems', status: 'personal', skills: ['sys'], code: 'PRJ-003', kind: 'systems', hue: 190,
     title: { es: 'Optimización, diagnóstico y soporte', ca: 'Optimització, diagnòstic i suport', en: 'Optimisation, diagnostics & support' },
     kicker: { es: 'Sistemas & hardware', ca: 'Sistemes & maquinari', en: 'Systems & hardware' },
     body: { es: 'Metodología propia para equipos lentos o inestables en Windows y Linux/Ubuntu: procesos, drivers, almacenamiento, temperaturas y compatibilidad de componentes, documentada en el checklist interactivo de diagnóstico.',
@@ -152,15 +167,15 @@ export const PROJECTS = [
       en: 'My own method for slow or unstable machines on Windows and Linux/Ubuntu: processes, drivers, storage, temperatures and component compatibility, documented in the interactive diagnostic checklist.' },
     tags: ['Windows', 'Ubuntu', 'Hardware', 'Checklist'],
     links: [{ l: { es: 'Abrir diagnóstico', ca: 'Obrir diagnòstic', en: 'Open diagnostic' }, u: '#sistemas' }] },
-  { id: 'av', code: 'PRJ-004', kind: 'av', hue: 330,
+  { id: 'av', status: 'personal', skills: ['av'], code: 'PRJ-004', kind: 'av', hue: 330,
     title: { es: 'Edición de vídeo, imagen y sonido', ca: 'Edició de vídeo, imatge i so', en: 'Video, image & sound editing' },
     kicker: { es: 'Audiovisual & edición', ca: 'Audiovisual & edició', en: 'Audiovisual & editing' },
-    body: { es: 'Montaje, ritmo visual, motion graphics, retoque y tratamiento de audio con Premiere, After Effects, Sony Vegas, Photoshop y GIMP dentro del CFGM en Vídeo, Disc-Jockey y Sonido de La Salle Barceloneta.',
-      ca: 'Muntatge, ritme visual, motion graphics, retoc i tractament d’àudio amb Premiere, After Effects, Sony Vegas, Photoshop i GIMP dins del CFGM en Vídeo, Disc-Jockey i So de La Salle Barceloneta.',
-      en: 'Editing, visual rhythm, motion graphics, retouching and audio work with Premiere, After Effects, Sony Vegas, Photoshop and GIMP, within the Video, DJ & Sound vocational programme at La Salle Barceloneta.' },
+    body: { es: 'Montaje, ritmo visual, motion graphics, retoque y tratamiento de audio con Premiere, After Effects, Sony Vegas, Photoshop y GIMP. Lo que hago para mis propias piezas y contenido, y la base de los proyectos de YouTube y Twitch que estoy preparando.',
+      ca: 'Muntatge, ritme visual, motion graphics, retoc i tractament d’àudio amb Premiere, After Effects, Sony Vegas, Photoshop i GIMP. El que faig per a les meves pròpies peces i contingut, i la base dels projectes de YouTube i Twitch que estic preparant.',
+      en: 'Editing, visual rhythm, motion graphics, retouching and audio work with Premiere, After Effects, Sony Vegas, Photoshop and GIMP. What I do for my own pieces and content, and the base for the YouTube and Twitch projects I’m preparing.' },
     tags: ['Premiere', 'After Effects', 'Sony Vegas', 'Photoshop', 'GIMP', 'Audio'],
-    links: [{ l: { es: 'Ver formación', ca: 'Veure formació', en: 'See education' }, u: '#conocimiento' }] },
-  { id: 'code', code: 'PRJ-005', kind: 'code', hue: 150,
+    links: [{ l: { es: 'Ver proyectos creativos', ca: 'Veure projectes creatius', en: 'See creative projects' }, u: '#creativo' }] },
+  { id: 'code', status: 'experiment', skills: ['ai','web','comm'], code: 'PRJ-005', kind: 'code', hue: 150,
     title: { es: 'Código, bots y experimentación', ca: 'Codi, bots i experimentació', en: 'Code, bots & experiments' },
     kicker: { es: 'Perfil & repositorios', ca: 'Perfil & repositoris', en: 'Profile & repositories' },
     body: { es: 'Repositorios, prototipos web y pruebas técnicas con herramientas de desarrollo, inteligencia artificial y automatización, publicados en mi perfil de GitHub.',
@@ -168,6 +183,30 @@ export const PROJECTS = [
       en: 'Repositories, web prototypes and technical experiments with dev tooling, AI and automation, published on my GitHub profile.' },
     tags: ['GitHub', 'Bots', 'IA', 'Automatización'],
     links: [{ l: { es: 'Visitar GitHub', ca: 'Visitar GitHub', en: 'Visit GitHub' }, u: LINKS.github }] },
+  { id: 'playground', status: 'experiment', skills: ['web'], code: 'PRJ-006', kind: 'code', hue: 45,
+    title: { es: 'Arcade y secuenciador L3X', ca: 'Arcade i seqüenciador L3X', en: 'L3X arcade & sequencer' },
+    kicker: { es: 'Experimentos jugables', ca: 'Experiments jugables', en: 'Playable experiments' },
+    body: { es: 'Seis minijuegos, una terminal, un sistema operativo de mentira y un secuenciador techno hechos a mano para esta web. Sirven para practicar JavaScript, Canvas y Web Audio sin presión: si algo se rompe, se aprende.',
+      ca: 'Sis minijocs, una terminal, un sistema operatiu de mentida i un seqüenciador techno fets a mà per a aquesta web. Serveixen per practicar JavaScript, Canvas i Web Audio sense pressió: si alguna cosa es trenca, s’aprèn.',
+      en: 'Six mini-games, a terminal, a pretend operating system and a techno sequencer, all hand-made for this site. A pressure-free way to practise JavaScript, Canvas and Web Audio: if something breaks, I learn.' },
+    tags: ['JavaScript', 'Canvas', 'Web Audio', 'Juegos'],
+    links: [{ l: { es: 'Ir al arcade', ca: 'Anar a l’arcade', en: 'Go to the arcade' }, u: '#arcade' }] },
+  { id: 'youtube', status: 'wip', skills: ['av', 'ai'], code: 'PRJ-007', kind: 'creative', hue: 350,
+    title: { es: 'Canal de YouTube + IA', ca: 'Canal de YouTube + IA', en: 'YouTube channel + AI' },
+    kicker: { es: 'Idea en desarrollo', ca: 'Idea en desenvolupament', en: 'Idea in development' },
+    body: { es: 'Un canal donde mezclar tecnología, creación digital e inteligencia artificial. Ahora mismo está en fase de preparación: identidad visual, formato y primeras ideas. Sin vídeos publicados todavía.',
+      ca: 'Un canal on barrejar tecnologia, creació digital i intel·ligència artificial. Ara mateix és en fase de preparació: identitat visual, format i primeres idees. Encara sense vídeos publicats.',
+      en: 'A channel mixing technology, digital creation and artificial intelligence. Right now it’s in preparation: visual identity, format and first ideas. No videos published yet.' },
+    tags: ['YouTube', 'IA', 'Edición', 'Identidad visual'],
+    links: [{ l: { es: 'Ver en proyectos creativos', ca: 'Veure a projectes creatius', en: 'See in creative projects' }, u: '#creativo' }] },
+  { id: 'twitch', status: 'wip', skills: ['av'], code: 'PRJ-008', kind: 'creative', hue: 275,
+    title: { es: 'Twitch y streaming', ca: 'Twitch i streaming', en: 'Twitch & streaming' },
+    kicker: { es: 'Idea en desarrollo', ca: 'Idea en desenvolupament', en: 'Idea in development' },
+    body: { es: 'Preparación de un canal de directos: escenas y configuración en OBS, overlays, gráficos e identidad visual. Es un proyecto en construcción, no una carrera consolidada.',
+      ca: 'Preparació d’un canal de directes: escenes i configuració a OBS, overlays, gràfics i identitat visual. És un projecte en construcció, no una carrera consolidada.',
+      en: 'Preparing a live-stream channel: OBS scenes and setup, overlays, graphics and visual identity. A project under construction, not an established career.' },
+    tags: ['Twitch', 'OBS', 'Overlays', 'Gráficos'],
+    links: [{ l: { es: 'Ver en proyectos creativos', ca: 'Veure a projectes creatius', en: 'See in creative projects' }, u: '#creativo' }] },
 ];
 
 /* ───────── SERVICES (como procesos del sistema) ───────── */
@@ -245,62 +284,176 @@ export const FAQ = [
     a: { es: 'Organización de categorías y canales, jerarquía de roles y permisos, bienvenida, verificación, bots esenciales y moderación adaptada al proyecto.', ca: 'Organització de categories i canals, jerarquia de rols i permisos, benvinguda, verificació, bots essencials i moderació adaptada al projecte.', en: 'Categories and channels, role and permission hierarchy, welcome, verification, essential bots and moderation fitted to the project.' } },
 ];
 
-/* ───────── KNOWLEDGE ───────── */
+/* ───────── PERFIL PROFESIONAL ─────────
+   Fuente: CV actual (diciembre 2026). Solo lo documentado. */
 export const EDUCATION = [
-  { when: '2023 – 2026', where: 'La Salle Barceloneta',
-    title: { es: 'CFGM Imagen y Sonido: Vídeo, Disc-Jockey y Sonido (dual)', ca: 'CFGM Imatge i So: Vídeo, Disc-Jockey i So (dual)', en: 'Vocational diploma in Image & Sound: Video, DJ & Sound (dual)' },
-    tags: ['Edición de vídeo', 'Imagen', 'Audio', 'After Effects', 'Photoshop', 'Premiere', 'GIMP', 'Sony Vegas'] },
-  { when: 'SMR', where: 'Ins Lliçà',
-    title: { es: 'Sistemas Microinformáticos y Redes', ca: 'Sistemes Microinformàtics i Xarxes', en: 'Microcomputer Systems & Networks' },
-    tags: ['Hardware', 'Redes', 'Linux', 'Ubuntu', 'Reparación y mantenimiento', 'Backups', 'Bases de datos', 'Correo electrónico', 'C++', 'Ofimática'] },
-  { when: '2016 – 2020', where: 'Ins Lliçà',
+  { when: '2016 – 2020', where: 'Institut de Lliçà d’Amunt',
     title: { es: 'Educación Secundaria Obligatoria (ESO)', ca: 'Educació Secundària Obligatòria (ESO)', en: 'Compulsory Secondary Education (ESO)' }, tags: [] },
+];
+
+/* Lo que está en marcha. status: prep (preparando) · build (en construcción) · open (buscando) */
+export const GOALS = [
+  { id: 'career', status: 'open', t: { es: 'Primera oportunidad profesional', ca: 'Primera oportunitat professional', en: 'First professional opportunity' },
+    d: { es: 'Atención al cliente y entornos tecnológicos o digitales, con ganas de crecer.', ca: 'Atenció al client i entorns tecnològics o digitals, amb ganes de créixer.', en: 'Customer service and tech or digital environments, eager to grow.' } },
+  { id: 'advanced', status: 'prep', t: { es: 'Examen de inglés nivel Advanced', ca: 'Examen d’anglès nivell Advanced', en: 'English Advanced-level exam' },
+    d: { es: 'En preparación. Todavía no está aprobado.', ca: 'En preparació. Encara no està aprovat.', en: 'Preparing for it. Not passed yet.' } },
+  { id: 'license', status: 'prep', t: { es: 'Permiso de conducir', ca: 'Permís de conduir', en: 'Driving licence' },
+    d: { es: 'Preparando el examen. Todavía no lo tengo.', ca: 'Preparant l’examen. Encara no el tinc.', en: 'Preparing for the test. I don’t have it yet.' } },
+  { id: 'youtube', status: 'build', t: { es: 'Canal de YouTube + IA', ca: 'Canal de YouTube + IA', en: 'YouTube channel + AI' },
+    d: { es: 'En construcción: formato, identidad y primeras ideas.', ca: 'En construcció: format, identitat i primeres idees.', en: 'Under construction: format, identity and first ideas.' } },
+  { id: 'twitch', status: 'build', t: { es: 'Twitch y streaming', ca: 'Twitch i streaming', en: 'Twitch & streaming' },
+    d: { es: 'En construcción: OBS, overlays e identidad visual.', ca: 'En construcció: OBS, overlays i identitat visual.', en: 'Under construction: OBS, overlays and visual identity.' } },
+];
+export const GOAL_STATUS = {
+  prep: { es: 'En preparación', ca: 'En preparació', en: 'Preparing' },
+  build: { es: 'En construcción', ca: 'En construcció', en: 'Under construction' },
+  open: { es: 'Buscando', ca: 'Buscant', en: 'Looking' },
+};
+
+/* Estado de cada proyecto: siempre diferenciado */
+export const STATUS = {
+  done: { es: 'Terminado', ca: 'Acabat', en: 'Finished' },
+  personal: { es: 'Proyecto personal', ca: 'Projecte personal', en: 'Personal project' },
+  experiment: { es: 'Experimento', ca: 'Experiment', en: 'Experiment' },
+  wip: { es: 'En desarrollo', ca: 'En desenvolupament', en: 'In development' },
+};
+
+/* Habilidades conectadas con proyectos y servicios (sin porcentajes) */
+export const SKILLS = [
+  { id: 'sys', tag: 'SYS', n: { es: 'Informática y sistemas', ca: 'Informàtica i sistemes', en: 'Computing & systems' },
+    items: ['Windows', 'Linux · Ubuntu', 'Montaje de PC', 'Hardware', 'Optimización', 'Mantenimiento', 'Copias de seguridad'], services: ['pc', 'opt'] },
+  { id: 'web', tag: 'WEB', n: { es: 'Desarrollo web', ca: 'Desenvolupament web', en: 'Web development' },
+    items: ['HTML5', 'CSS3', 'JavaScript', 'Diseño responsive', 'Git · GitHub', 'GitHub Pages'], services: ['web'] },
+  { id: 'comm', tag: 'COMM', n: { es: 'Comunidades y bots', ca: 'Comunitats i bots', en: 'Communities & bots' },
+    items: ['Discord', 'Estructura de servidores', 'Roles y permisos', 'Onboarding', 'Bots', 'Moderación'], services: ['discord-new', 'discord-cfg'] },
+  { id: 'av', tag: 'AV', n: { es: 'Vídeo, imagen y streaming', ca: 'Vídeo, imatge i streaming', en: 'Video, image & streaming' },
+    items: ['Edición de vídeo', 'Edición de imagen', 'Premiere', 'After Effects', 'Sony Vegas', 'Photoshop', 'GIMP', 'OBS', 'Audio'], services: ['av'] },
+  { id: 'ai', tag: 'AI', n: { es: 'IA y herramientas digitales', ca: 'IA i eines digitals', en: 'AI & digital tools' },
+    items: ['Herramientas de IA', 'Automatizaciones', 'Nuevas apps y programas'], services: [] },
 ];
 
 export const SELF_TAUGHT = [
   { es: ['Desarrollo web', 'HTML, CSS, JavaScript y publicación en GitHub Pages, aprendiendo al diseñar y mejorar webs propias como esta.'], ca: ['Desenvolupament web', 'HTML, CSS, JavaScript i publicació a GitHub Pages, aprenent en dissenyar i millorar webs pròpies com aquesta.'], en: ['Web development', 'HTML, CSS, JavaScript and GitHub Pages, learnt by designing and improving my own sites like this one.'] },
+  { es: ['Hardware y sistemas', 'Montando, configurando y optimizando equipos, probando programas y sistemas operativos, e investigando cuando algo falla.'], ca: ['Maquinari i sistemes', 'Muntant, configurant i optimitzant equips, provant programes i sistemes operatius, i investigant quan alguna cosa falla.'], en: ['Hardware & systems', 'Building, configuring and optimising machines, trying out programs and operating systems, and digging in when something fails.'] },
   { es: ['Discord y bots', 'Creación y configuración de 14 servidores: estructura, roles, permisos, moderación, onboarding, bots y automatización.'], ca: ['Discord i bots', 'Creació i configuració de 14 servidors: estructura, rols, permisos, moderació, onboarding, bots i automatització.'], en: ['Discord & bots', 'Building and configuring 14 servers: structure, roles, permissions, moderation, onboarding, bots and automation.'] },
-  { es: ['Herramientas digitales e IA', 'Exploración práctica de herramientas de desarrollo e inteligencia artificial para potenciar flujos de trabajo.'], ca: ['Eines digitals i IA', 'Exploració pràctica d’eines de desenvolupament i intel·ligència artificial per potenciar fluxos de treball.'], en: ['Digital tools & AI', 'Hands-on exploration of dev tooling and AI to improve workflows.'] },
+  { es: ['Herramientas digitales e IA', 'Exploración práctica de herramientas de inteligencia artificial y nuevas apps para crear y trabajar mejor.'], ca: ['Eines digitals i IA', 'Exploració pràctica d’eines d’intel·ligència artificial i apps noves per crear i treballar millor.'], en: ['Digital tools & AI', 'Hands-on exploration of AI tools and new apps to create and work better.'] },
 ];
 
 export const LANGS = [
-  { es: 'Castellano · lengua materna', ca: 'Castellà · llengua materna', en: 'Spanish · native' },
-  { es: 'Catalán · lengua materna', ca: 'Català · llengua materna', en: 'Catalan · native' },
-  { es: 'Inglés · comprensión auditiva B2 · lectora B1 · interacción oral B2 · escrita B1 · producción oral A2', ca: 'Anglès · comprensió oral B2 · lectora B1 · interacció oral B2 · escrita B1 · producció oral A2', en: 'English · listening B2 · reading B1 · spoken interaction B2 · writing B1 · spoken production A2' },
+  { es: 'Español · nativo', ca: 'Castellà · natiu', en: 'Spanish · native' },
+  { es: 'Catalán · nativo', ca: 'Català · natiu', en: 'Catalan · native' },
+  { es: 'Inglés · B2', ca: 'Anglès · B2', en: 'English · B2' },
 ];
 
 export const TRAITS = {
-  es: ['Curioso', 'Autodidacta', 'Resolutivo', 'Con iniciativa', 'Paciente', 'Creativo', 'Con ganas de aprender', 'Trabajo en equipo', 'Responsabilidad', 'Organización y puntualidad'],
-  ca: ['Curiós', 'Autodidacte', 'Resolutiu', 'Amb iniciativa', 'Pacient', 'Creatiu', 'Amb ganes d’aprendre', 'Treball en equip', 'Responsabilitat', 'Organització i puntualitat'],
-  en: ['Curious', 'Self-taught', 'Problem-solver', 'Proactive', 'Patient', 'Creative', 'Eager to learn', 'Team player', 'Responsible', 'Organised & punctual'],
+  es: ['Paciente', 'Resolver problemas', 'Ganas de aprender', 'Calma ante los problemas', 'Interés por la tecnología', 'Curioso', 'Autodidacta', 'Iniciativa', 'Técnico y creativo'],
+  ca: ['Pacient', 'Resoldre problemes', 'Ganes d’aprendre', 'Calma davant els problemes', 'Interès per la tecnologia', 'Curiós', 'Autodidacte', 'Iniciativa', 'Tècnic i creatiu'],
+  en: ['Patient', 'Problem-solving', 'Eager to learn', 'Calm under pressure', 'Interest in technology', 'Curious', 'Self-taught', 'Initiative', 'Technical & creative'],
 };
+
+/* ───────── MI TRAYECTORIA ─────────
+   Fechas reales (CV e historial de este repositorio). type: edu · web · comm · now · next · open
+   Para añadir un capítulo nuevo basta con añadir una entrada aquí. */
+export const JOURNEY = [
+  { when: '2016 – 2020', type: 'edu', t: { es: 'ESO · Institut de Lliçà d’Amunt', ca: 'ESO · Institut de Lliçà d’Amunt', en: 'Secondary education (ESO) · Institut de Lliçà d’Amunt' },
+    d: { es: 'Educación Secundaria Obligatoria. Mi formación académica documentada.', ca: 'Educació Secundària Obligatòria. La meva formació acadèmica documentada.', en: 'Compulsory secondary education. My documented academic background.' } },
+  { when: { es: 'Por el camino', ca: 'Pel camí', en: 'Along the way' }, type: 'comm', t: { es: '14 comunidades de Discord', ca: '14 comunitats de Discord', en: '14 Discord communities' },
+    d: { es: 'Servidores para streamers, una liga de simracing y comunidades sociales. Aprendo estructura, permisos, bots y moderación construyendo.', ca: 'Servidors per a streamers, una lliga de simracing i comunitats socials. Aprenc estructura, permisos, bots i moderació construint.', en: 'Servers for streamers, a simracing league and social communities. I learn structure, permissions, bots and moderation by building.' }, to: '#comunidades' },
+  { when: '05 / 2026', type: 'web', t: { es: 'Primera web en GitHub Pages', ca: 'Primera web a GitHub Pages', en: 'First site on GitHub Pages' },
+    d: { es: 'Un currículum online. El punto de partida de esta web.', ca: 'Un currículum en línia. El punt de partida d’aquesta web.', en: 'An online CV. Where this site started.' }, to: '#laboratorio' },
+  { when: '10 / 2026', type: 'web', t: { es: 'Reconstrucción completa', ca: 'Reconstrucció completa', en: 'Full rebuild' },
+    d: { es: 'Nuevas páginas, nueva estructura y más proyectos.', ca: 'Pàgines noves, estructura nova i més projectes.', en: 'New pages, new structure and more projects.' } },
+  { when: '12 / 2026', type: 'web', t: { es: 'El universo L3X', ca: 'L’univers L3X', en: 'The L3X universe' },
+    d: { es: 'Núcleo 3D, L3X OS, terminal, arcade, L3X WORLD y, ahora, una web que cuenta quién soy.', ca: 'Nucli 3D, L3X OS, terminal, arcade, L3X WORLD i, ara, una web que explica qui soc.', en: '3D core, L3X OS, terminal, arcade, L3X WORLD and now a site that tells who I am.' }, to: '#mundo' },
+  { when: { es: 'Ahora', ca: 'Ara', en: 'Now' }, type: 'now', t: { es: 'Preparando el siguiente paso', ca: 'Preparant el pas següent', en: 'Getting ready for the next step' },
+    d: { es: 'Preparando el examen Advanced de inglés y el permiso de conducir, y buscando mi primera oportunidad profesional.', ca: 'Preparant l’examen Advanced d’anglès i el permís de conduir, i buscant la meva primera oportunitat professional.', en: 'Preparing for the English Advanced exam and the driving test, and looking for my first professional opportunity.' }, to: '#perfil' },
+  { when: { es: 'Próximamente', ca: 'Properament', en: 'Coming up' }, type: 'next', t: { es: 'YouTube + IA y Twitch', ca: 'YouTube + IA i Twitch', en: 'YouTube + AI and Twitch' },
+    d: { es: 'Dos proyectos creativos en construcción.', ca: 'Dos projectes creatius en construcció.', en: 'Two creative projects under construction.' }, to: '#creativo' },
+  { when: '20XX', type: 'open', t: { es: 'Próximo capítulo', ca: 'Proper capítol', en: 'Next chapter' },
+    d: { es: 'Por escribir. Esta web crece conmigo.', ca: 'Per escriure. Aquesta web creix amb mi.', en: 'Still to be written. This site grows with me.' } },
+];
+
+/* ───────── MI MUNDO DIGITAL (más allá del trabajo) ───────── */
+export const MYWORLD = [
+  { id: 'tech', hue: 200, glyph: 'CPU', n: { es: 'Tecnología', ca: 'Tecnologia', en: 'Technology' },
+    line: { es: 'Me gusta entender cómo funcionan las cosas por dentro.', ca: 'M’agrada entendre com funcionen les coses per dins.', en: 'I like understanding how things work inside.' },
+    items: { es: ['Montar y configurar PCs', 'Investigar hardware', 'Optimizar Windows', 'Probar programas y sistemas operativos', 'Resolver problemas técnicos', 'Descubrir herramientas nuevas', 'Mejorar el rendimiento', 'Probar apps nuevas'],
+      ca: ['Muntar i configurar PCs', 'Investigar maquinari', 'Optimitzar Windows', 'Provar programes i sistemes operatius', 'Resoldre problemes tècnics', 'Descobrir eines noves', 'Millorar el rendiment', 'Provar apps noves'],
+      en: ['Building and setting up PCs', 'Researching hardware', 'Optimising Windows', 'Trying programs and operating systems', 'Solving technical problems', 'Discovering new tools', 'Improving performance', 'Trying new apps'] },
+    links: [['#sistemas', { es: 'Lo que puedo hacer', ca: 'El que puc fer', en: 'What I can do' }], ['project:systems', { es: 'Proyecto: optimización', ca: 'Projecte: optimització', en: 'Project: optimisation' }]] },
+  { id: 'dev', hue: 150, glyph: '</>', n: { es: 'Desarrollo y creación digital', ca: 'Desenvolupament i creació digital', en: 'Development & digital creation' },
+    line: { es: 'Crear algo desde cero y verlo funcionar.', ca: 'Crear alguna cosa des de zero i veure-la funcionar.', en: 'Making something from scratch and seeing it work.' },
+    items: { es: ['Webs e interfaces', 'HTML, CSS y JavaScript', 'GitHub', 'Proyectos desde cero', 'Servidores de Discord', 'Bots y automatizaciones', 'Inteligencia artificial'],
+      ca: ['Webs i interfícies', 'HTML, CSS i JavaScript', 'GitHub', 'Projectes des de zero', 'Servidors de Discord', 'Bots i automatitzacions', 'Intel·ligència artificial'],
+      en: ['Websites and interfaces', 'HTML, CSS and JavaScript', 'GitHub', 'Projects from scratch', 'Discord servers', 'Bots and automations', 'Artificial intelligence'] },
+    links: [['project:web', { es: 'Proyecto: esta web', ca: 'Projecte: aquesta web', en: 'Project: this site' }], ['#comunidades', { es: 'Las 14 comunidades', ca: 'Les 14 comunitats', en: 'The 14 communities' }]] },
+  { id: 'race', hue: 10, glyph: 'GT', n: { es: 'Gaming y motorsport', ca: 'Gaming i motorsport', en: 'Gaming & motorsport' },
+    line: { es: 'Velocidad, simulación y ajustar cada detalle.', ca: 'Velocitat, simulació i ajustar cada detall.', en: 'Speed, simulation and tuning every detail.' },
+    items: { es: ['Videojuegos de PC', 'Simracing', 'Assetto Corsa', 'iRacing', 'Simulación', 'Coches y motorsport', 'Configurar juegos y rendimiento'],
+      ca: ['Videojocs de PC', 'Simracing', 'Assetto Corsa', 'iRacing', 'Simulació', 'Cotxes i motorsport', 'Configurar jocs i rendiment'],
+      en: ['PC games', 'Simracing', 'Assetto Corsa', 'iRacing', 'Simulation', 'Cars and motorsport', 'Tuning games and performance'] },
+    links: [['#arcade', { es: 'Jugar en el arcade', ca: 'Jugar a l’arcade', en: 'Play in the arcade' }], ['#comunidades', { es: 'Liga de simracing en Discord', ca: 'Lliga de simracing a Discord', en: 'Simracing league on Discord' }]] },
+  { id: 'music', hue: 290, glyph: '♪', n: { es: 'Música', ca: 'Música', en: 'Music' },
+    line: { es: 'Casi siempre hay algo sonando mientras hago cosas.', ca: 'Gairebé sempre hi ha alguna cosa sonant mentre faig coses.', en: 'There’s almost always something playing while I work.' },
+    items: { es: ['Descubrir artistas', 'Música de fondo mientras trabajo', 'Hacer playlists', 'Coleccionar música', 'Techno y urbana'],
+      ca: ['Descobrir artistes', 'Música de fons mentre treballo', 'Fer playlists', 'Col·leccionar música', 'Techno i urbana'],
+      en: ['Discovering artists', 'Music in the background while I work', 'Making playlists', 'Collecting music', 'Techno and urban'] },
+    links: [['#frecuencia', { es: 'Probar el secuenciador', ca: 'Provar el seqüenciador', en: 'Try the sequencer' }]] },
+  { id: 'create', hue: 330, glyph: 'REC', n: { es: 'Creatividad y contenido', ca: 'Creativitat i contingut', en: 'Creativity & content' },
+    line: { es: 'Contar cosas con imagen, sonido y diseño.', ca: 'Explicar coses amb imatge, so i disseny.', en: 'Telling things through image, sound and design.' },
+    items: { es: ['Edición de vídeo', 'Edición de imágenes', 'Diseño audiovisual', 'OBS', 'Herramientas de streaming', 'Contenido para internet', 'IA aplicada a la creatividad'],
+      ca: ['Edició de vídeo', 'Edició d’imatges', 'Disseny audiovisual', 'OBS', 'Eines de streaming', 'Contingut per a internet', 'IA aplicada a la creativitat'],
+      en: ['Video editing', 'Image editing', 'Audiovisual design', 'OBS', 'Streaming tools', 'Internet content', 'AI applied to creativity'] },
+    links: [['#creativo', { es: 'Proyectos creativos', ca: 'Projectes creatius', en: 'Creative projects' }], ['project:av', { es: 'Proyecto: edición', ca: 'Projecte: edició', en: 'Project: editing' }]] },
+];
+
+/* ───────── PROYECTOS CREATIVOS (en construcción) ─────────
+   Sin seguidores, visitas ni resultados inventados. url: null hasta que exista el canal. */
+export const CREATIVE = [
+  { id: 'youtube', name: 'YOUTUBE + IA', hue: 350, url: null,
+    what: { es: 'Un canal para mezclar tecnología, creación digital e inteligencia artificial.', ca: 'Un canal per barrejar tecnologia, creació digital i intel·ligència artificial.', en: 'A channel mixing technology, digital creation and artificial intelligence.' },
+    steps: [
+      { done: true, t: { es: 'Idea y temática', ca: 'Idea i temàtica', en: 'Idea and theme' } },
+      { done: false, t: { es: 'Identidad visual y formato', ca: 'Identitat visual i format', en: 'Visual identity and format' } },
+      { done: false, t: { es: 'Primeros vídeos', ca: 'Primers vídeos', en: 'First videos' } },
+      { done: false, t: { es: 'Publicar el canal', ca: 'Publicar el canal', en: 'Launch the channel' } },
+    ] },
+  { id: 'twitch', name: 'TWITCH + STREAMING', hue: 275, url: null,
+    what: { es: 'Directos con identidad propia: escenas en OBS, overlays y gráficos hechos por mí.', ca: 'Directes amb identitat pròpia: escenes a OBS, overlays i gràfics fets per mi.', en: 'Streams with their own identity: OBS scenes, overlays and graphics made by me.' },
+    steps: [
+      { done: true, t: { es: 'Idea y temática', ca: 'Idea i temàtica', en: 'Idea and theme' } },
+      { done: false, t: { es: 'Configuración de OBS', ca: 'Configuració d’OBS', en: 'OBS setup' } },
+      { done: false, t: { es: 'Overlays e identidad visual', ca: 'Overlays i identitat visual', en: 'Overlays and visual identity' } },
+      { done: false, t: { es: 'Primer directo', ca: 'Primer directe', en: 'First stream' } },
+    ] },
+];
 
 /* ───────── UNIVERSE MAP — nodos reales + mapa de conocimiento ─────────
    Las conexiones son temáticas (cómo se relacionan las áreas), no métricas. */
 export const UNIVERSE = {
   nodes: [
     { id: 'lex', ring: 0, label: 'LEX', hue: 270, to: '#identidad',
-      info: { es: 'Alex González Martos, 22 años, Barcelona. Tecnología, creación audiovisual y comunidades digitales.', ca: 'Alex González Martos, 22 anys, Barcelona. Tecnologia, creació audiovisual i comunitats digitals.', en: 'Alex González Martos, 22, Barcelona. Technology, audiovisual creation and digital communities.' } },
+      info: { es: 'Alex González Martos, 22 años, Barcelona. Informática, tecnología, creación digital y comunidades.', ca: 'Alex González Martos, 22 anys, Barcelona. Informàtica, tecnologia, creació digital i comunitats.', en: 'Alex González Martos, 22, Barcelona. Computing, technology, digital creation and communities.' } },
     { id: 'hardware', ring: 1, label: 'HARDWARE', hue: 190, to: '#sistemas',
       info: { es: 'Montaje, diagnóstico, reparación y optimización de ordenadores.', ca: 'Muntatge, diagnòstic, reparació i optimització d’ordinadors.', en: 'Building, diagnosing, repairing and optimising computers.' },
       items: ['Montaje PC', 'Mantenimiento', 'Optimización', 'Backups'] },
     { id: 'systems', ring: 1, label: 'SYSTEMS', hue: 200, to: '#sistemas',
       info: { es: 'Windows, Linux y Ubuntu: configuración, arranque, drivers y procesos.', ca: 'Windows, Linux i Ubuntu: configuració, arrencada, drivers i processos.', en: 'Windows, Linux and Ubuntu: setup, boot, drivers and processes.' },
-      items: ['Windows', 'Linux', 'Ubuntu', 'C++', 'Bases de datos'] },
-    { id: 'network', ring: 2, label: 'NETWORKING', hue: 180, to: '#conocimiento',
-      info: { es: 'Redes, correo electrónico y servicios trabajados en el ciclo de Sistemas Microinformáticos y Redes.', ca: 'Xarxes, correu electrònic i serveis treballats al cicle de Sistemes Microinformàtics i Xarxes.', en: 'Networks, email and services studied in the Microcomputer Systems & Networks programme.' },
-      items: ['Redes', 'Correo', 'Ofimática'] },
+      items: ['Windows', 'Linux', 'Ubuntu', 'Optimización'] },
+    { id: 'creative', ring: 2, label: 'YOUTUBE / TWITCH', hue: 350, to: '#creativo',
+      info: { es: 'Dos proyectos creativos en construcción: un canal de YouTube con IA y un canal de Twitch con OBS, overlays e identidad propia.', ca: 'Dos projectes creatius en construcció: un canal de YouTube amb IA i un canal de Twitch amb OBS, overlays i identitat pròpia.', en: 'Two creative projects under construction: a YouTube channel with AI and a Twitch channel with OBS, overlays and its own identity.' },
+      items: ['YouTube', 'Twitch', 'OBS', 'IA'] },
     { id: 'web', ring: 1, label: 'WEB / DEV', hue: 150, to: '#laboratorio',
       info: { es: 'HTML, CSS y JavaScript, diseño responsivo, GitHub y GitHub Pages. Esta web es la prueba.', ca: 'HTML, CSS i JavaScript, disseny responsiu, GitHub i GitHub Pages. Aquesta web n’és la prova.', en: 'HTML, CSS and JavaScript, responsive design, GitHub and GitHub Pages. This site is the proof.' },
       items: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'] },
     { id: 'discord', ring: 1, label: 'DISCORD', hue: 245, to: '#comunidades',
       info: { es: '14 comunidades activas: arquitectura, roles, permisos, onboarding, verificación y bots.', ca: '14 comunitats actives: arquitectura, rols, permisos, onboarding, verificació i bots.', en: '14 active communities: architecture, roles, permissions, onboarding, verification and bots.' },
       items: ['Roles', 'Permisos', 'Onboarding', 'Moderación'] },
-    { id: 'ai', ring: 2, label: 'AI / AUTO', hue: 120, to: '#conocimiento',
+    { id: 'ai', ring: 2, label: 'AI / AUTO', hue: 120, to: '#perfil',
       info: { es: 'Exploración de herramientas de IA, bots y automatizaciones prácticas.', ca: 'Exploració d’eines d’IA, bots i automatitzacions pràctiques.', en: 'Exploring AI tools, bots and practical automations.' },
       items: ['Bots', 'IA', 'Workflows'] },
-    { id: 'av', ring: 1, label: 'AUDIOVISUAL', hue: 330, to: '#laboratorio',
-      info: { es: 'Vídeo, imagen y sonido. CFGM en Vídeo, Disc-Jockey y Sonido en La Salle Barceloneta.', ca: 'Vídeo, imatge i so. CFGM en Vídeo, Disc-Jockey i So a La Salle Barceloneta.', en: 'Video, image and sound. Video, DJ & Sound diploma at La Salle Barceloneta.' },
+    { id: 'av', ring: 1, label: 'AUDIOVISUAL', hue: 330, to: '#creativo',
+      info: { es: 'Vídeo, imagen y sonido: edición, retoque y diseño audiovisual para mis piezas y contenido.', ca: 'Vídeo, imatge i so: edició, retoc i disseny audiovisual per a les meves peces i contingut.', en: 'Video, image and sound: editing, retouching and audiovisual design for my own pieces and content.' },
       items: ['Premiere', 'After Effects', 'Sony Vegas', 'Photoshop', 'GIMP', 'Audio'] },
     { id: 'music', ring: 2, label: 'MUSIC', hue: 300, to: '#frecuencia',
       info: { es: 'Techno y música urbana española y argentina: Duki, YSY A, Funzo & Baby Loud, Pole. Playlists y nuevos sonidos.', ca: 'Techno i música urbana espanyola i argentina: Duki, YSY A, Funzo & Baby Loud, Pole. Playlists i sons nous.', en: 'Techno plus Spanish and Argentine urban music: Duki, YSY A, Funzo & Baby Loud, Pole. Playlists and new sounds.' },
@@ -310,18 +463,18 @@ export const UNIVERSE = {
       items: ['PC gaming', 'Simulación'] },
     { id: 'motor', ring: 2, label: 'MOTORSPORT', hue: 10, to: '#arcade',
       info: { es: 'Coches, motos, rally, circuitos, competición y simracing.', ca: 'Cotxes, motos, ral·li, circuits, competició i simracing.', en: 'Cars, bikes, rally, circuits, racing and simracing.' },
-      items: ['Simracing', 'Rally', 'Circuitos'] },
+      items: ['Simracing', 'Assetto Corsa', 'iRacing', 'Rally'] },
     { id: 'photo', ring: 2, label: 'PHOTO / TRAVEL', hue: 50, to: '#identidad',
       info: { es: 'Fotografía, viajes, mapas y geografía.', ca: 'Fotografia, viatges, mapes i geografia.', en: 'Photography, travel, maps and geography.' },
       items: ['Fotografía', 'Viajes', 'Geografía'] },
     { id: 'projects', ring: 1, label: 'PROJECTS', hue: 280, to: '#laboratorio',
-      info: { es: 'Cinco proyectos reales en el laboratorio: web, Discord, sistemas, audiovisual y código.', ca: 'Cinc projectes reals al laboratori: web, Discord, sistemes, audiovisual i codi.', en: 'Five real projects in the lab: web, Discord, systems, audiovisual and code.' } },
+      info: { es: 'Ocho proyectos, cada uno con su estado: terminados, personales, experimentos y en desarrollo.', ca: 'Vuit projectes, cadascun amb el seu estat: acabats, personals, experiments i en desenvolupament.', en: 'Eight projects, each with its status: finished, personal, experiments and in development.' } },
     { id: 'services', ring: 1, label: 'SERVICES', hue: 210, to: '#sistemas',
       info: { es: 'Seis servicios: PC, optimización, Discord (creación y configuración), web y edición audiovisual.', ca: 'Sis serveis: PC, optimització, Discord (creació i configuració), web i edició audiovisual.', en: 'Six services: PC help, optimisation, Discord (creation and configuration), web and AV editing.' } },
   ],
   edges: [
     ['lex', 'hardware'], ['lex', 'web'], ['lex', 'discord'], ['lex', 'av'], ['lex', 'projects'], ['lex', 'services'], ['lex', 'systems'],
-    ['hardware', 'systems'], ['systems', 'network'], ['web', 'projects'], ['discord', 'ai'], ['web', 'ai'],
+    ['hardware', 'systems'], ['av', 'creative'], ['ai', 'creative'], ['web', 'projects'], ['discord', 'ai'], ['web', 'ai'],
     ['av', 'music'], ['av', 'photo'], ['gaming', 'motor'], ['gaming', 'discord'], ['motor', 'discord'],
     ['services', 'hardware'], ['services', 'discord'], ['services', 'web'], ['services', 'av'], ['projects', 'discord'], ['projects', 'av'],
     ['lex', 'gaming'], ['lex', 'music'],

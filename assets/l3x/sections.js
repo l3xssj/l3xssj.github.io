@@ -1,6 +1,6 @@
 /* L3X — SECTIONS. Renderiza los capítulos a partir de data.js y les da vida. */
 import { t, getLang } from './i18n.js';
-import { DISCORD, DISCORD_CATS, VERIF, PROJECTS, SERVICES, PROCESS, CHECKLIST, FAQ, EDUCATION, SELF_TAUGHT, LANGS, TRAITS, INTERESTS, SOCIALS, LINKS, DISCOVERIES } from './data.js';
+import { DISCORD, DISCORD_CATS, VERIF, PROJECTS, SERVICES, PROCESS, CHECKLIST, FAQ, EDUCATION, SELF_TAUGHT, LANGS, TRAITS, INTERESTS, SOCIALS, LINKS, DISCOVERIES, STATUS, SKILLS, GOALS, GOAL_STATUS, JOURNEY, MYWORLD, CREATIVE, PROFILE } from './data.js';
 
 let L3X, $, $$, sfx;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,10 +9,10 @@ const rendered = () => document.dispatchEvent(new CustomEvent('l3x:rendered'));
 
 export function init(api) {
   L3X = api; ({ $, $$, sfx } = api);
-  identity(); lab(); discord(); systems(); knowledge(); arcade(); connection();
+  identity(); lab(); discord(); systems(); knowledge(); myWorld(); creative(); journey(); arcade(); connection();
   lazyWhenNear('#universo', () => import('./graph.js').then(m => m.universe(L3X)));
   lazyWhenNear('#frecuencia', () => import('./freq.js').then(m => m.init(L3X)));
-  document.addEventListener('l3x:lang', () => { identityText(); labRender(); dcRender(); systemsRender(); knowledge(); arcade(); connection(); rendered(); });
+  document.addEventListener('l3x:lang', () => { identityText(); labRender(); dcRender(); systemsRender(); knowledge(); myWorldRender(); creative(); journey(); arcade(); connection(); rendered(); });
   rendered();
 }
 function lazyWhenNear(sel, fn) {
@@ -72,13 +72,14 @@ function cover(p, canvas) {
   else { c.font = '13px JetBrains Mono, monospace'; for (let y = 34; y < H; y += 22) { let x = 30; while (x < W - 40) { const w = 20 + rnd() * 80; c.fillStyle = `hsla(${h + rnd() * 60},80%,${50 + rnd() * 30}%,.6)`; c.fillRect(x, y, w, 8); x += w + 10; } } }
   c.font = '900 120px Archivo, sans-serif'; c.fillStyle = 'rgba(255,255,255,.06)'; c.fillText(p.code.slice(-3), W - 260, H - 30);
 }
+const statusOf = p => t(STATUS[p.status]);
 function labRender() {
   const track = $('#lab-track');
-  const kinds = [['all', t('ui.all')], ['web', 'Web'], ['community', 'Discord'], ['systems', 'Systems'], ['av', 'AV'], ['code', 'Code']];
-  $('#lab-filters').innerHTML = kinds.map(([k, n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${labFilter === k}">${esc(n)}</button>`).join('');
+  const kinds = [['all', t('ui.all')], ...Object.keys(STATUS).map(k => [k, t(STATUS[k])])];
+  $('#lab-filters').innerHTML = kinds.map(([k, n]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${labFilter === k}">${esc(n)}${k !== 'all' ? ` <small>${PROJECTS.filter(p => p.status === k).length}</small>` : ''}</button>`).join('');
   track.innerHTML = PROJECTS.map(p => `
-    <article class="lab-card ${labFilter !== 'all' && labFilter !== p.kind ? 'is-hidden' : ''}" style="--h:${p.hue}" data-id="${p.id}">
-      <div class="lab-cover">${p.cover ? `<img src="${p.cover}" alt="${esc(t(p.title))}" loading="lazy" width="1280" height="800">` : '<canvas aria-hidden="true"></canvas>'}<span class="lab-code">${p.code}</span></div>
+    <article class="lab-card ${labFilter !== 'all' && labFilter !== p.status ? 'is-hidden' : ''}" style="--h:${p.hue}" data-id="${p.id}">
+      <div class="lab-cover">${p.cover ? `<img src="${p.cover}" alt="${esc(t(p.title))}" loading="lazy" width="1280" height="800">` : '<canvas aria-hidden="true"></canvas>'}<span class="lab-code">${p.code}</span><span class="status st-${p.status}">${esc(statusOf(p))}</span></div>
       <div class="lab-body">
         <span class="lab-kicker">${esc(t(p.kicker))}</span>
         <h3>${esc(t(p.title))}</h3>
@@ -103,6 +104,16 @@ function lab() {
   }, { passive: false });
   document.addEventListener('l3x:project', e => { const c = $(`.lab-card[data-id="${e.detail}"]`); if (c) openProject(e.detail, c); });
 }
+function projectExtras(p) {
+  const L = getLang(), T = (es, ca, en) => ({ es, ca, en })[L];
+  let h = '';
+  if (p.evolution) h += `<h3 class="dt-h mono">${T('EVOLUCIÓN', 'EVOLUCIÓ', 'EVOLUTION')}</h3><ol class="dt-evo">${p.evolution.map(e => `<li><b class="mono">${esc(e.when)}</b><span>${esc(t(e.t))}</span></li>`).join('')}</ol>`;
+  if (p.decisions) h += `<h3 class="dt-h mono">${T('DECISIONES DE DISEÑO', 'DECISIONS DE DISSENY', 'DESIGN DECISIONS')}</h3><ul class="dt-list">${p.decisions[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (p.learn) h += `<h3 class="dt-h mono">${T('LO QUE APRENDÍ', 'EL QUE VAIG APRENDRE', 'WHAT I LEARNT')}</h3><ul class="dt-list">${p.learn[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const sk = SKILLS.filter(k => p.skills?.includes(k.id));
+  if (sk.length) h += `<h3 class="dt-h mono">${T('HABILIDADES RELACIONADAS', 'HABILITATS RELACIONADES', 'RELATED SKILLS')}</h3><p class="dt-skills">${sk.map(k => `<a href="#perfil" data-close-go data-skill="${k.id}">${esc(t(k.n))} →</a>`).join('')}</p>`;
+  return h;
+}
 function openProject(id, card) {
   const p = PROJECTS.find(x => x.id === id); if (!p) return;
   const layer = $('#layer-detail');
@@ -118,7 +129,9 @@ function openProject(id, card) {
         <p class="ch-num mono reveal-line">${p.code} · ${esc(t(p.kicker)).toUpperCase()}</p>
         <h2 id="dt-t" class="reveal-line" style="animation-delay:.08s">${esc(t(p.title))}</h2>
         <p class="reveal-line" style="animation-delay:.16s">${esc(t(p.body))}</p>
+        <p class="detail-status reveal-line" style="animation-delay:.2s"><span class="status st-${p.status}">${esc(statusOf(p))}</span></p>
         <div class="tech-lit" aria-label="Tecnologías">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+        ${projectExtras(p)}
         <div class="detail-nav reveal-line" style="animation-delay:.3s">
           ${p.links.map(l => `<a class="btn btn-primary" href="${l.u}" ${l.u.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : 'data-close-go'}>${esc(t(l.l))} ↗</a>`).join('')}
           <button type="button" class="btn btn-ghost" data-nav="${(i - 1 + PROJECTS.length) % PROJECTS.length}">← ${t('ui.prev')}</button>
@@ -131,7 +144,7 @@ function openProject(id, card) {
     layer.onclick = e => {
       if (e.target.closest('[data-close]')) { L3X.closeLayers(); sfx.close(); }
       const n = e.target.closest('[data-nav]'); if (n) { const q = PROJECTS[+n.dataset.nav]; L3X.closeLayers(); openProject(q.id, $(`.lab-card[data-id="${q.id}"]`) || card); }
-      const g = e.target.closest('[data-close-go]'); if (g) { e.preventDefault(); e.stopPropagation(); L3X.closeLayers(); L3X.goto(g.getAttribute('href')); }
+      const g = e.target.closest('[data-close-go]'); if (g) { e.preventDefault(); e.stopPropagation(); L3X.closeLayers(); L3X.goto(g.getAttribute('href')); if (g.dataset.skill) setTimeout(() => focusSkill(g.dataset.skill), 500); }
     };
   };
   if (L3X.reduced || !L3X.S.fx.transitions) return go();
@@ -274,20 +287,106 @@ function systems() {
   io.observe($('#flow'));
 }
 
-/* ═════════ 06 KNOWLEDGE ═════════ */
+/* ═════════ 02 PROFESSIONAL PROFILE ═════════ */
 function knowledge() {
-  const L = getLang();
-  $('#gitlog').innerHTML = EDUCATION.map((e, i) => `<li><span class="hash">commit ${(0xa3f1c2 + i * 7919).toString(16)}</span> <span class="gl-meta">· ${esc(e.when)} · ${esc(e.where)}</span><span class="gl-title">${esc(t(e.title))}</span>${e.tags.length ? `<span class="gl-tags">+ ${e.tags.map(esc).join(' · ')}</span>` : ''}</li>`).join('');
+  const L = getLang(), T = (es, ca, en) => ({ es, ca, en })[L];
+  $('#gitlog').innerHTML = EDUCATION.map((e, i) => `<li><span class="hash">commit ${(0xa3f1c2 + i * 7919).toString(16)}</span> <span class="gl-meta">· ${esc(e.when)} · ${esc(e.where)}</span><span class="gl-title">${esc(t(e.title))}</span>${e.tags.length ? `<span class="gl-tags">+ ${e.tags.map(esc).join(' · ')}</span>` : ''}</li>`).join('') +
+    `<li class="gl-self"><span class="hash">HEAD → main</span> <span class="gl-meta">· ${T('desde entonces', 'des de llavors', 'since then')}</span><span class="gl-title">${T('Aprendizaje autodidacta y proyectos propios', 'Aprenentatge autodidacte i projectes propis', 'Self-taught learning and my own projects')}</span></li>`;
   $('#selftaught').innerHTML = SELF_TAUGHT.map(s => `<li><b>## ${esc(s[L][0])}</b><br><span>${esc(s[L][1])}</span></li>`).join('');
-  const groups = [
-    [{ es: 'Informática y sistemas', ca: 'Informàtica i sistemes', en: 'Computing & systems' }, 'SMR', ['Windows', 'Linux', 'Ubuntu', 'Hardware', 'Montaje PC', 'Mantenimiento', 'Optimización', 'Redes', 'Backups', 'Bases de datos', 'Correo', 'Ofimática', 'C++']],
-    [{ es: 'Desarrollo web', ca: 'Desenvolupament web', en: 'Web development' }, 'CODE', ['HTML5', 'CSS3', 'JavaScript', 'Diseño responsivo', 'GitHub', 'GitHub Pages']],
-    [{ es: 'Comunidades y automatización', ca: 'Comunitats i automatització', en: 'Communities & automation' }, 'COMM', ['Discord', 'Arquitectura de servidores', 'Roles y permisos', 'Onboarding', 'Bots', 'Moderación', 'IA']],
-    [{ es: 'Vídeo, imagen y audio', ca: 'Vídeo, imatge i àudio', en: 'Video, image & audio' }, 'CFGM', ['Premiere', 'After Effects', 'Sony Vegas', 'Photoshop', 'GIMP', 'Audio', 'Edición de vídeo', 'Edición de imagen']],
-  ];
-  $('#stack-groups').innerHTML = groups.map(([n, tag, items]) => `<div class="sg"><h3>${esc(t(n))} <span>${tag}</span></h3><div class="cloud">${items.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+  $('#pf-facts').innerHTML = [
+    [T('Base', 'Base', 'Based in'), t(PROFILE.city)],
+    [T('Formación', 'Formació', 'Education'), T('ESO · Institut de Lliçà d’Amunt (2016–2020)', 'ESO · Institut de Lliçà d’Amunt (2016–2020)', 'Secondary education (ESO) · Institut de Lliçà d’Amunt (2016–2020)')],
+    [T('Idiomas', 'Idiomes', 'Languages'), T('Español y catalán nativos · inglés B2', 'Castellà i català natius · anglès B2', 'Spanish & Catalan native · English B2')],
+    [T('Cualidades', 'Qualitats', 'Strengths'), T('Paciencia, resolver problemas, ganas de aprender, calma', 'Paciència, resoldre problemes, ganes d’aprendre, calma', 'Patience, problem-solving, eagerness to learn, calm')],
+    [T('Busco', 'Busco', 'Looking for'), T('Primera oportunidad profesional: atención al cliente y entornos tecnológicos o digitales', 'Primera oportunitat professional: atenció al client i entorns tecnològics o digitals', 'First professional opportunity: customer service and tech or digital environments')],
+    [T('Contacto', 'Contacte', 'Contact'), `<a href="mailto:${LINKS.email}">${LINKS.email}</a>`],
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === T('Contacto', 'Contacte', 'Contact') ? v : esc(v)}</dd></div>`).join('');
+  $('#goals').innerHTML = GOALS.map(g => `<li class="goal g-${g.status}"><span class="status st-${g.status}">${esc(t(GOAL_STATUS[g.status]))}</span><b>${esc(t(g.t))}</b><small>${esc(t(g.d))}</small></li>`).join('');
+  $('#stack-groups').innerHTML = SKILLS.map(k => {
+    const prj = PROJECTS.filter(p => p.skills?.includes(k.id)), sv = SERVICES.filter(x => k.services.includes(x.id));
+    return `<div class="sg" data-skill="${k.id}" tabindex="-1"><h3>${esc(t(k.n))} <span>${k.tag}</span></h3><div class="cloud">${k.items.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <p class="sg-links mono">${prj.map(p => `<button type="button" data-project="${p.id}"><i class="dot st-${p.status}"></i>${esc(t(p.title))}</button>`).join('')}${sv.map(x => `<button type="button" data-service="${x.id}">↳ ${esc(t(x.title))}</button>`).join('')}</p></div>`;
+  }).join('');
   $('#langs').innerHTML = LANGS.map(l => `<li>${esc(t(l))}</li>`).join('');
   $('#traits').innerHTML = TRAITS[L].map(x => `<span>${esc(x)}</span>`).join('');
+  const box = $('#stack-groups');
+  if (!box._wired) {
+    box._wired = true;
+    box.addEventListener('click', e => {
+      const p = e.target.closest('[data-project]'), v = e.target.closest('[data-service]');
+      if (p) { sfx.click(); L3X.goto('#laboratorio'); setTimeout(() => document.dispatchEvent(new CustomEvent('l3x:project', { detail: p.dataset.project })), 600); }
+      if (v) { sfx.click(); L3X.goto('#sistemas'); setTimeout(() => document.dispatchEvent(new CustomEvent('l3x:service', { detail: v.dataset.service })), 600); }
+    });
+  }
+}
+function focusSkill(id) {
+  const g = $(`.sg[data-skill="${id}"]`); if (!g) return;
+  g.scrollIntoView({ block: 'center', behavior: L3X.reduced ? 'auto' : 'smooth' });
+  g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); g.focus({ preventScroll: true });
+}
+
+/* ═════════ 05 MY DIGITAL WORLD ═════════ */
+let mwSel = 0;
+function myWorldRender() {
+  const orbs = $('#mw-orbs'); if (!orbs) return;
+  orbs.innerHTML = MYWORLD.map((w, i) => `<button type="button" class="mw-orb" role="tab" id="mw-tab-${w.id}" aria-controls="mw-panel" aria-selected="${i === mwSel}" tabindex="${i === mwSel ? 0 : -1}" style="--h:${w.hue};--i:${i}" data-i="${i}" data-cursor="OPEN"><span class="mw-glyph mono" aria-hidden="true">${esc(w.glyph)}</span><b>${esc(t(w.n))}</b></button>`).join('');
+  const w = MYWORLD[mwSel], L = getLang();
+  const panel = $('#mw-panel');
+  panel.setAttribute('aria-labelledby', 'mw-tab-' + w.id);
+  panel.style.setProperty('--h', w.hue);
+  panel.innerHTML = `<p class="mono mw-k">0${mwSel + 1} / 0${MYWORLD.length} · ${esc(t(w.n)).toUpperCase()}</p>
+    <p class="mw-line">${esc(t(w.line))}</p>
+    <ul class="mw-items">${w.items[L].map((x, k) => `<li style="--k:${k}">${esc(x)}</li>`).join('')}</ul>
+    <p class="mw-links">${w.links.map(([to, l]) => to.startsWith('project:') ? `<button type="button" class="text-link" data-project="${to.slice(8)}">${esc(t(l))} →</button>` : `<a class="text-link" href="${to}">${esc(t(l))} →</a>`).join(' ')}</p>`;
+}
+function myWorld() {
+  const orbs = $('#mw-orbs'); if (!orbs) return;
+  myWorldRender();
+  const pick = i => { mwSel = (i + MYWORLD.length) % MYWORLD.length; sfx.click(); myWorldRender(); $(`.mw-orb[data-i="${mwSel}"]`, orbs)?.focus(); };
+  orbs.addEventListener('click', e => { const b = e.target.closest('.mw-orb'); if (b) pick(+b.dataset.i); });
+  orbs.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick(mwSel + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick(mwSel - 1); } });
+  $('#mw-panel').addEventListener('click', e => { const p = e.target.closest('[data-project]'); if (p) { L3X.goto('#laboratorio'); setTimeout(() => document.dispatchEvent(new CustomEvent('l3x:project', { detail: p.dataset.project })), 600); } });
+}
+
+/* ═════════ 06 CREATIVE PROJECTS ═════════ */
+function creative() {
+  const box = $('#cr-grid'); if (!box) return;
+  const L = getLang(), T = (es, ca, en) => ({ es, ca, en })[L];
+  box.innerHTML = CREATIVE.map(c => {
+    const done = c.steps.filter(s => s.done).length;
+    return `<article class="cr-card" style="--h:${c.hue}">
+      <div class="cr-screen" aria-hidden="true"><span class="cr-rec mono"><i></i>REC</span><span class="cr-name">${esc(c.name)}</span><span class="cr-scan"></span><span class="cr-soon mono">${T('PRÓXIMAMENTE', 'PROPERAMENT', 'COMING SOON')}</span></div>
+      <div class="cr-body">
+        <p class="cr-st"><span class="status st-wip">${esc(t(STATUS.wip))}</span> <span class="mono muted">${done}/${c.steps.length}</span></p>
+        <h3>${esc(c.name)}</h3>
+        <p>${esc(t(c.what))}</p>
+        <ol class="cr-steps">${c.steps.map(s => `<li class="${s.done ? 'is-done' : ''}"><i aria-hidden="true">${s.done ? '✓' : '○'}</i>${esc(t(s.t))}<span class="sr-only"> · ${s.done ? T('hecho', 'fet', 'done') : T('pendiente', 'pendent', 'pending')}</span></li>`).join('')}</ol>
+        <p class="cr-link mono">${c.url ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer">${T('Ver canal', 'Veure canal', 'See channel')} ↗</a>` : T('Canal: todavía sin publicar', 'Canal: encara sense publicar', 'Channel: not published yet')}</p>
+      </div></article>`;
+  }).join('') + `<article class="cr-card cr-more"><p class="mono">+ AV</p><h3>${T('Edición y diseño', 'Edició i disseny', 'Editing & design')}</h3><p>${T('La base de los dos proyectos: edición de vídeo e imagen, OBS e IA aplicada a la creatividad.', 'La base dels dos projectes: edició de vídeo i imatge, OBS i IA aplicada a la creativitat.', 'The base for both projects: video and image editing, OBS and AI applied to creativity.')}</p><button type="button" class="text-link" data-project="av">${T('Ver proyecto', 'Veure projecte', 'See project')} →</button></article>`;
+  if (!box._wired) { box._wired = true; box.addEventListener('click', e => { const p = e.target.closest('[data-project]'); if (p) { L3X.goto('#laboratorio'); setTimeout(() => document.dispatchEvent(new CustomEvent('l3x:project', { detail: p.dataset.project })), 600); } }); }
+}
+
+/* ═════════ 07 MY JOURNEY ═════════ */
+function journey() {
+  const ol = $('#journey'); if (!ol) return;
+  const L = getLang(), T = (es, ca, en) => ({ es, ca, en })[L];
+  const label = { edu: T('FORMACIÓN', 'FORMACIÓ', 'EDUCATION'), comm: 'DISCORD', web: 'WEB', now: T('AHORA', 'ARA', 'NOW'), next: T('EN CONSTRUCCIÓN', 'EN CONSTRUCCIÓ', 'UNDER CONSTRUCTION'), open: T('POR ESCRIBIR', 'PER ESCRIURE', 'TO BE WRITTEN') };
+  $$('.jr-item', ol).forEach(x => x.remove());
+  ol.insertAdjacentHTML('beforeend', JOURNEY.map((j, i) => `<li class="jr-item jr-${j.type}" style="--i:${i}">
+    <span class="jr-dot" aria-hidden="true"></span>
+    <p class="jr-when mono">${esc(typeof j.when === 'string' ? j.when : t(j.when))} ${j.type === 'now' ? '' : `<span>· ${label[j.type]}</span>`}</p>
+    <h3>${esc(t(j.t))}</h3><p>${esc(t(j.d))}</p>${j.to ? `<a class="text-link jr-to" href="${j.to}">${T('Ver', 'Veure', 'See')} →</a>` : ''}</li>`).join(''));
+  if (ol._wired) return; ol._wired = true;
+  const fill = $('#jr-fill'), items = () => $$('.jr-item', ol);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('lit'); }), { rootMargin: '0px 0px -25% 0px' });
+  items().forEach(x => io.observe(x));
+  document.addEventListener('l3x:lang', () => items().forEach(x => { x.classList.add('lit'); }));
+  let tick = false;
+  addEventListener('scroll', () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => { tick = false; const r = ol.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / r.height)); fill.style.transform = `scaleY(${p})`; });
+  }, { passive: true });
 }
 
 /* ═════════ 07 ARCADE (cabinas) ═════════ */
@@ -327,12 +426,42 @@ function arcade() {
 function connection() {
   $('#socials').innerHTML = SOCIALS.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer"><div><b>${esc(s.label)}</b><br><span>${esc(s.handle)}</span></div><i aria-hidden="true">↗</i></a></li>`).join('') +
     `<li><a href="${LINKS.web}"><div><b>Web</b><br><span>l3xssj.github.io</span></div><i aria-hidden="true">↗</i></a></li><li><a href="${LINKS.githubLegacy}" target="_blank" rel="noopener noreferrer"><div><b>GitHub (archivo)</b><br><span>L3xATM</span></div><i aria-hidden="true">↗</i></a></li>`;
+  purposeRender();
   const sec = $('#conexion');
   if (sec._wired) return; sec._wired = true;
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    setTimeout(() => { sec.classList.add('connected'); $('#hs-status').textContent = 'CHAPTER 08 · CONNECTION ESTABLISHED'; sfx.notify(); L3X.core?.pulse?.(.5); }, L3X.reduced ? 0 : 1100);
+    setTimeout(() => { sec.classList.add('connected'); $('#hs-status').textContent = 'CHAPTER 08 · CONTACT · CONNECTION ESTABLISHED'; sfx.notify(); L3X.core?.pulse?.(.5); }, L3X.reduced ? 0 : 1100);
   }, { threshold: .35 });
   io.observe(sec);
+}
+
+/* motivo de contacto → asunto y plantilla del email (sin formularios ni envíos automáticos) */
+const PURPOSES = [
+  { id: 'job', n: { es: 'Oportunidad laboral', ca: 'Oportunitat laboral', en: 'Job opportunity' },
+    s: { es: 'Oportunidad laboral para Alex', ca: 'Oportunitat laboral per a l’Alex', en: 'Job opportunity for Alex' },
+    b: { es: 'Hola, Alex:\n\nEmpresa:\nPuesto:\nUbicación / modalidad:\nCómo seguimos:\n', ca: 'Hola, Alex:\n\nEmpresa:\nLloc:\nUbicació / modalitat:\nCom continuem:\n', en: 'Hi Alex,\n\nCompany:\nRole:\nLocation / setup:\nNext steps:\n' },
+    note: { es: 'Gracias por pensar en mí. Incluye el puesto y cómo seguimos; te respondo lo antes posible.', ca: 'Gràcies per pensar en mi. Inclou el lloc i com continuem; et responc al més aviat possible.', en: 'Thanks for thinking of me. Include the role and next steps; I’ll reply as soon as I can.' } },
+  { id: 'collab', n: { es: 'Colaboración', ca: 'Col·laboració', en: 'Collaboration' },
+    s: { es: 'Propuesta de colaboración', ca: 'Proposta de col·laboració', en: 'Collaboration idea' },
+    b: { es: 'Hola, Alex:\n\nLa idea:\nQué te propongo:\nPlazos:\n', ca: 'Hola, Alex:\n\nLa idea:\nQuè et proposo:\nTerminis:\n', en: 'Hi Alex,\n\nThe idea:\nWhat I propose:\nTimeline:\n' },
+    note: { es: 'Contenido, comunidades, una web… cuéntame la idea.', ca: 'Contingut, comunitats, una web… explica’m la idea.', en: 'Content, communities, a website… tell me the idea.' } },
+  { id: 'help', n: { es: 'Encargo o ayuda técnica', ca: 'Encàrrec o ajuda tècnica', en: 'Project or tech help' },
+    s: { es: 'Consulta: PC / Discord / web', ca: 'Consulta: PC / Discord / web', en: 'Request: PC / Discord / web' },
+    b: { es: 'Hola, Alex:\n\nQué necesito:\nEquipo, sistema o plataforma:\nQué he probado ya:\n', ca: 'Hola, Alex:\n\nQuè necessito:\nEquip, sistema o plataforma:\nQuè he provat ja:\n', en: 'Hi Alex,\n\nWhat I need:\nMachine, system or platform:\nWhat I’ve tried:\n' },
+    note: { es: 'Optimizar un PC, montar un Discord, crear una web o editar vídeo.', ca: 'Optimitzar un PC, muntar un Discord, crear una web o editar vídeo.', en: 'Optimise a PC, set up a Discord, build a website or edit video.' } },
+  { id: 'hi', n: { es: 'Solo saludar', ca: 'Només saludar', en: 'Just say hi' },
+    s: { es: 'Hola desde tu web', ca: 'Hola des de la teva web', en: 'Hello from your site' }, b: { es: '', ca: '', en: '' },
+    note: { es: 'También vale. Siempre se agradece.', ca: 'També val. Sempre s’agraeix.', en: 'That works too. Always appreciated.' } },
+];
+let purposeSel = 'job';
+function purposeRender() {
+  const box = $('#purpose'); if (!box) return;
+  const P = PURPOSES.find(x => x.id === purposeSel);
+  box.innerHTML = PURPOSES.map(x => `<button type="button" class="chip" data-p="${x.id}" aria-pressed="${x.id === purposeSel}">${esc(t(x.n))}</button>`).join('');
+  $('#purpose-note').textContent = t(P.note);
+  const href = `mailto:${LINKS.email}?subject=${encodeURIComponent(t(P.s))}${t(P.b) ? '&body=' + encodeURIComponent(t(P.b)) : ''}`;
+  $('#ct-mail').href = href; $('.mail-big').href = href;
+  if (!box._wired) { box._wired = true; box.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; purposeSel = b.dataset.p; sfx.click(); purposeRender(); }); }
 }
