@@ -3,9 +3,9 @@
 (function () {
   var r = document.documentElement, s = {};
   try { s = JSON.parse(localStorage.getItem('l3x:settings') || '{}') || {}; } catch (e) {}
-  var A = { midnight: ['#b69cff', '#0d0817'], violet: ['#d4b8ff', '#0d0817'], mono: ['#ffffff', '#000'], aurora: ['#7cf0d8', '#02120e'], terminal: ['#4dff7a', '#001a06'], minimal: ['#5b2fd1', '#fff'], ssj: ['#ffd23f', '#1a1200'], atleti: ['#e30613', '#fff'], kuromi: ['#ff8ad8', '#1a0612'] };
+  var A = { midnight: ['#b69cff', '#0d0817'], violet: ['#d4b8ff', '#0d0817'], mono: ['#ffffff', '#000'], aurora: ['#7cf0d8', '#02120e'], terminal: ['#4dff7a', '#001a06'], minimal: ['#5b2fd1', '#fff'], halftone: ['#e0141e', '#fff'], ssj: ['#ffd23f', '#1a1200'], atleti: ['#e30613', '#fff'], kuromi: ['#ff8ad8', '#1a0612'] };
   var th = s.theme || 'midnight', a = A[th] || A.midnight;
-  if (s.theme) { r.dataset.theme = th === 'minimal' ? 'light' : 'dark'; r.style.setProperty('--acc', a[0]); r.style.setProperty('--on-acc', a[1]); }
+  if (s.theme) { r.dataset.theme = (th === 'minimal' || th === 'halftone') ? 'light' : 'dark'; r.style.setProperty('--acc', a[0]); r.style.setProperty('--on-acc', a[1]); }
   r.classList.add('l3x-sub');
   if (s.reduced) r.classList.add('reduced');
   if (s.large) r.style.fontSize = '112.5%';
@@ -18,7 +18,7 @@
     bar.innerHTML = '<a href="index.html" class="l3x-back"><span aria-hidden="true">◂</span> ' + T[0] + '</a>' +
       '<a href="index.html#cmd" class="l3x-key" title="Ctrl+K"><kbd>Ctrl</kbd><kbd>K</kbd><span>' + T[1] + '</span></a>' +
       '<a href="index.html#terminal" class="l3x-key" title="Ctrl+`"><kbd>&gt;_</kbd><span>' + T[2] + '</span></a>' +
-      '<span class="l3x-disc" title="discoveries">' + String(found).padStart(2, '0') + ' / 12</span>';
+      '<span class="l3x-disc" title="discoveries">' + String(found).padStart(2, '0') + ' / 14</span>';
     document.body.appendChild(bar);
   });
   addEventListener('keydown', function (e) {

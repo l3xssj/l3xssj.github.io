@@ -38,8 +38,7 @@ export const PROFILE = {
 };
 
 /* ───────── DISCORD — L3X COMMUNITY ARCHIVE ─────────
-   15 servidores creados. El #12 (NmNRJX9) devolvía 404 y su invitación se
-   retiró del repositorio el 16/12/2026: se muestra como hueco, sin enlace. */
+   14 comunidades activas con invitación real. */
 export const DISCORD_CATS = {
   creadores: { es: 'Creadores & Streams', ca: 'Creadors & Streams', en: 'Creators & Streams', hue: 268 },
   gaming: { es: 'Gaming & Motor', ca: 'Gaming & Motor', en: 'Gaming & Motorsport', hue: 190 },
@@ -102,10 +101,6 @@ export const DISCORD = [
     desc: { es: 'Comunidad estructurada con verificación alta, moderación avanzada, recepción personalizada y anuncios.',
       ca: 'Comunitat estructurada amb verificació alta, moderació avançada, recepció personalitzada i anuncis.',
       en: 'Community with high verification, advanced moderation, a custom welcome and announcements.' } },
-  { n: 12, code: null, retired: true, name: '—', cat: null, channel: '—', verif: null, features: [],
-    desc: { es: 'Invitación caducada (404). El enlace se retiró del portfolio y no se inventa nombre ni temática.',
-      ca: 'Invitació caducada (404). L’enllaç es va retirar del portfolio i no s’inventa nom ni temàtica.',
-      en: 'Expired invitation (404). The link was withdrawn from the portfolio; no name or theme is invented.' } },
   { n: 13, code: 'adg54st6JK', name: 'FC Alex', cat: 'comunidad', channel: '╭・🏠୧﹕entradas', verif: 2,
     features: ['Modo Comunidad', 'Canales de anuncios', 'Estética personalizada'],
     desc: { es: 'Servidor con nomenclatura de canales cuidada, modo Community, verificación media y anuncios.',
@@ -121,7 +116,7 @@ export const DISCORD = [
     desc: { es: 'Servidor personal con identidad visual propia bajo el sello SSJ, anuncios estilizados y verificación media.',
       ca: 'Servidor personal amb identitat visual pròpia sota el segell SSJ, anuncis estilitzats i verificació mitjana.',
       en: 'Personal server with its own SSJ visual identity, styled announcements and medium verification.' } },
-].map(s => ({ ...s, url: s.code ? `https://discord.com/${s.code}` : null, icon: s.code ? `assets/img/discord/${s.code}.png` : null }));
+].map((s, i) => ({ ...s, n: i + 1, url: s.code ? `https://discord.com/${s.code}` : null, icon: s.code ? `assets/img/discord/${s.code}.png` : null }));
 
 export const VERIF = {
   0: { es: 'Nivel 0 · Estándar', ca: 'Nivell 0 · Estàndard', en: 'Level 0 · Standard' },
@@ -144,9 +139,9 @@ export const PROJECTS = [
   { id: 'discord', code: 'PRJ-002', kind: 'community', hue: 300,
     title: { es: 'Colección Discord Communities', ca: 'Col·lecció Discord Communities', en: 'Discord Communities collection' },
     kicker: { es: 'Comunidades digitales', ca: 'Comunitats digitals', en: 'Digital communities' },
-    body: { es: 'Diseño estructural, permisos, canales, pantallas de bienvenida, bots y verificación en 15 servidores de Discord para streamers, ligas de simracing y comunidades sociales. Ninguno usa la misma plantilla.',
-      ca: 'Disseny estructural, permisos, canals, pantalles de benvinguda, bots i verificació en 15 servidors de Discord per a streamers, lligues de simracing i comunitats socials. Cap no fa servir la mateixa plantilla.',
-      en: 'Structure, permissions, channels, welcome screens, bots and verification across 15 Discord servers for streamers, simracing leagues and social communities. No two share a template.' },
+    body: { es: 'Diseño estructural, permisos, canales, pantallas de bienvenida, bots y verificación en 14 servidores de Discord para streamers, ligas de simracing y comunidades sociales. Ninguno usa la misma plantilla.',
+      ca: 'Disseny estructural, permisos, canals, pantalles de benvinguda, bots i verificació en 14 servidors de Discord per a streamers, lligues de simracing i comunitats socials. Cap no fa servir la mateixa plantilla.',
+      en: 'Structure, permissions, channels, welcome screens, bots and verification across 14 Discord servers for streamers, simracing leagues and social communities. No two share a template.' },
     tags: ['Discord', 'Onboarding', 'Roles', 'Bots', 'Moderación'],
     links: [{ l: { es: 'Abrir archivo', ca: 'Obrir arxiu', en: 'Open archive' }, u: '#comunidades' }] },
   { id: 'systems', code: 'PRJ-003', kind: 'systems', hue: 190,
@@ -264,7 +259,7 @@ export const EDUCATION = [
 
 export const SELF_TAUGHT = [
   { es: ['Desarrollo web', 'HTML, CSS, JavaScript y publicación en GitHub Pages, aprendiendo al diseñar y mejorar webs propias como esta.'], ca: ['Desenvolupament web', 'HTML, CSS, JavaScript i publicació a GitHub Pages, aprenent en dissenyar i millorar webs pròpies com aquesta.'], en: ['Web development', 'HTML, CSS, JavaScript and GitHub Pages, learnt by designing and improving my own sites like this one.'] },
-  { es: ['Discord y bots', 'Creación y configuración de 15 servidores: estructura, roles, permisos, moderación, onboarding, bots y automatización.'], ca: ['Discord i bots', 'Creació i configuració de 15 servidors: estructura, rols, permisos, moderació, onboarding, bots i automatització.'], en: ['Discord & bots', 'Building and configuring 15 servers: structure, roles, permissions, moderation, onboarding, bots and automation.'] },
+  { es: ['Discord y bots', 'Creación y configuración de 14 servidores: estructura, roles, permisos, moderación, onboarding, bots y automatización.'], ca: ['Discord i bots', 'Creació i configuració de 14 servidors: estructura, rols, permisos, moderació, onboarding, bots i automatització.'], en: ['Discord & bots', 'Building and configuring 14 servers: structure, roles, permissions, moderation, onboarding, bots and automation.'] },
   { es: ['Herramientas digitales e IA', 'Exploración práctica de herramientas de desarrollo e inteligencia artificial para potenciar flujos de trabajo.'], ca: ['Eines digitals i IA', 'Exploració pràctica d’eines de desenvolupament i intel·ligència artificial per potenciar fluxos de treball.'], en: ['Digital tools & AI', 'Hands-on exploration of dev tooling and AI to improve workflows.'] },
 ];
 
@@ -299,7 +294,7 @@ export const UNIVERSE = {
       info: { es: 'HTML, CSS y JavaScript, diseño responsivo, GitHub y GitHub Pages. Esta web es la prueba.', ca: 'HTML, CSS i JavaScript, disseny responsiu, GitHub i GitHub Pages. Aquesta web n’és la prova.', en: 'HTML, CSS and JavaScript, responsive design, GitHub and GitHub Pages. This site is the proof.' },
       items: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'] },
     { id: 'discord', ring: 1, label: 'DISCORD', hue: 245, to: '#comunidades',
-      info: { es: '15 servidores creados: arquitectura, roles, permisos, onboarding, verificación y bots.', ca: '15 servidors creats: arquitectura, rols, permisos, onboarding, verificació i bots.', en: '15 servers built: architecture, roles, permissions, onboarding, verification and bots.' },
+      info: { es: '14 comunidades activas: arquitectura, roles, permisos, onboarding, verificación y bots.', ca: '14 comunitats actives: arquitectura, rols, permisos, onboarding, verificació i bots.', en: '14 active communities: architecture, roles, permissions, onboarding, verification and bots.' },
       items: ['Roles', 'Permisos', 'Onboarding', 'Moderación'] },
     { id: 'ai', ring: 2, label: 'AI / AUTO', hue: 120, to: '#conocimiento',
       info: { es: 'Exploración de herramientas de IA, bots y automatizaciones prácticas.', ca: 'Exploració d’eines d’IA, bots i automatitzacions pràctiques.', en: 'Exploring AI tools, bots and practical automations.' },
@@ -357,5 +352,7 @@ export const DISCOVERIES = [
   { id: 'arcade', name: 'HIGH SCORE', hint: { es: 'Termina una partida en el arcade.', ca: 'Acaba una partida a l’arcade.', en: 'Finish a game in the arcade.' } },
   { id: 'breach', name: 'BREACH COMPLETE', hint: { es: 'Supera System Breach.', ca: 'Supera System Breach.', en: 'Beat System Breach.' } },
   { id: 'dj', name: 'FREQUENCY', hint: { es: 'Haz sonar el secuenciador.', ca: 'Fes sonar el seqüenciador.', en: 'Play the sequencer.' } },
+  { id: 'tracklist', name: 'FULL TRACKLIST', hint: { es: 'Escucha las siete pistas de L3X WORLD.', ca: 'Escolta les set pistes de L3X WORLD.', en: 'Listen to all seven L3X WORLD tracks.' } },
+  { id: 'portal', name: 'TWO DOORS', hint: { es: 'Atraviesa el portal de puntos y elige una puerta.', ca: 'Travessa el portal de punts i tria una porta.', en: 'Cross the dot portal and pick a door.' } },
   { id: 'backrooms', name: 'NOCLIP', hint: { es: 'Encuentra la habitación que no sale en el mapa.', ca: 'Troba l’habitació que no surt al mapa.', en: 'Find the room that isn’t on the map.' } },
 ];

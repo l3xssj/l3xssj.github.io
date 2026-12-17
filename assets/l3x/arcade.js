@@ -345,8 +345,8 @@ function discoverSecret(ui) {
     const f = L3X.found, next = DISCOVERIES.find(d => !f.has(d.id));
     ui.stat(`${tx('ENCONTRADOS', 'TROBATS', 'FOUND')} <strong>${f.size}/${DISCOVERIES.length}</strong>`, '');
     box.innerHTML = `<h4>DISCOVERY SCANNER</h4>
-      <p>${tx('Doce secretos repartidos por todo el universo. Este escáner te da una pista del siguiente que te falta, nada más.', 'Dotze secrets repartits per tot l’univers. Aquest escàner et dona una pista del següent que et falta, res més.', 'Twelve secrets spread across the universe. This scanner gives you a hint for the next one you’re missing, nothing more.')}</p>
-      <div class="breach-grid" style="--n:6">${DISCOVERIES.map(d => `<button type="button" class="${f.has(d.id) ? 'on' : ''}" title="${f.has(d.id) ? d.name : '???'}" aria-label="${f.has(d.id) ? d.name : '???'}">${f.has(d.id) ? '◆' : '?'}</button>`).join('')}</div>
+      <p>${tx('Catorce secretos repartidos por todo el universo. Este escáner te da una pista del siguiente que te falta, nada más.', 'Catorze secrets repartits per tot l’univers. Aquest escàner et dona una pista del següent que et falta, res més.', 'Fourteen secrets spread across the universe. This scanner gives you a hint for the next one you’re missing, nothing more.')}</p>
+      <div class="breach-grid" style="--n:7">${DISCOVERIES.map(d => `<button type="button" class="${f.has(d.id) ? 'on' : ''}" title="${f.has(d.id) ? d.name : '???'}" aria-label="${f.has(d.id) ? d.name : '???'}">${f.has(d.id) ? '◆' : '?'}</button>`).join('')}</div>
       <div class="log">${next ? `> ${tx('siguiente señal', 'següent senyal', 'next signal')}: <span class="w">${esc(t(next.hint))}</span>` : `> ${tx('TODO DESCUBIERTO. Gracias por explorar de verdad.', 'TOT DESCOBERT. Gràcies per explorar de debò.', 'EVERYTHING FOUND. Thanks for truly exploring.')}`}</div>
       <div class="row"><button type="button" class="btn btn-primary btn-sm" data-scan>${tx('Escanear otra pista', 'Escanejar una altra pista', 'Scan another hint')}</button></div>`;
     box.querySelector('[data-scan]').addEventListener('click', () => {
