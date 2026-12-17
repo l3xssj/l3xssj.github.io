@@ -1,0 +1,15 @@
+/* L3X — piel compartida de las páginas secundarias */
+.l3x-sub body { padding-bottom: 76px; }
+.l3x-grain { position: fixed; inset: -50%; z-index: 9990; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: l3xGrain 1.2s steps(6) infinite; }
+@keyframes l3xGrain { 0% { transform: translate(0, 0); } 50% { transform: translate(-3%, 2%); } 100% { transform: translate(2%, -3%); } }
+.reduced .l3x-grain { animation: none; }
+[data-theme="light"] .l3x-grain { display: none; }
+.l3x-sub-bar { position: fixed; z-index: 9000; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 18px; border: 1px solid var(--line-strong); background: color-mix(in oklab, var(--bg-2) 84%, transparent); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 20px 60px -20px rgba(0,0,0,.7); font: 600 11px var(--mono); letter-spacing: .08em; max-width: calc(100vw - 20px); }
+.l3x-sub-bar a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; color: var(--soft); text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+.l3x-sub-bar a:hover, .l3x-sub-bar a:focus-visible { background: var(--surface-hover); color: var(--ink); }
+.l3x-sub-bar .l3x-back { background: var(--acc); color: var(--on-acc); }
+.l3x-sub-bar .l3x-back:hover { background: var(--acc); color: var(--on-acc); filter: brightness(1.08); }
+.l3x-sub-bar kbd { font: inherit; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 5px; }
+.l3x-disc { padding: 0 12px; color: var(--mute); white-space: nowrap; }
+@media (max-width: 640px) { .l3x-sub-bar .l3x-key span, .l3x-disc, .l3x-sub-bar a[href$="#cmd"] { display: none; } .l3x-sub-bar a { padding: 10px 12px; } }
+@media print { .l3x-sub-bar, .l3x-grain { display: none; } }

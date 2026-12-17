@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LEVEL 0 · THE BACKROOMS OF L3X</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="No deberías estar aquí. O sí." />
+  <meta name="theme-color" content="#0d0b06" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/l3x/l3x.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; background: #0d0b06; }
+    body { color: #efe6c4; }
+    .br { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; }
+    .br-top { display: flex; align-items: center; gap: 14px; padding: 12px 18px; font: 500 11px var(--f-mono); letter-spacing: .16em; color: #b9ad84; z-index: 3; }
+    .br-top b { color: #f3e7b3; font-weight: 700; }
+    .br-top .sp { margin-left: auto; display: flex; gap: 8px; }
+    .br-top button, .br-top a { background: rgba(0,0,0,.3); border: 1px solid rgba(239,230,196,.25); color: inherit; border-radius: 99px; padding: 6px 12px; font: inherit; text-decoration: none; }
+    .br-top button:hover, .br-top a:hover { border-color: #f3e7b3; color: #fff; }
+    .br-view { position: relative; min-height: 0; }
+    #br-canvas { width: 100%; height: 100%; image-rendering: pixelated; }
+    .br-hud { position: absolute; left: 18px; bottom: 18px; font: 12px/1.6 var(--f-mono); color: #d8cc9f; text-shadow: 0 1px 0 #000; pointer-events: none; }
+    .br-msg { position: absolute; left: 50%; top: 18%; translate: -50% 0; max-width: min(560px, 90vw); padding: 18px 22px; border: 1px solid rgba(94,242,255,.5); background: rgba(5,10,14,.82); color: #cfeff5; font: 13.5px/1.7 var(--f-mono); border-radius: 12px; box-shadow: 0 0 40px -10px rgba(94,242,255,.5); white-space: pre-wrap; animation: toastIn .5s var(--ease); }
+    .br-msg small { display: block; color: #5ef2ff; letter-spacing: .16em; font-size: 10.5px; margin-bottom: 8px; }
+    .br-term { position: absolute; right: 14px; top: 14px; bottom: 14px; width: min(460px, calc(100% - 28px)); border: 1px solid rgba(239,230,196,.25); border-radius: 12px; overflow: hidden; z-index: 4; }
+    .br-term .term { background: rgba(8,7,3,.94); color: #efe6c4; }
+    .br-pad { position: absolute; right: 18px; bottom: 18px; display: none; grid-template-columns: repeat(3, 56px); gap: 6px; }
+    .coarse .br-pad { display: grid; }
+    .br-pad button { height: 52px; border-radius: 12px; border: 1px solid rgba(239,230,196,.3); background: rgba(0,0,0,.35); color: #efe6c4; font: 700 18px var(--f-mono); touch-action: manipulation; }
+    .br-foot { padding: 10px 18px; font: 11px var(--f-mono); color: #8d8463; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .br-intro { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; text-align: center; background: radial-gradient(circle, rgba(13,11,6,.6), #0d0b06 70%); padding: 20px; }
+    .br-intro h1 { font: 900 clamp(48px, 10vw, 130px)/.85 var(--f-display); font-stretch: 62%; letter-spacing: -.03em; margin: 0 0 12px; color: #f3e7b3; }
+    .br-intro p { color: #b9ad84; max-width: 52ch; margin: 0 auto 20px; }
+    .br-intro .btn { color: #0d0b06; background: #f3e7b3; border-color: #f3e7b3; }
+  </style>
+</head>
+<body>
+  <div class="br">
+    <div class="br-top"><span>LEVEL 0 · <b>THE BACKROOMS OF L3X</b></span><span id="br-found">0/3</span>
+      <span class="sp"><button type="button" id="br-snd" aria-pressed="false">HUM ∅</button><button type="button" id="br-term-btn">TERMINAL [`]</button><a href="index.html">EXIT ↗</a></span></div>
+    <div class="br-view">
+      <canvas id="br-canvas" aria-label="Laberinto en primera persona. Usa flechas o WASD para moverte."></canvas>
+      <div class="br-hud" id="br-hud"></div>
+      <div class="br-pad" aria-hidden="true"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div>
+      <div class="br-intro" id="br-intro">
+        <div>
+          <p class="mono" style="color:#5ef2ff;letter-spacing:.2em;font-size:11px">NOCLIP · YOU FELL THROUGH THE SITE</p>
+          <h1>LEVEL 0</h1>
+          <p id="br-intro-p">Has atravesado la web. Aquí abajo hay pasillos, zumbido de fluorescentes y tres terminales que alguien dejó encendidos. Encuéntralos. La salida aparece después.</p>
+          <button type="button" class="btn" id="br-start">Entrar · Enter</button>
+          <p class="mono" style="font-size:11px;margin-top:16px">WASD / ← ↑ → ↓ · M mapa · ` terminal · Esc salir</p>
+        </div>
+      </div>
+    </div>
+    <div class="br-foot"><span>it is always 3:33 here.</span><span>no tracking · no data · just corridors</span></div>
+  </div>
+
+  <script type="module">
+    import { configure, sfx, getCtx, getMaster } from './assets/l3x/sound.js';
+    import { createTerminal } from './assets/l3x/terminal.js';
+    import { DISCOVERIES } from './assets/l3x/data.js';
+    import { setLang, getLang } from './assets/l3x/i18n.js';
+
+    const root = document.documentElement;
+    const store = { get(k, d) { try { const v = localStorage.getItem('l3x:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('l3x:' + k, JSON.stringify(v)); } catch (e) {} } };
+    const S = { theme: 'midnight', mode: 'experimental', sound: false, sfx: true, ambient: false, volume: .6, ...store.get('settings', {}) };
+    S.fx = { glitch: true, ...(S.fx || {}) };
+    const l = S.lang || (navigator.language || 'es').slice(0, 2); setLang(['es', 'ca', 'en'].includes(l) ? l : 'es');
+    if (matchMedia('(pointer: coarse)').matches) root.classList.add('coarse');
+    const reduced = S.reduced ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const found = new Set(store.get('disc', []));
+    const tx = (es, ca, en) => ({ es, ca, en })[getLang()];
+    if (!found.has('backrooms')) { found.add('backrooms'); store.set('disc', [...found]); }
+    configure({ enabled: S.sound, sfx: S.sfx, ambient: false, volume: S.volume });
+
+    document.getElementById('br-intro-p').textContent = tx('Has atravesado la web. Aquí abajo hay pasillos, zumbido de fluorescentes y tres terminales que alguien dejó encendidos. Encuéntralos. La salida aparece después.', 'Has travessat la web. Aquí baix hi ha passadissos, brunzit de fluorescents i tres terminals que algú va deixar encesos. Troba’ls. La sortida apareix després.', 'You fell through the website. Down here there are corridors, humming fluorescents and three terminals someone left on. Find them. The exit appears afterwards.');
+
+    // mínima API compatible con la terminal
+    const L3X = { S, store, found, sfx, reduced, t: x => x,
+      set(p) { Object.assign(S, p); store.set('settings', S); configure({ enabled: S.sound, sfx: S.sfx, volume: S.volume }); },
+      unlock(id) { if (found.has(id)) return; found.add(id); store.set('disc', [...found]); sfx.secret(); },
+      open() {}, goto() { location.href = 'index.html'; }, copy: t => navigator.clipboard?.writeText(t), goBackrooms() {}, core: null,
+      backroomsCommands: (lines, tx) => ({
+        help: { d: 'help', run: () => lines(['<span class="c">LEVEL 0 COMMANDS</span>', '  look      ' + tx('mirar alrededor', 'mirar al voltant', 'look around'), '  map       ' + tx('mapa', 'mapa', 'map'), '  messages  ' + tx('mensajes encontrados', 'missatges trobats', 'found messages'), '  lights    ' + tx('parpadeo', 'parpelleig', 'flicker'), '  hum       ' + tx('zumbido on/off', 'brunzit on/off', 'hum on/off'), '  exit      ' + tx('volver a la web', 'tornar a la web', 'back to the site'), '<span class="m">' + tx('…y alguno más.', '…i algun més.', '…and a few more.') + '</span>']) },
+        look: { d: 'look', run: () => lines([tx('Moqueta húmeda. Paredes color mostaza. Fluorescentes que zumban en una nota que casi reconoces.', 'Moqueta humida. Parets color mostassa. Fluorescents que brunzeixen en una nota que gairebé reconeixes.', 'Damp carpet. Mustard walls. Fluorescents humming a note you almost recognise.')]) },
+        map: { d: 'map', run: () => { showMap = !showMap; lines([showMap ? 'map on' : 'map off']); } },
+        messages: { d: 'messages', run: () => lines(got.size ? [...got].map(i => '<span class="c">' + MSGS[i][0] + '</span> ' + MSGS[i][1].split('\n')[0]) : [tx('Aún ninguno.', 'Encara cap.', 'None yet.')]) },
+        lights: { d: 'lights', run: () => { flicker = 60; lines(['…']); } },
+        hum: { d: 'hum', run: () => { toggleHum(); lines(['hum ' + (hum ? 'on' : 'off')]); } },
+        exit: { d: 'exit', run: () => { location.href = 'index.html'; } },
+        '333': { run: () => lines(['<span class="w">' + tx('Siempre son las 3:33. Lex dice que es su hora favorita para programar.', 'Sempre són les 3:33. Lex diu que és la millor hora per programar.', 'It’s always 3:33. Lex says it’s the best hour to code.') + '</span>']) },
+        whoami: { run: () => lines([tx('un visitante que ha mirado donde no debía. Bien hecho.', 'un visitant que ha mirat on no tocava. Ben fet.', 'a visitor who looked where they shouldn’t. Well done.')]) },
+      }),
+    };
+
+    /* ─── laberinto ─── */
+    const MAP = [
+      '################',
+      '#..#.....#....A#',
+      '#..#.###.#.###.#',
+      '#....#...#...#.#',
+      '###..#.#####.#.#',
+      '#....#.....#.#.#',
+      '#.####.###.#.#.#',
+      '#......#B#.....#',
+      '#.##.###.#.###.#',
+      '#.#......#...#.#',
+      '#.#.####.###.#.#',
+      '#...#.........C#',
+      '#.###.#######..#',
+      '#.....#.....#..#',
+      '#.###...###...E#',
+      '################',
+    ].map(r => r.slice(0, 16).split(''));
+    const MSGS = {
+      A: ['TERMINAL_A.LOG', tx('«Esta web empezó como un currículum en HTML plano.\nCada versión fue un experimento: tema oscuro, violeta, una galería de Discord.\nEsta es la versión en la que decidí romperlo todo.» — L', '«Aquesta web va començar com un currículum en HTML pla.\nCada versió va ser un experiment: tema fosc, violeta, una galeria de Discord.\nAquesta és la versió en què vaig decidir trencar-ho tot.» — L', '“This site started as a plain HTML CV.\nEvery version was an experiment: dark theme, violet, a Discord gallery.\nThis is the version where I decided to break everything.” — L')],
+      B: ['TERMINAL_B.LOG', tx('«¿El servidor #12? Su invitación caducó.\nSe retiró el enlace, pero no quise borrar el hueco:\nlas cosas que se pierden también forman parte del mapa.»', '«El servidor #12? La invitació va caducar.\nEs va retirar l’enllaç, però no vaig voler esborrar el forat:\nles coses que es perden també formen part del mapa.»', '“Server #12? Its invite expired.\nThe link was withdrawn, but I didn’t want to erase the gap:\nthings that get lost are part of the map too.”')],
+      C: ['TERMINAL_C.LOG', tx('«Si has llegado hasta aquí, has leído más de mi web que casi nadie.\nEscríbeme a contactol3x@gmail.com con la palabra NOCLIP.\nMe hará ilusión saber que alguien encontró esto.» — Lex', '«Si has arribat fins aquí, has llegit més de la meva web que gairebé ningú.\nEscriu-me a contactol3x@gmail.com amb la paraula NOCLIP.\nM’agradarà saber que algú ha trobat això.» — Lex', '“If you made it here, you’ve read more of my site than almost anyone.\nEmail me at contactol3x@gmail.com with the word NOCLIP.\nI’d love to know someone found this.” — Lex')],
+    };
+    let px = 1.5, py = 1.5, pa = 0.6, keys = {}, got = new Set(), showMap = false, flicker = 0, hum = false, exitOpen = false, msgTimer = 0, running = false;
+    const cv = document.getElementById('br-canvas'), c = cv.getContext('2d');
+    let W = 320, H = 200;
+    const fit = () => { const r = cv.getBoundingClientRect(); const s = Math.max(1, Math.round(r.width / (r.width < 700 ? 240 : 400))); W = Math.floor(r.width / s); H = Math.floor(r.height / s); cv.width = W; cv.height = H; };
+    fit(); addEventListener('resize', fit);
+    const cell = (x, y) => (MAP[y | 0] || [])[x | 0] || '#';
+    const solid = ch => ch === '#' || (ch === 'E' && !exitOpen);
+
+    function frame() {
+      // movimiento
+      const sp = .045, rs = .045;
+      if (keys.left) pa -= rs; if (keys.right) pa += rs;
+      let mx = 0, my = 0;
+      if (keys.up) { mx += Math.cos(pa) * sp; my += Math.sin(pa) * sp; }
+      if (keys.down) { mx -= Math.cos(pa) * sp; my -= Math.sin(pa) * sp; }
+      if (!solid(cell(px + mx * 3, py))) px += mx; if (!solid(cell(px, py + my * 3))) py += my;
+      const here = cell(px, py);
+      if ('ABC'.includes(here) && !got.has(here)) { got.add(here); showMsg(here); sfx.secret(); document.getElementById('br-found').textContent = got.size + '/3'; if (got.size === 3) { exitOpen = true; setTimeout(() => showMsg('X'), 5200); } }
+      if (here === 'E' && exitOpen) { ending(); return; }
+      // render (raycasting DDA)
+      const fl = flicker > 0 ? (flicker--, Math.random() > .5 ? .5 : 1) : 1;
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgb(${60 * fl},${54 * fl},${30 * fl})`); g.addColorStop(.5, '#14110a'); g.addColorStop(.5, '#1c170c'); g.addColorStop(1, `rgb(${70 * fl},${60 * fl},${32 * fl})`);
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      for (let x = 0; x < W; x++) {
+        const ca = pa + Math.atan((x / W - .5) * 1.15);
+        const dx = Math.cos(ca), dy = Math.sin(ca);
+        let mapX = px | 0, mapY = py | 0;
+        const ddx = Math.abs(1 / dx), ddy = Math.abs(1 / dy);
+        let stX, stY, sdx, sdy, side = 0, hit = '#';
+        if (dx < 0) { stX = -1; sdx = (px - mapX) * ddx; } else { stX = 1; sdx = (mapX + 1 - px) * ddx; }
+        if (dy < 0) { stY = -1; sdy = (py - mapY) * ddy; } else { stY = 1; sdy = (mapY + 1 - py) * ddy; }
+        for (let i = 0; i < 64; i++) { if (sdx < sdy) { sdx += ddx; mapX += stX; side = 0; } else { sdy += ddy; mapY += stY; side = 1; } hit = cell(mapX, mapY); if (solid(hit) || 'ABC'.includes(hit) && !got.has(hit)) break; }
+        let dist = side ? sdy - ddy : sdx - ddx; dist *= Math.cos(ca - pa);
+        const h = Math.min(H * 2, H / dist), y0 = (H - h) / 2;
+        const shade = Math.max(.12, 1 - dist / 9) * (side ? .78 : 1) * fl;
+        const wx = side ? px + dist / Math.cos(ca - pa) * dx : py + dist / Math.cos(ca - pa) * dy;
+        const stripe = ((wx * 8) % 1) < .12 ? .85 : 1;
+        if ('ABC'.includes(hit)) c.fillStyle = `rgb(${40 * shade},${220 * shade},${240 * shade})`;
+        else if (hit === 'E') c.fillStyle = `rgb(${180 * shade},${130 * shade},${255 * shade})`;
+        else c.fillStyle = `rgb(${201 * shade * stripe | 0},${180 * shade * stripe | 0},${88 * shade * stripe | 0})`;
+        c.fillRect(x, y0, 1, h);
+        if (hit === 'E' && exitOpen) { c.fillStyle = `rgba(182,156,255,${.5 * shade})`; c.fillRect(x, y0 + h * .2, 1, h * .6); }
+      }
+      // luces fluorescentes
+      c.fillStyle = `rgba(255,250,210,${.05 * fl})`; for (let i = 0; i < 3; i++) c.fillRect(W * (.2 + i * .3) - 14, 4, 28, 3);
+      if (showMap) drawMap();
+      document.getElementById('br-hud').textContent = `X ${px.toFixed(1)}  Y ${py.toFixed(1)}  ${(((pa * 180 / Math.PI) % 360 + 360) % 360).toFixed(0)}°  ·  ${got.size}/3 ${exitOpen ? '· EXIT OPEN' : ''}`;
+      if (running) requestAnimationFrame(frame);
+    }
+    function drawMap() {
+      const s = 4, ox = W - 16 * s - 6, oy = 6;
+      c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(ox - 2, oy - 2, 16 * s + 4, 16 * s + 4);
+      MAP.forEach((r, y) => r.forEach((ch, x) => { if (ch === '#') { c.fillStyle = '#6b603a'; c.fillRect(ox + x * s, oy + y * s, s, s); } if ('ABC'.includes(ch) && !got.has(ch)) { c.fillStyle = '#5ef2ff'; c.fillRect(ox + x * s, oy + y * s, s, s); } if (ch === 'E' && exitOpen) { c.fillStyle = '#b69cff'; c.fillRect(ox + x * s, oy + y * s, s, s); } }));
+      c.fillStyle = '#fff'; c.fillRect(ox + px * s - 1, oy + py * s - 1, 2, 2);
+    }
+    function showMsg(k) {
+      document.querySelector('.br-msg')?.remove();
+      const m = document.createElement('div'); m.className = 'br-msg';
+      const [title, body] = k === 'X' ? ['EXIT.SYS', tx('Las tres terminales están encendidas.\nUna puerta violeta se ha abierto en la esquina sureste.\n(bonus: temas ocultos desbloqueados en Ajustes)', 'Els tres terminals estan encesos.\nUna porta violeta s’ha obert a la cantonada sud-est.\n(bonus: temes ocults desbloquejats a Ajustos)', 'All three terminals are on.\nA violet door has opened in the south-east corner.\n(bonus: hidden themes unlocked in Settings)')] : MSGS[k];
+      if (k === 'X') ['ssj', 'atleti', 'kuromi'].forEach(t => store.set('theme-' + t, true));
+      m.innerHTML = `<small>${title}</small>`; m.appendChild(document.createTextNode(body));
+      document.querySelector('.br-view').appendChild(m);
+      clearTimeout(msgTimer); msgTimer = setTimeout(() => m.remove(), 9000);
+    }
+    function ending() {
+      running = false;
+      const o = document.getElementById('br-intro'); o.hidden = false;
+      o.querySelector('h1').textContent = 'EXIT';
+      o.querySelector('#br-intro-p').textContent = tx('Has salido de Level 0. Nadie te ha visto entrar, nadie te verá salir. Vuelve a la superficie cuando quieras.', 'Has sortit de Level 0. Ningú no t’ha vist entrar, ningú no et veurà sortir. Torna a la superfície quan vulguis.', 'You left Level 0. Nobody saw you come in, nobody will see you leave. Return to the surface whenever you like.');
+      const b = o.querySelector('#br-start'); b.textContent = tx('Volver a la superficie', 'Tornar a la superfície', 'Return to the surface'); b.onclick = () => (location.href = 'index.html'); b.focus();
+    }
+    // zumbido fluorescente (opcional)
+    let humNodes = null;
+    function toggleHum() {
+      hum = !hum; const btn = document.getElementById('br-snd'); btn.textContent = 'HUM ' + (hum ? '♪' : '∅'); btn.setAttribute('aria-pressed', String(hum));
+      if (hum) { configure({ enabled: true, sfx: true, volume: S.volume || .6 }); const ctx = getCtx(); const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 60; o2.frequency.value = 120.4; o.type = 'sawtooth'; o2.type = 'sine'; g.gain.value = .025; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400; o.connect(f); o2.connect(f); f.connect(g).connect(getMaster()); o.start(); o2.start(); humNodes = [o, o2]; }
+      else { humNodes?.forEach(n => n.stop()); humNodes = null; configure({ enabled: S.sound }); }
+    }
+    document.getElementById('br-snd').addEventListener('click', toggleHum);
+    const km = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
+    addEventListener('keydown', e => {
+      if (e.target.closest('.term')) return;
+      const k = e.key.toLowerCase();
+      if (km[k]) { keys[km[k]] = true; e.preventDefault(); }
+      if (k === 'm') showMap = !showMap;
+      if (k === '`' || k === 'º' || k === 't') { e.preventDefault(); toggleTerm(); }
+      if (k === 'enter' && !document.getElementById('br-intro').hidden && !running) start();
+      if (k === 'escape') location.href = 'index.html';
+    });
+    addEventListener('keyup', e => { const k = km[e.key.toLowerCase()]; if (k) keys[k] = false; });
+    document.querySelectorAll('.br-pad [data-k]').forEach(b => { b.addEventListener('pointerdown', () => (keys[b.dataset.k] = true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => (keys[b.dataset.k] = false))); });
+    let termBox = null;
+    function toggleTerm() {
+      if (termBox) { termBox.remove(); termBox = null; return; }
+      termBox = document.createElement('div'); termBox.className = 'br-term'; const inner = document.createElement('div'); inner.style.height = '100%'; termBox.appendChild(inner);
+      document.querySelector('.br-view').appendChild(termBox);
+      const term = createTerminal(inner, L3X, { variant: 'backrooms', onExit: () => (location.href = 'index.html') });
+      term.lines(['<span class="w">LEVEL 0 TERMINAL — ' + tx('señal débil', 'senyal feble', 'weak signal') + '</span>', tx('escribe <span class="a">help</span>', 'escriu <span class="a">help</span>', 'type <span class="a">help</span>'), '']);
+      inner.addEventListener('keydown', e => { if (e.key === '`' || e.key === 'º') { e.preventDefault(); toggleTerm(); } });
+      term.focus();
+    }
+    document.getElementById('br-term-btn').addEventListener('click', toggleTerm);
+    function start() { document.getElementById('br-intro').hidden = true; running = true; frame(); cv.focus?.(); }
+    document.getElementById('br-start').addEventListener('click', start);
+    if (reduced) flicker = 0;
+    frame(); running = false;
+  </script>
+</body>
+</html>
