@@ -13,3 +13,43 @@
 .l3x-disc { padding: 0 12px; color: var(--mute); white-space: nowrap; }
 @media (max-width: 640px) { .l3x-sub-bar .l3x-key span, .l3x-disc, .l3x-sub-bar a[href$="#cmd"] { display: none; } .l3x-sub-bar a { padding: 10px 12px; } }
 @media print { .l3x-sub-bar, .l3x-grain { display: none; } }
+/* páginas generadas (comunidades, mundo, creativo, trayectoria) */
+.pg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
+.pg-stats div { padding: 16px; border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 14px; }
+.pg-stats b { display: block; font: 800 34px/1 "Archivo", sans-serif; color: #b69cff; }
+.pg-stats span { font-size: 13px; opacity: .75; }
+.pg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pg-chip { padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(127,127,127,.35); background: none; color: inherit; font: 500 12px "JetBrains Mono", monospace; cursor: pointer; }
+.pg-chip[aria-pressed="true"] { background: #b69cff; border-color: #b69cff; color: #0b0614; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.pg-card { --h: 268; display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 18px; border: 1px solid hsl(var(--h) 70% 65% / .3); background: radial-gradient(circle at 100% 0%, hsl(var(--h) 80% 55% / .12), transparent 55%); }
+.pg-card[hidden] { display: none; }
+.pg-card h3 { margin: 0; }
+.pg-card p { margin: 0; }
+.pg-card .button { align-self: flex-start; margin-top: auto; }
+.pg-card-top { display: flex; gap: 14px; align-items: center; }
+.pg-card-top img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
+.pg-k, .pg-status { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--h, 268) 80% 72%); }
+.pg-status { color: #e0a43a; }
+.pg-dl { display: grid; gap: 6px; margin: 0; font-size: 13px; }
+.pg-dl div { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px dashed rgba(127,127,127,.25); padding-bottom: 6px; }
+.pg-dl dt { opacity: .65; } .pg-dl dd { margin: 0; text-align: right; }
+.pg-mwnav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.pg-mwnav a { --h: 268; display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 99px; border: 1px solid hsl(var(--h) 70% 65% / .45); color: inherit; text-decoration: none; font-weight: 600; }
+.pg-mwnav a span { font: 700 12px "JetBrains Mono", monospace; color: hsl(var(--h) 80% 70%); }
+.pg-items { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-items li { padding: 9px 14px; border-radius: 99px; border: 1px solid hsl(var(--h) 70% 65% / .4); }
+.pg-screen { position: relative; aspect-ratio: 16/9; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, hsl(var(--h) 85% 55% / .6), transparent 60%), #050507; color: #fff; overflow: hidden; }
+.pg-screen b { font: 900 clamp(26px, 4vw, 40px)/.95 "Archivo", sans-serif; font-stretch: 70%; text-align: center; padding: 0 12px; }
+.pg-rec { position: absolute; left: 12px; top: 10px; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .2em; color: #ff5b66; }
+.pg-soon { position: absolute; right: 12px; bottom: 10px; font: 500 10px "JetBrains Mono", monospace; letter-spacing: .2em; opacity: .65; }
+.pg-bar { height: 6px; border-radius: 6px; background: rgba(127,127,127,.25); overflow: hidden; }
+.pg-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8b5cf6, #7ad9ff); }
+.pg-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.pg-steps li { opacity: .7; } .pg-steps li.ok { opacity: 1; color: #7cf0b0; }
+.pg-note { font: 12px "JetBrains Mono", monospace; opacity: .7; }
+.pg-more { font-size: 14px; }
+.pg-goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.pg-goals > div { padding: 18px; border-radius: 16px; border: 1px solid rgba(127,127,127,.3); }
+.pg-goals h3 { margin: 6px 0 4px; font-size: 18px; } .pg-goals p { margin: 0; opacity: .8; }
+.timeline .jr-open h3, .timeline .jr-open .when { opacity: .55; }
