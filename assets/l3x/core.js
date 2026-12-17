@@ -191,10 +191,15 @@ function revealSite(fromBoot) {
 async function initScene() {
   const c = $('#core');
   if (!c || S.mode === 'minimal') return;
-  try {
-    const { initCore } = await load('scene');
-    L3X.core = initCore(c, { intensity: S.intensity, reduced: L3X.reduced });
-  } catch (e) { root.classList.add('no-webgl'); }
+  /* el núcleo WebGL se crea cuando la página ya ha cargado: el texto aparece primero */
+  const run = async () => {
+    try {
+      const { initCore } = await load('scene');
+      L3X.core = initCore(c, { intensity: S.intensity, reduced: L3X.reduced });
+    } catch (e) { root.classList.add('no-webgl'); }
+  };
+  if (document.readyState === 'complete') run();
+  else addEventListener('load', () => setTimeout(run, 60), { once: true });
 }
 
 /* ═════════════ CURSOR ═════════════ */

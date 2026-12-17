@@ -11,7 +11,8 @@
   <script>(function(r){r.classList.add('js');try{r.dataset.theme=localStorage.getItem('l3x-theme')==='light'?'light':'dark'}catch(e){r.dataset.theme='dark'}})(document.documentElement)</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="assets/l3x/sub.css" />
   <script src="assets/l3x/sub.js" defer></script>
@@ -22,15 +23,18 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navegación principal">
-      <a class="brand" href="index.html" aria-label="Inicio de LEX"><span class="brand-mark">L3X</span><span class="brand-copy"><strong>LEX</strong><small>Alex González</small></span></a>
+      <a class="brand" href="index.html"><span class="brand-mark">L3X</span><span class="brand-copy"><strong>LEX</strong><small>Alex González</small></span></a>
       <ul class="nav-links" id="main-menu">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="sobre-l3x.html">Sobre mí</a></li>
-        <li><a href="proyectos.html">Proyectos</a></li>
-        <li><a href="habilidades.html">Habilidades</a></li>
         <li><a href="formacion.html" aria-current="page">Formación</a></li>
-        <li><a href="experiencia.html">Servicios</a></li>
-        <li><a class="nav-cta" href="contacto.html">Contacto ↗</a></li>
+        <li><a href="habilidades.html">Habilidades</a></li>
+        <li class="has-sub"><a href="proyectos.html">Proyectos</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Abrir submenú de Proyectos"><span aria-hidden="true">▾</span></button><ul class="sub-menu"><li><a href="proyectos.html">Todos los proyectos</a></li><li><a href="comunidades.html">Comunidades Discord</a></li><li><a href="creativo.html">Creativo</a></li><li><a href="experiencia.html">Experiencia práctica</a></li></ul></li>
+        <li><a href="lab.html">Laboratorio</a></li>
+        <li class="has-sub"><a href="mi-mundo.html">Más sobre mí</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Abrir submenú de Más sobre mí"><span aria-hidden="true">▾</span></button><ul class="sub-menu"><li><a href="mi-mundo.html">Beyond the screen</a></li><li><a href="trayectoria.html">Trayectoria</a></li><li><a href="recursos.html">FAQ y recursos</a></li></ul></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a class="nav-cta" href="contacto.html">Contacto</a></li>
+        <li class="nav-cv"><a href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf">CV ↓</a></li>
       </ul>
       <div class="header-actions">
         <button class="theme-toggle" type="button" aria-label="Cambiar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -101,11 +105,13 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div><strong class="footer-mark">LEX</strong><p>Informática, comunidades Discord, desarrollo web y creación audiovisual.</p></div>
-      <nav aria-label="Navegación secundaria"><a href="index.html">Inicio</a><a href="sobre-l3x.html">Sobre mí</a><a href="proyectos.html">Proyectos</a><a href="habilidades.html">Habilidades</a><a href="formacion.html">Formación</a><a href="experiencia.html">Servicios</a><a href="recursos.html">FAQ y recursos</a><a href="comunidades.html">Comunidades</a><a href="mi-mundo.html">Mi mundo</a><a href="creativo.html">Creativo</a><a href="trayectoria.html">Trayectoria</a><a href="perfil.html">Perfil</a><a href="contacto.html">Contacto</a></nav>
+    <div class="container footer-grid footer-grid-l3x">
+      <div><strong class="footer-mark">L3X</strong><p>Alex González · Lex. Tecnología, creatividad e iniciativa desde Barcelona.</p><p class="footer-mail"><a href="mailto:contactol3x@gmail.com">contactol3x@gmail.com</a></p><a class="button button-light button-sm" href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf">Descargar CV</a></div>
+      <nav aria-label="Portfolio"><b>Portfolio</b><a href="sobre-l3x.html">Sobre mí</a><a href="perfil.html">Perfil y CV</a><a href="formacion.html">Formación</a><a href="habilidades.html">Habilidades</a><a href="proyectos.html">Proyectos</a><a href="experiencia.html">Experiencia práctica</a><a href="servicios.html">Servicios</a></nav>
+      <nav aria-label="Universo L3X"><b>Universo</b><a href="lab.html">Laboratorio</a><a href="mi-mundo.html">Beyond the screen</a><a href="comunidades.html">Comunidades</a><a href="creativo.html">Creativo</a><a href="trayectoria.html">Trayectoria</a><a href="recursos.html">FAQ y recursos</a><a href="contacto.html">Contacto</a></nav>
+      <nav aria-label="Redes"><b>Redes</b><a href="https://github.com/l3xssj" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.twitch.tv/l3xssj" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a href="https://instagram.com/l3xssj" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/l3xssj" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.last.fm/user/L3xer_" target="_blank" rel="noopener noreferrer">Last.fm ↗</a><a href="https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
     </div>
-    <div class="container footer-base"><span>© <span data-year>2026</span> LEX / L3X — Alex González Martos</span><a href="#top">Volver arriba ↑</a></div>
+    <div class="container footer-base"><span>© <span data-year>2026</span> LEX / L3X — Alex González</span><a href="#top">Volver arriba ↑</a></div>
   </footer>
   <script src="script.js"></script>
 </body>

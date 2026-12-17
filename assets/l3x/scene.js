@@ -105,7 +105,7 @@ export function initCore(canvas, opts = {}) {
   }
   function frame(now) {
     raf = 0;
-    const dt = Math.min(64, now - last); last = now;
+    const real = now - last, dt = Math.min(64, real); last = now;
     s.mx += (s.tx - s.mx) * .06; s.my += (s.ty - s.my) * .06;
     s.pulse *= .94;
     gl.uniform1f(U.uTime, s.reduced ? 1.5 : (now - s.t0) / 1000 * (0.6 + s.intensity * .4));
@@ -116,18 +116,20 @@ export function initCore(canvas, opts = {}) {
     gl.uniform1f(U.uLight, s.light);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // resolución adaptativa: si va lento, baja la escala
-    s.fpsAcc += dt; s.frames++;
-    if (s.frames === 40) {
+    s.fpsAcc += Math.min(real, 400); s.frames++;
+    if (s.frames === 10) {
       const avg = s.fpsAcc / s.frames;
-      if (avg > 26 && s.scale > .55) { s.scale -= .15; resize(); }
+      if (avg > 110) { s.lite = true; stop(); }                          // muy lento: imagen fija, sin gastar CPU
+      else if (avg > 45) { s.scale = .4; s.slow = true; resize(); }      // equipo modesto: menos resolución y ~15 fps
+      else if (avg > 26 && s.scale > .4) { s.scale = Math.max(.4, s.scale - .2); resize(); }
       else if (avg < 17 && s.scale < 1) { s.scale = Math.min(1, s.scale + .1); resize(); }
       s.fpsAcc = 0; s.frames = 0;
     }
-    if (s.running && !s.reduced) raf = requestAnimationFrame(frame);
+    if (s.running && !s.reduced) raf = s.slow ? setTimeout(() => { raf = requestAnimationFrame(frame); }, 50) : requestAnimationFrame(frame);
   }
-  const play = () => { if (s.running) return; s.running = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
-  const stop = () => { s.running = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
-  const once = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const play = () => { if (s.running || !s.ready || s.lite) return; s.running = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); };
+  const stop = () => { s.running = false; if (raf) { cancelAnimationFrame(raf); clearTimeout(raf); } raf = 0; };
+  const once = () => { if (!raf && !s.lite) raf = requestAnimationFrame(frame); };
 
   const io = new IntersectionObserver(([e]) => { s.visible = e.isIntersecting; s.visible && !document.hidden ? play() : stop(); });
   io.observe(canvas);
@@ -135,7 +137,10 @@ export function initCore(canvas, opts = {}) {
   addEventListener('resize', () => { resize(); once(); }, { passive: true });
   addEventListener('pointermove', e => { s.tx = (e.clientX / innerWidth - .5) * 2; s.ty = -(e.clientY / innerHeight - .5) * 2; if (s.reduced) once(); }, { passive: true });
   addEventListener('scroll', () => { s.scroll = scrollY / innerHeight; }, { passive: true });
-  resize(); once(); play();
+  resize(); once();
+  /* la animación arranca cuando la página ya ha cargado: primero el contenido, luego el efecto */
+  const go = () => setTimeout(() => { s.ready = true; s.visible && !document.hidden && play(); }, 700);
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
 
   return {
     pulse(v = 1) { s.pulse = Math.min(2.2, s.pulse + v); once(); },

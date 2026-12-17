@@ -251,8 +251,8 @@ function systemsRender() {
       <button type="button" class="proc-row" aria-expanded="false" aria-controls="pb-${s.id}"><span class="pid">${s.pid} · ${ICONS[s.icon]}</span><span class="pname">${esc(t(s.title))}</span><span class="pscope">● ${t('ui.scope')}</span><span class="pchev" aria-hidden="true">▸</span></button>
       <div class="proc-body" id="pb-${s.id}"><div><div class="proc-inner">
         <p class="proc-sum">${esc(t(s.sum))}</p>
-        <div><h4>${t('ui.includes')}</h4><ul>${s.inc[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div><h4>${t('ui.need')}</h4><p>${esc(t(s.need))}</p><h4>${t('ui.how')}</h4><p class="mono" style="font-size:12px">${PROCESS.map(p => p[L][0]).join(' → ')}</p>
+        <div><h3 class="ph">${t('ui.includes')}</h3><ul>${s.inc[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h3 class="ph">${t('ui.need')}</h3><p>${esc(t(s.need))}</p><h3 class="ph">${t('ui.how')}</h3><p class="mono" style="font-size:12px">${PROCESS.map(p => p[L][0]).join(' → ')}</p>
         <a class="btn btn-primary btn-sm" href="mailto:${LINKS.email}?subject=${encodeURIComponent('[L3X] ' + t(s.title))}">${t('ui.request')} ↗</a></div>
       </div></div></div></div>`).join('');
   $('#flow').innerHTML = PROCESS.map((p, i) => `<li><span class="fl-n">0${i + 1}</span><b>${esc(p[L][0])}</b><p>${esc(p[L][1])}</p></li>`).join('');

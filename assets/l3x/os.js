@@ -316,7 +316,7 @@ function render(name, body, w, arg) {
   }
   if (name === 'contact') {
     body.innerHTML = `<div class="app"><p class="mono" style="font-size:10.5px;color:var(--ok);letter-spacing:.16em;margin:0 0 8px">● CONNECTION ESTABLISHED</p><h2 style="overflow-wrap:anywhere">${LINKS.email}</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px"><button type="button" class="btn btn-primary btn-sm" data-copy="${LINKS.email}">${tx('Copiar', 'Copiar', 'Copy')}</button><a class="btn btn-ghost btn-sm" href="mailto:${LINKS.email}">${tx('Abrir email', 'Obrir correu', 'Open email')}</a><a class="btn btn-ghost btn-sm" href="${LINKS.phone}">${LINKS.phoneLabel}</a><a class="btn btn-ghost btn-sm" href="${LINKS.cv}" download>CV ↓</a></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px"><button type="button" class="btn btn-primary btn-sm" data-copy="${LINKS.email}">${tx('Copiar', 'Copiar', 'Copy')}</button><a class="btn btn-ghost btn-sm" href="mailto:${LINKS.email}">${tx('Abrir email', 'Obrir correu', 'Open email')}</a><a class="btn btn-ghost btn-sm" href="${LINKS.cv}" download>CV ↓</a></div>
       <ul class="app-list">${SOCIALS.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer"><span><b>${esc(s.label)}</b><small>${esc(s.handle)}</small></span></a></li>`).join('')}</ul></div>`;
   }
   if (name === 'media') {

@@ -17,7 +17,8 @@
   <script>(function(r){r.classList.add('js');try{r.dataset.theme=localStorage.getItem('l3x-theme')==='light'?'light':'dark'}catch(e){r.dataset.theme='dark'}})(document.documentElement)</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="assets/l3x/sub.css" />
   <script src="assets/l3x/sub.js" defer></script>
@@ -28,18 +29,21 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Navegación principal">
-      <a class="brand" href="index.html" aria-label="Inicio de LEX">
+      <a class="brand" href="index.html">
         <span class="brand-mark">L3X</span>
         <span class="brand-copy"><strong>LEX</strong><small>Alex González</small></span>
       </a>
       <ul class="nav-links" id="main-menu">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="sobre-l3x.html">Sobre mí</a></li>
-        <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
-        <li><a href="habilidades.html">Habilidades</a></li>
         <li><a href="formacion.html">Formación</a></li>
-        <li><a href="experiencia.html">Servicios</a></li>
-        <li><a class="nav-cta" href="contacto.html">Contacto ↗</a></li>
+        <li><a href="habilidades.html">Habilidades</a></li>
+        <li class="has-sub is-active"><a href="proyectos.html" aria-current="page">Proyectos</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Abrir submenú de Proyectos"><span aria-hidden="true">▾</span></button><ul class="sub-menu"><li><a href="proyectos.html" aria-current="page">Todos los proyectos</a></li><li><a href="comunidades.html">Comunidades Discord</a></li><li><a href="creativo.html">Creativo</a></li><li><a href="experiencia.html">Experiencia práctica</a></li></ul></li>
+        <li><a href="lab.html">Laboratorio</a></li>
+        <li class="has-sub"><a href="mi-mundo.html">Más sobre mí</a><button type="button" class="sub-toggle" aria-expanded="false" aria-label="Abrir submenú de Más sobre mí"><span aria-hidden="true">▾</span></button><ul class="sub-menu"><li><a href="mi-mundo.html">Beyond the screen</a></li><li><a href="trayectoria.html">Trayectoria</a></li><li><a href="recursos.html">FAQ y recursos</a></li></ul></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a class="nav-cta" href="contacto.html">Contacto</a></li>
+        <li class="nav-cv"><a href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf">CV ↓</a></li>
       </ul>
       <div class="header-actions">
         <button class="theme-toggle" type="button" aria-label="Cambiar a modo claro">
@@ -60,250 +64,34 @@
       <div class="container narrow reveal">
         <p class="eyebrow">LEX / SELECCIÓN PERSONAL</p>
         <h1>Ideas que pasan<br /><span class="accent-text">a tener forma real.</span></h1>
-        <p>Una muestra honesta de mis proyectos digitales, mi trabajo en sistemas y las 14 comunidades de Discord que he creado y configurado.</p>
+        <p>Una muestra honesta de lo que he construido: web, comunidades de Discord, streaming, sistemas y edición. Cada proyecto tiene su ficha con objetivo, proceso, herramientas y estado real.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container projects-stack">
-        <article class="featured-project reveal">
-          <div class="project-visual">
-            <div class="visual-frame">
-              <div class="window-bar"><i></i><i></i><i></i><span>L3XSSJ.GITHUB.IO</span></div>
-              <img src="assets/img/proyecto-web-2026.jpg" alt="Captura de la web personal de Lex" loading="lazy" />
-            </div>
-            <span class="visual-index">PROJECT 001<br />WEB ARCHITECTURE</span>
-          </div>
-          <div class="featured-copy">
-            <p class="eyebrow">01 — PROYECTO PRINCIPAL</p>
-            <h2>Mi espacio digital y portfolio</h2>
-            <p>
-              Esta misma web: diseñada y programada por mí con HTML, CSS y JavaScript puro sobre GitHub Pages. Reúne mi perfil, formación, servicios, recursos técnicos y la galería interactiva de comunidades Discord.
-            </p>
-            <ul class="tags">
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>JavaScript</li>
-              <li>GitHub Pages</li>
-              <li>Responsive</li>
-            </ul>
-            <div class="button-row">
-              <a class="button button-dark" href="https://l3xssj.github.io/" target="_blank" rel="noopener noreferrer">Ver la web</a>
-              <a class="button button-light" href="https://github.com/l3xssj/l3xssj.github.io" target="_blank" rel="noopener noreferrer">Ver código</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="project-grid-secondary" data-stagger>
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-kicker">02 · SISTEMAS &amp; HARDWARE</span>
-              <span class="project-no-sm">IT / PC</span>
-            </div>
-            <h3>Diagnóstico y optimización de equipos</h3>
-            <p>
-              Revisión práctica de rendimiento en Windows y Linux/Ubuntu: procesos activos, drivers, temperaturas, almacenamiento y orientación en hardware, junto con el checklist interactivo de recursos.
-            </p>
-            <ul class="tags">
-              <li>Hardware</li>
-              <li>Windows &amp; Ubuntu</li>
-              <li>Optimización</li>
-            </ul>
-            <div class="button-row">
-              <a class="button button-light button-sm" href="recursos.html">Ir a FAQ y checklist</a>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-top">
-              <span class="project-kicker">03 · AUDIOVISUAL &amp; EDICIÓN</span>
-              <span class="project-no-sm">AV / LAB</span>
-            </div>
-            <h3>Edición de vídeo, imagen y sonido</h3>
-            <p>
-              Montaje, ritmo visual, diseño gráfico y tratamiento de audio combinando Premiere, After Effects, Sony Vegas, Photoshop y GIMP en mis propias piezas y contenido.
-            </p>
-            <ul class="tags">
-              <li>Premiere</li>
-              <li>After Effects</li>
-              <li>Photoshop &amp; GIMP</li>
-            </ul>
-            <div class="button-row">
-              <a class="button button-light button-sm" href="creativo.html">Ver proyectos creativos</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-dark communities-section" id="discord-communities">
+    <section class="section" id="portfolio">
       <div class="container">
-        <div class="community-hero-band reveal">
-          <div>
-            <p class="eyebrow">04 / DISCORD COMMUNITIES</p>
-            <h2>Catorce servidores.<br /><span class="accent-text">Arquitectura a medida.</span></h2>
-            <p>
-              He creado y configurado 14 servidores de Discord adaptados a cada comunidad: canales, roles, permisos, verificación, onboarding, bots y diseño visual. Haz clic en cualquier tarjeta para inspeccionar su ficha verificada o abre directamente su invitación.
-            </p>
-          </div>
-          <div class="community-stats-box" aria-label="14 comunidades">
-            <strong>14</strong>
-            <span>Comunidades<br />en la galería</span>
-          </div>
+        <div class="pf-tools">
+          <label class="pf-search"><span class="sr-only">Buscar proyectos</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="pf-q" placeholder="Buscar: Discord, OBS, JavaScript…" autocomplete="off" /></label>
+          <div class="pg-legend" id="pf-cats" role="group" aria-label="Filtrar por categoría"></div>
         </div>
-
-        <div class="discord-controls reveal" aria-label="Filtros y vista de galería">
-          <div class="filter-pills" role="group" aria-label="Filtrar por categoría">
-            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todos (14)</button>
-            <button type="button" class="filter-pill" data-filter="creadores" aria-pressed="false">Creadores &amp; Streams (6)</button>
-            <button type="button" class="filter-pill" data-filter="gaming" aria-pressed="false">Gaming &amp; Motor (2)</button>
-            <button type="button" class="filter-pill" data-filter="comunidad" aria-pressed="false">Comunidad &amp; Social (6)</button>
-          </div>
-          <label class="discord-search">
-            <span class="sr-only">Buscar una comunidad por nombre, canal o temática</span>
-            <input type="search" data-discord-search placeholder="Buscar comunidad, canal o temática…" autocomplete="off" />
-          </label>
-          <p class="discord-count" data-discord-count aria-live="polite">14 comunidades</p>
-          <div class="view-switcher" role="group" aria-label="Modo de visualización">
-            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">Galería</button>
-            <button type="button" class="view-btn" data-view="list" aria-pressed="false">Índice</button>
-          </div>
-        </div>
-
-        <div class="discord-grid" data-stagger>
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="miau" data-url="https://discord.com/8zMwz6aNwn" data-icon="assets/img/discord/8zMwz6aNwn.png" data-status="Invitación activa · Verificada" data-channel="〔📌〕anuncios" data-verif="Nivel 1 (Baja)" data-features="Member Verification Gate|Moderación activa|Soundboard" data-desc="Comunidad social configurada con puerta de verificación de miembros, moderación y canal de anuncios estructurado.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/8zMwz6aNwn.png" alt="Icono del servidor miau" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">01 / 14</span><span class="discord-pill">Discord · Social</span></div></div>
-            <h3>miau</h3>
-            <p class="discord-desc">Comunidad social con puerta de verificación de miembros, moderación y canal de anuncios estructurado.</p>
-            <div class="discord-meta-row"><span>〔📌〕anuncios</span><span>Verif. Gate</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/8zMwz6aNwn" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="Beteulan" data-url="https://discord.com/6QJsBerGRp" data-icon="assets/img/discord/6QJsBerGRp.png" data-status="Invitación activa · Verificada" data-channel="👋🏻┃bienvenida" data-verif="Nivel 1 (Baja)" data-features="Canal de bienvenida|Moderación configurada" data-desc="Espacio comunitario organizado con canal de bienvenida dedicado y sistema de moderación base.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/6QJsBerGRp.png" alt="Icono del servidor Beteulan" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">02 / 14</span><span class="discord-pill">Discord · Comunidad</span></div></div>
-            <h3>Beteulan</h3>
-            <p class="discord-desc">Espacio comunitario organizado con canal de bienvenida dedicado y sistema de moderación base.</p>
-            <div class="discord-meta-row"><span>👋🏻┃bienvenida</span><span>Moderación</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/6QJsBerGRp" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="BlazQ11's seguidores" data-url="https://discord.com/VPTw6nK35s" data-icon="assets/img/discord/VPTw6nK35s.png" data-status="Invitación activa · Verificada" data-channel="verificación" data-verif="Nivel 2 (Media)" data-features="Modo Comunidad|Pantalla de bienvenida|Verification Gate|Canales de anuncios" data-desc="Servidor oficial para seguidores de BlazQ11 con filtro de entrada en verificación, pantalla de bienvenida y anuncios.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/VPTw6nK35s.png" alt="Icono del servidor BlazQ11's seguidores" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">03 / 14</span><span class="discord-pill">Discord · Creador</span></div></div>
-            <h3>BlazQ11's seguidores</h3>
-            <p class="discord-desc">Comunidad de seguidores configurada con modo Community, pantalla de bienvenida, anuncios y puerta de verificación.</p>
-            <div class="discord-meta-row"><span>verificación</span><span>Community</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/VPTw6nK35s" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="eexp0 community" data-url="https://discord.com/PrUB2nqvNJ" data-icon="assets/img/discord/PrUB2nqvNJ.png" data-status="Invitación activa · Verificada" data-channel="✨gente-nueva✨" data-verif="Nivel 0 (Estándar)" data-features="Acceso directo|Canal gente-nueva|Actividades" data-desc="Comunidad digital para nuevos miembros centrada en la acogida directa y actividades compartidas.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/PrUB2nqvNJ.png" alt="Icono del servidor eexp0 community" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">04 / 14</span><span class="discord-pill">Discord · Comunidad</span></div></div>
-            <h3>eexp0 community</h3>
-            <p class="discord-desc">Comunidad digital centrada en la acogida directa a través del canal de entrada y actividades compartidas.</p>
-            <div class="discord-meta-row"><span>✨gente-nueva✨</span><span>Actividades</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/PrUB2nqvNJ" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="MANU1080 STREAMS" data-url="https://discord.com/6w9vEWcQwk" data-icon="assets/img/discord/6w9vEWcQwk.png" data-status="Invitación activa · Verificada" data-channel="𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍" data-verif="Nivel 2 (Media)" data-features="Acceso de invitados|Soundboard|Canal informativo" data-desc="Servidor vinculado a directos y streams de MANU1080, con recepción informativa y soporte de voz.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/6w9vEWcQwk.png" alt="Icono del servidor MANU1080 STREAMS" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">05 / 14</span><span class="discord-pill">Discord · Streams</span></div></div>
-            <h3>MANU1080 STREAMS</h3>
-            <p class="discord-desc">Comunidad de directos estructurada desde un portal informativo inicial, verificación media y canales de voz.</p>
-            <div class="discord-meta-row"><span>𝐈𝐍𝐅𝐎𝐑𝐌𝐀𝐓𝐈𝐎𝐍</span><span>Streams</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/6w9vEWcQwk" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="Panas Cord ©" data-url="https://discord.com/hzPHP3nAfE" data-icon="assets/img/discord/hzPHP3nAfE.png" data-status="Invitación activa · Verificada" data-channel="〔👋〕bienvenida" data-verif="Nivel 1 (Baja)" data-features="Modo Comunidad|Canales de anuncios|Texto en voz" data-desc="Un server de Panas para pasarlo bien entre todos.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/hzPHP3nAfE.png" alt="Icono del servidor Panas Cord ©" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">06 / 14</span><span class="discord-pill">Discord · Social</span></div></div>
-            <h3>Panas Cord ©</h3>
-            <p class="discord-desc">«Un server de Panas para pasarlo bien entre todos.» Configurado con modo Community, anuncios y texto en voz.</p>
-            <div class="discord-meta-row"><span>〔👋〕bienvenida</span><span>Community</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/hzPHP3nAfE" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="gaming" data-category-label="Gaming &amp; Motor" data-name="Promises Racing League" data-url="https://discord.com/XywUfKDSnr" data-icon="assets/img/discord/XywUfKDSnr.png" data-status="Invitación activa · Verificada" data-channel="｜👋｜𝗕𝗜𝗘𝗡𝗩𝗘𝗡𝗜𝗗𝗔" data-verif="Nivel 1 (Baja)" data-features="Modo Comunidad|Hilos habilitados|Canales de anuncios" data-desc="Liga de simracing y competición automovilística organizada con canales de bienvenida, anuncios e hilos por campeonato.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/XywUfKDSnr.png" alt="Icono del servidor Promises Racing League" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">07 / 14</span><span class="discord-pill">Discord · Simracing</span></div></div>
-            <h3>Promises Racing League</h3>
-            <p class="discord-desc">Comunidad de competición y simracing estructurada con modo Community, hilos organizativos y avisos oficiales.</p>
-            <div class="discord-meta-row"><span>｜👋｜𝗕𝗜𝗘𝗡𝗩𝗘𝗡𝗜𝗗𝗔</span><span>Hilos</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/XywUfKDSnr" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="Twitch pstorres" data-url="https://discord.com/fAV4x74v46" data-icon="assets/img/discord/fAV4x74v46.png" data-status="Invitación activa · Verificada" data-channel="〔🚪〕𝘽𝙞𝙚𝙣𝙫𝙚𝙣𝙞𝙙𝙖" data-verif="Nivel 4 (Máxima)" data-features="Modo Comunidad|Pantalla de bienvenida|Hilos habilitados|Canales de anuncios" data-desc="Comunidad de Twitch para pstorres configurada con el máximo nivel de seguridad, pantalla de bienvenida y anuncios.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/fAV4x74v46.png" alt="Icono del servidor Twitch pstorres" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">08 / 14</span><span class="discord-pill">Discord · Twitch</span></div></div>
-            <h3>Twitch pstorres</h3>
-            <p class="discord-desc">Servidor oficial de Twitch con verificación de seguridad máxima, pantalla de bienvenida, anuncios e hilos.</p>
-            <div class="discord-meta-row"><span>〔🚪〕𝘽𝙞𝙚𝙣𝙫𝙚𝙣𝙞𝙙𝙖</span><span>Seguridad Máx.</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/fAV4x74v46" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="Comunidad SoyPrince⚡" data-url="https://discord.com/qZ6zQVpUjE" data-icon="assets/img/discord/qZ6zQVpUjE.png" data-status="Invitación activa · Verificada" data-channel="✅┃verificación" data-verif="Nivel 0 (Con canal verificación)" data-features="Canal de verificación|Moderación activa" data-desc="Comunidad SoyPrince⚡ estructurada alrededor de un sistema de acceso mediante canal de verificación y moderación.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/qZ6zQVpUjE.png" alt="Icono del servidor Comunidad SoyPrince⚡" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">09 / 14</span><span class="discord-pill">Discord · Creador</span></div></div>
-            <h3>Comunidad SoyPrince⚡</h3>
-            <p class="discord-desc">Espacio de comunidad organizado con flujo de entrada por verificación previa y controles de moderación.</p>
-            <div class="discord-meta-row"><span>✅┃verificación</span><span>Moderación</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/qZ6zQVpUjE" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="gaming" data-category-label="Gaming &amp; Motor" data-name="VALORANTO" data-url="https://discord.com/5UYumyk99R" data-icon="assets/img/discord/5UYumyk99R.png" data-status="Invitación activa · Verificada" data-channel="📝┃bots" data-verif="Nivel 1 (Baja)" data-features="Modo Comunidad|Canales de anuncios|Soundboard|Integración de bots" data-desc="Servidor gaming configurado con modo Community, comandos e integración de bots, anuncios y canales de voz.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/5UYumyk99R.png" alt="Icono del servidor VALORANTO" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">10 / 14</span><span class="discord-pill">Discord · Gaming</span></div></div>
-            <h3>VALORANTO</h3>
-            <p class="discord-desc">Comunidad gaming equipada con modo Community, canal dedicado de bots, anuncios y funciones de audio.</p>
-            <div class="discord-meta-row"><span>📝┃bots</span><span>Community</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/5UYumyk99R" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="PatoZone" data-url="https://discord.com/sY8gfUCh8C" data-icon="assets/img/discord/sY8gfUCh8C.png" data-status="Invitación activa · Verificada" data-channel="·🦆·bienvenida" data-verif="Nivel 3 (Alta)" data-features="Modo Comunidad|Verificación Alta|Moderación avanzada|Anuncios &amp; Soundboard" data-desc="Comunidad temática PatoZone configurada con verificación alta, moderación avanzada, bienvenida y canales de anuncios.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/sY8gfUCh8C.png" alt="Icono del servidor PatoZone" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">11 / 14</span><span class="discord-pill">Discord · Comunidad</span></div></div>
-            <h3>PatoZone</h3>
-            <p class="discord-desc">Comunidad estructurada con verificación alta, moderación avanzada, recepción personalizada y anuncios.</p>
-            <div class="discord-meta-row"><span>·🦆·bienvenida</span><span>Verif. Alta</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/sY8gfUCh8C" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="FC Alex" data-url="https://discord.com/adg54st6JK" data-icon="assets/img/discord/adg54st6JK.png" data-status="Invitación activa · Verificada" data-channel="╭・🏠୧﹕entradas" data-verif="Nivel 2 (Media)" data-features="Modo Comunidad|Canales de anuncios|Estética personalizada" data-desc="Servidor personal FC Alex diseñado con tipografía decorativa en canales, modo Community, verificación media y anuncios.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/adg54st6JK.png" alt="Icono del servidor FC Alex" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">12 / 14</span><span class="discord-pill">Discord · Comunidad</span></div></div>
-            <h3>FC Alex</h3>
-            <p class="discord-desc">Comunidad personalizada con diseño cuidado en nomenclatura de canales, modo Community y verificación media.</p>
-            <div class="discord-meta-row"><span>╭・🏠୧﹕entradas</span><span>Diseño</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/adg54st6JK" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="creadores" data-category-label="Creadores &amp; Streams" data-name="Xinesco Army" data-url="https://discord.com/Rbyc3Qkffy" data-icon="assets/img/discord/Rbyc3Qkffy.png" data-status="Invitación activa · Verificada" data-channel="・🔗︰invitación" data-verif="Nivel 3 (Alta)" data-features="Modo Comunidad|Onboarding completo|Guía del servidor|Verificación Alta|Anuncios" data-desc="Comunidad completa equipada con Onboarding interactivo, Guía del servidor, prompts de bienvenida, verificación alta y moderación.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/Rbyc3Qkffy.png" alt="Icono del servidor Xinesco Army" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">13 / 14</span><span class="discord-pill">Discord · Onboarding</span></div></div>
-            <h3>Xinesco Army</h3>
-            <p class="discord-desc">Comunidad configurada con Onboarding completo, Guía del servidor, preguntas de entrada y verificación de nivel alto.</p>
-            <div class="discord-meta-row"><span>・🔗︰invitación</span><span>Server Guide</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/Rbyc3Qkffy" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-
-          <article class="discord-card" data-category="comunidad" data-category-label="Comunidad &amp; Social" data-name="𝔰𝔰𝔧 (ssj)" data-url="https://discord.com/yjJ2A7ASHS" data-icon="assets/img/discord/yjJ2A7ASHS.png" data-status="Invitación activa · Verificada" data-channel="﹝・𝕬𝖓𝖚𝖓𝖈𝖎𝖔𝖘" data-verif="Nivel 2 (Media)" data-features="Estética gótica / SSJ|Canal de anuncios|Verificación Media" data-desc="Servidor personal con identidad visual propia bajo la estética SSJ, canal de anuncios estilizado y verificación media.">
-            <div class="discord-card-top"><div class="discord-avatar-wrap"><img class="discord-avatar" src="assets/img/discord/yjJ2A7ASHS.png" alt="Icono del servidor 𝔰𝔰𝔧 (ssj)" loading="lazy" /></div><div class="discord-badges"><span class="discord-index">14 / 14</span><span class="discord-pill">Discord · Personal</span></div></div>
-            <h3>𝔰𝔰𝔧 <small class="muted-heading">(ssj)</small></h3>
-            <p class="discord-desc">Servidor con identidad estética propia bajo el sello SSJ, nomenclatura estilizada y verificación media.</p>
-            <div class="discord-meta-row"><span>﹝・𝕬𝖓𝖚𝖓𝖈𝖎𝖔𝖘</span><span>Estética SSJ</span></div>
-            <div class="discord-actions"><a class="discord-invite-link" href="https://discord.com/yjJ2A7ASHS" target="_blank" rel="noopener noreferrer">Visitar servidor ↗</a><button type="button" class="discord-detail-btn">Detalles</button></div>
-          </article>
-        </div>
-
-        <aside class="verification-note reveal">
-          <span class="verification-icon" aria-hidden="true">i</span>
-          <p>
-            <strong>Transparencia:</strong> todas las invitaciones se conservan tal como fueron proporcionadas. Los nombres, iconos y módulos técnicos de las 14 comunidades se verificaron mediante la consulta pública de Discord.
-          </p>
-        </aside>
+        <p class="pf-count mono" id="pf-count" aria-live="polite"></p>
+        <h2 class="sr-only">Proyectos</h2>
+        <div class="pf-grid" id="pf-grid"></div>
+        <p class="pf-empty" id="pf-empty" hidden>No hay proyectos con esa búsqueda. Prueba con otra palabra o <button type="button" class="pf-reset" id="pf-reset">quita los filtros</button>.</p>
       </div>
     </section>
 
     <section class="section cta-section">
       <div class="container cta-grid reveal">
         <div>
-          <p class="eyebrow">05 / ¿MONTAMOS ALGO?</p>
+          <p class="eyebrow">¿MONTAMOS ALGO?</p>
           <h2>Una comunidad bien pensada empieza por su estructura.</h2>
         </div>
         <div class="content-stack">
           <p>Si buscas ayuda para organizar o configurar un servidor de Discord o construir una web con identidad, cuéntame qué necesitas.</p>
           <div class="button-row">
             <a class="button" href="mailto:contactol3x@gmail.com?subject=Proyecto%20Discord">Hablar sobre un proyecto</a>
-            <a class="button button-outline-on-dark" href="experiencia.html#servicios">Ver servicios</a>
+            <a class="button button-outline-on-dark" href="servicios.html">Ver servicios</a>
           </div>
         </div>
       </div>
@@ -311,33 +99,16 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong class="footer-mark">LEX</strong>
-        <p>Informática, comunidades Discord, desarrollo web y creación audiovisual por Alex González Martos.</p>
-      </div>
-      <nav aria-label="Navegación secundaria">
-        <a href="index.html">Inicio</a>
-        <a href="sobre-l3x.html">Sobre mí</a>
-        <a href="proyectos.html">Proyectos</a>
-        <a href="habilidades.html">Habilidades</a>
-        <a href="formacion.html">Formación</a>
-        <a href="experiencia.html">Servicios</a>
-        <a href="recursos.html">FAQ y recursos</a>
-        <a href="comunidades.html">Comunidades</a>
-        <a href="mi-mundo.html">Mi mundo</a>
-        <a href="creativo.html">Creativo</a>
-        <a href="trayectoria.html">Trayectoria</a>
-        <a href="perfil.html">Perfil</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
+    <div class="container footer-grid footer-grid-l3x">
+      <div><strong class="footer-mark">L3X</strong><p>Alex González · Lex. Tecnología, creatividad e iniciativa desde Barcelona.</p><p class="footer-mail"><a href="mailto:contactol3x@gmail.com">contactol3x@gmail.com</a></p><a class="button button-light button-sm" href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf">Descargar CV</a></div>
+      <nav aria-label="Portfolio"><b>Portfolio</b><a href="sobre-l3x.html">Sobre mí</a><a href="perfil.html">Perfil y CV</a><a href="formacion.html">Formación</a><a href="habilidades.html">Habilidades</a><a href="proyectos.html">Proyectos</a><a href="experiencia.html">Experiencia práctica</a><a href="servicios.html">Servicios</a></nav>
+      <nav aria-label="Universo L3X"><b>Universo</b><a href="lab.html">Laboratorio</a><a href="mi-mundo.html">Beyond the screen</a><a href="comunidades.html">Comunidades</a><a href="creativo.html">Creativo</a><a href="trayectoria.html">Trayectoria</a><a href="recursos.html">FAQ y recursos</a><a href="contacto.html">Contacto</a></nav>
+      <nav aria-label="Redes"><b>Redes</b><a href="https://github.com/l3xssj" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.twitch.tv/l3xssj" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a href="https://instagram.com/l3xssj" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://x.com/l3xssj" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.last.fm/user/L3xer_" target="_blank" rel="noopener noreferrer">Last.fm ↗</a><a href="https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
     </div>
-    <div class="container footer-base">
-      <span>© <span data-year>2026</span> LEX / L3X — Alex González Martos</span>
-      <a href="#top">Volver arriba ↑</a>
-    </div>
+    <div class="container footer-base"><span>© <span data-year>2026</span> LEX / L3X — Alex González</span><a href="#top">Volver arriba ↑</a></div>
   </footer>
 
   <script src="script.js"></script>
+  <script type="module" src="assets/l3x/pages.js"></script>
 </body>
 </html>

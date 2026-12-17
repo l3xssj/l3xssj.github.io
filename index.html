@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LEX / L3X — The Digital Universe · Alex González Martos</title>
-  <meta name="description" content="Alex González Martos (Lex / L3X): quién soy, mi perfil profesional, proyectos, 14 comunidades de Discord, mi mundo digital y mi trayectoria. Informática, tecnología y creación digital." />
+  <title>LEX / L3X — Alex González · Tecnología, creatividad e iniciativa</title>
+  <meta name="description" content="Alex González (Lex / L3X), Barcelona: portfolio y universo digital. Perfil profesional, CV, proyectos web, 14 comunidades de Discord, streaming, laboratorio creativo y lo que me mueve." />
   <meta name="theme-color" content="#050507" />
   <link rel="canonical" href="https://l3xssj.github.io/" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="LEX / L3X — The Digital Universe" />
   <meta name="twitter:description" content="Informática, web, 14 comunidades de Discord y audiovisual. Explora L3X OS, la terminal y el arcade." />
   <meta name="twitter:image" content="https://l3xssj.github.io/assets/img/proyecto-web-2026.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alex González Martos","alternateName":["Lex","L3X"],"url":"https://l3xssj.github.io/","email":"contactol3x@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://github.com/l3xssj","https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/","https://instagram.com/l3xssj","https://x.com/l3xssj","https://t.me/l3xssj"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alex González Martos","alternateName":["Lex","L3X"],"url":"https://l3xssj.github.io/","email":"contactol3x@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://github.com/l3xssj","https://www.linkedin.com/in/alex-gonz%C3%A1lez-martos-838162229/","https://instagram.com/l3xssj","https://x.com/l3xssj","https://t.me/l3xssj","https://www.twitch.tv/l3xssj","https://www.last.fm/user/L3xer_"]}</script>
   <script>
     /* Preferencias antes del primer pintado: sin parpadeos de tema ni intro forzada */
     (function (r) {
@@ -44,9 +44,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
   <link rel="stylesheet" href="assets/l3x/l3x.css" />
   <link rel="modulepreload" href="assets/l3x/core.js" />
+  <script type="module" src="assets/l3x/menu.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -86,10 +88,36 @@
       <button type="button" class="hud-btn" id="settings-btn" aria-label="Ajustes del sistema" data-tip="Ajustes">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
       </button>
-      <button type="button" class="hud-cmd" id="cmd-btn" aria-label="Command Center (Ctrl+K)"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <button type="button" class="hud-cmd" id="cmd-btn" aria-label="Ctrl K — Command Center"><kbd>Ctrl</kbd><kbd>K</kbd></button>
       <button type="button" class="hud-os" id="os-btn" data-cursor="BOOT">L3X OS</button>
+      <button type="button" class="hud-menu" id="menu-btn" aria-expanded="false" aria-controls="site-menu" data-cursor="MENU"><span class="hud-menu-ico" aria-hidden="true"><i></i><i></i></span><span data-i18n="menu.btn">Menú</span></button>
     </div>
   </header>
+
+
+  <!-- ═══════════ MENÚ PRINCIPAL ═══════════ -->
+  <nav class="site-menu" id="site-menu" aria-label="Menú principal" hidden>
+    <div class="sm-inner">
+      <ol class="sm-list">
+        <li><a href="#entrada"><span class="mono">01</span><b data-i18n="menu.home">Inicio</b></a></li>
+        <li><a href="sobre-l3x.html"><span class="mono">02</span><b data-i18n="menu.about">Sobre mí</b></a><small><a href="#identidad">Capítulo</a> · <a href="#perfil">Perfil en 30 s</a></small></li>
+        <li><a href="formacion.html"><span class="mono">03</span><b data-i18n="menu.edu">Formación</b></a></li>
+        <li><a href="habilidades.html"><span class="mono">04</span><b data-i18n="menu.skills">Habilidades</b></a></li>
+        <li><a href="proyectos.html"><span class="mono">05</span><b data-i18n="menu.projects">Proyectos</b></a><small><a href="comunidades.html">Discord</a> · <a href="creativo.html">Creativo</a> · <a href="experiencia.html">Experiencia</a></small></li>
+        <li><a href="lab.html"><span class="mono">06</span><b data-i18n="menu.lab">Laboratorio</b></a><small><a href="#arcade">Arcade</a> · <a href="#frecuencia">Frequency</a></small></li>
+        <li><a href="mi-mundo.html"><span class="mono">07</span><b data-i18n="menu.more">Más sobre mí</b></a><small><a href="#mi-mundo">Beyond the screen</a> · <a href="trayectoria.html">Trayectoria</a></small></li>
+        <li><a href="servicios.html"><span class="mono">08</span><b data-i18n="menu.services">Servicios</b></a></li>
+        <li><a href="contacto.html"><span class="mono">09</span><b data-i18n="menu.contact">Contacto</b></a></li>
+      </ol>
+      <div class="sm-side">
+        <a class="btn btn-primary" href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf" data-i18n="menu.cv">Descargar CV</a>
+        <a class="btn btn-ghost" href="perfil.html">CV online · ES / CA / EN</a>
+        <p class="mono sm-mail"><a href="mailto:contactol3x@gmail.com">contactol3x@gmail.com</a></p>
+        <p class="mono sm-soc"><a href="https://github.com/l3xssj" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.twitch.tv/l3xssj" target="_blank" rel="noopener noreferrer">Twitch</a> <a href="https://instagram.com/l3xssj" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://x.com/l3xssj" target="_blank" rel="noopener noreferrer">X</a> <a href="https://www.last.fm/user/L3xer_" target="_blank" rel="noopener noreferrer">Last.fm</a></p>
+        <p class="sm-note" data-i18n="menu.note">Las páginas interiores están en español.</p>
+      </div>
+    </div>
+  </nav>
 
   <!-- ═══════════ DOCK — navegación por capítulos ═══════════ -->
   <nav class="dock" id="dock" aria-label="Capítulos">
@@ -111,6 +139,8 @@
     <div><span>SESSION</span><b id="tm-time">00:00</b></div>
     <div><span>CHAPTERS</span><b id="tm-ch">1/9</b></div>
     <div><span>DISCOVERIES</span><b id="tm-disc">00/14</b></div>
+    <div><span data-i18n="tm.clock">HORA LOCAL</span><b id="tm-clock">--:--</b></div>
+    <div><span data-i18n="tm.status">ESTADO</span><b id="tm-net"><i class="tm-dot" aria-hidden="true"></i>L3X UNIVERSE · ONLINE</b></div>
   </aside>
 
   <main id="contenido">
@@ -122,33 +152,39 @@
 
       <div class="hero">
         <p class="hero-tag mono"><span class="blink">●</span> <span data-i18n="hero.tag">SEÑAL ESTABLE · BARCELONA 41.38°N 2.17°E</span></p>
-        <h1 id="hero-title" class="hero-title" aria-label="LEX / L3X — Alex González Martos">
+        <h1 id="hero-title" class="hero-title" aria-label="LEX — Alex González">
           <span class="ht-line ht-a" aria-hidden="true" data-split>LEX</span>
           <span class="ht-line ht-b" aria-hidden="true"><em>/</em><span data-split>L3X</span></span>
         </h1>
-        <p class="hero-name">Alex González Martos</p>
-        <p class="hero-roles mono" data-i18n="hero.roles">INFORMÁTICA / TECNOLOGÍA / CREACIÓN DIGITAL / CONTENIDO</p>
-        <p class="hero-lead" data-i18n="hero.lead">Me apasionan la informática y la tecnología. Ayudo con PCs, optimización y soluciones digitales, y creo proyectos online y contenido. Esta web cuenta quién soy, qué hago y hacia dónde voy.</p>
+        <p class="hero-name">LEX — ALEX GONZÁLEZ</p>
+        <p class="hero-claim" data-i18n="hero.claim">Tecnología, creatividad e iniciativa.</p>
+        <p class="hero-lead" data-i18n="hero.lead">Me gusta entender cómo funcionan las cosas, aprender sin parar y convertir ideas en proyectos digitales. Mezclo informática, tecnología y creatividad para construir, probar y seguir mejorando.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary magnetic" href="#perfil" data-i18n="hero.cta0">Mi perfil en 30 s</a>
-          <a class="btn btn-ghost magnetic" href="#identidad" data-i18n="hero.cta1">Explorar el universo</a>
-          <button type="button" class="btn btn-ghost magnetic" data-open="os" data-i18n="hero.cta2">Arrancar L3X OS</button>
+          <a class="btn btn-primary magnetic" href="#perfil" data-i18n="hero.cta0">Descubrir mi perfil</a>
+          <a class="btn btn-ghost magnetic" href="perfil.html" data-i18n="hero.cvbtn">Consultar mi CV</a>
+          <a class="btn btn-ghost magnetic" href="proyectos.html" data-i18n="hero.projects">Ver proyectos</a>
         </div>
-        <nav class="fastlane mono" aria-label="Acceso rápido">
-          <span data-i18n="hero.fast">¿EMPRESA? ACCESO DIRECTO →</span>
-          <a href="#perfil" data-i18n="hero.f1">Perfil</a>
-          <a href="#laboratorio" data-i18n="hero.f2">Proyectos</a>
-          <a href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download data-i18n="hero.cv">CV (PDF) ↓</a>
-          <a href="perfil.html?lang=en" lang="en">English profile ↗</a>
-          <a href="#conexion" data-i18n="hero.f3">Contacto</a>
+        <nav class="paths" aria-label="Dos formas de explorar">
+          <a class="path" href="#perfil" data-cursor="PRO">
+            <span class="path-k mono">01</span>
+            <span class="path-t"><b>PROFESSIONAL PORTFOLIO</b><small data-i18n="path.pro">Perfil, formación, habilidades, proyectos, CV y contacto</small></span>
+            <span class="path-ar" aria-hidden="true">→</span>
+          </a>
+          <a class="path path-u" href="#identidad" data-cursor="L3X">
+            <span class="path-k mono">02</span>
+            <span class="path-t"><b>EXPLORE L3X UNIVERSE</b><small data-i18n="path.uni">Mi historia, música, gaming, laboratorio y comunidad</small></span>
+            <span class="path-ar" aria-hidden="true">→</span>
+          </a>
         </nav>
       </div>
 
-      <ul class="hero-chips mono" aria-label="Datos clave">
-        <li style="--x:68%;--y:16%"><b>14</b> <span data-i18n="chip.discord">comunidades Discord</span></li>
-        <li style="--x:74%;--y:46%"><b data-i18n="chip.self">AUTODIDACTA</b> <span data-i18n="chip.study">PCs · web · contenido</span></li>
-        <li style="--x:64%;--y:74%"><b>WEB</b> <span>HTML · CSS · JS · WebGL</span></li>
-        <li style="--x:88%;--y:82%"><b>ES · CA · EN B2</b></li>
+      <ul class="hero-chips mono" aria-label="Áreas de interés y actividad">
+        <li style="--x:66%;--y:12%"><b>IT</b> <span>&amp; Systems</span></li>
+        <li style="--x:82%;--y:22%"><b>Digital</b> <span>Projects</span></li>
+        <li style="--x:70%;--y:34%"><b>Web</b> <span>&amp; Creative Design</span></li>
+        <li style="--x:84%;--y:46%"><b>Gaming</b> <span>&amp; Technology</span></li>
+        <li style="--x:64%;--y:58%"><b>Digital</b> <span>Communities</span></li>
+        <li style="--x:78%;--y:68%"><b>Audiovisual</b> <span>Creation</span></li>
       </ul>
       <p class="hero-hint mono" aria-hidden="true" data-i18n="hero.hint">el núcleo responde · pulsa · arrastra · o simplemente escribe</p>
       <a class="scroll-cue mono" href="#identidad"><i></i><span data-i18n="hero.scroll">DESCENDER</span></a>
@@ -197,7 +233,7 @@
         </div>
       </div>
 
-      <div class="morph" aria-label="Creo. Aprendo. Resuelvo.">
+      <div class="morph" role="img" aria-label="Creo. Aprendo. Resuelvo.">
         <span class="morph-word" data-words="CREO,APRENDO,RESUELVO" data-i18n-words="id.words" aria-hidden="true">CREO</span>
       </div>
     </section>
@@ -506,7 +542,6 @@
         <div class="mail-actions">
           <button type="button" class="btn btn-primary" data-copy="contactol3x@gmail.com" data-i18n="ct.copy">Copiar email</button>
           <a class="btn btn-ghost" id="ct-mail" href="mailto:contactol3x@gmail.com" data-i18n="ct.open">Abrir email</a>
-          <a class="btn btn-ghost" href="tel:+34683269557">683 26 95 57</a>
           <a class="btn btn-ghost" href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download>CV PDF ↓</a>
           <a class="btn btn-ghost" href="assets/cv/Alex-Gonzalez-CV-EN.pdf" download>CV EN ↓</a>
         </div>
@@ -534,7 +569,9 @@
       <a href="proyectos.html" data-i18n="ft.projects">Proyectos</a>
       <a href="habilidades.html" data-i18n="ft.skills">Habilidades</a>
       <a href="formacion.html" data-i18n="ft.edu">Formación</a>
-      <a href="experiencia.html" data-i18n="ft.services">Servicios</a>
+      <a href="servicios.html" data-i18n="ft.services2">Servicios</a>
+      <a href="experiencia.html">Experiencia práctica</a>
+      <a href="lab.html" data-i18n="ft.lab">Laboratorio</a>
       <a href="recursos.html" data-i18n="ft.faq">FAQ y recursos</a>
       <a href="comunidades.html" data-i18n="ft.dc">Comunidades</a>
       <a href="mi-mundo.html" data-i18n="ft.world">Mi mundo</a>
@@ -542,10 +579,13 @@
       <a href="trayectoria.html" data-i18n="ft.journey">Trayectoria</a>
       <a href="perfil.html" data-i18n="ft.profile">Perfil profesional</a>
       <a href="contacto.html" data-i18n="ft.contact">Contacto</a>
+      <a href="assets/cv/Alex-Gonzalez-CV-ES.pdf" download="Alex-Gonzalez-CV.pdf">CV ↓</a>
       <a href="https://github.com/l3xssj" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.twitch.tv/l3xssj" target="_blank" rel="noopener noreferrer">Twitch ↗</a>
+      <a href="https://www.last.fm/user/L3xer_" target="_blank" rel="noopener noreferrer">Last.fm ↗</a>
     </nav>
     <div class="foot-base mono">
-      <span>© <span data-year>2026</span> LEX / L3X — Alex González Martos</span>
+      <span>© <span data-year>2026</span> LEX / L3X — Alex González</span>
       <span class="foot-psst" data-i18n="ft.psst">psst… no hace falta ratón: escribe.</span>
       <button type="button" class="foot-pixel" id="foot-pixel" aria-label="?" data-cursor="?"></button>
     </div>
