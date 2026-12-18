@@ -1237,3 +1237,11 @@ main { position: relative; z-index: 1; }
 .ch-entry .hero-tag { margin-bottom: 16px; }
 @media (max-width: 860px) { .ch-entry .hero-title { font-size: clamp(72px, 25vw, 170px); } }
 .sm-open .dock, .sm-open .telemetry, .sm-open .hero-chips { opacity: 0; pointer-events: none; }
+
+/* ═══ Modo limpio: menos ruido, lo esencial a la vista ═══ */
+.telemetry, .hero-tag, .hero-hint, .scroll-cue, .hud-cmd, #sound-btn, .hud-chapter, .toast.disc { display: none !important; }
+.hero-cta a[href="#perfil"] { display: none; }
+@media (min-width: 900px) {
+  .dock a.is-active { display: inline-flex; width: auto; gap: 8px; padding: 0 14px; }
+  .dock a.is-active b { display: inline; font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+}

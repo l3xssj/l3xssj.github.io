@@ -1,5 +1,5 @@
 /* L3X — capa ligera para las páginas secundarias: mismo tema, atajos
-   (Ctrl+K, Ctrl+`), y grano. La barra inferior está en dock.js. */
+   (Ctrl+K, Ctrl+`), La barra inferior está en dock.js. */
 (function () {
   var r = document.documentElement, s = {};
   try { s = JSON.parse(localStorage.getItem('l3x:settings') || '{}') || {}; } catch (e) {}
@@ -9,10 +9,6 @@
   r.classList.add('l3x-sub');
   if (s.reduced) r.classList.add('reduced');
   if (s.large) r.style.fontSize = '112.5%';
-  function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
-  ready(function () {
-    var g = document.createElement('div'); g.className = 'l3x-grain'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g);
-  });
   addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); location.href = 'index.html#cmd'; }
     else if (e.ctrlKey && (e.key === '`' || e.code === 'Backquote')) { e.preventDefault(); location.href = 'index.html#terminal'; }
