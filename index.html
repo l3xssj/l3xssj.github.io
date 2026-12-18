@@ -47,8 +47,10 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" /></noscript>
   <link rel="stylesheet" href="assets/l3x/l3x.css" />
+  <link rel="stylesheet" href="assets/l3x/fm.css" />
   <link rel="modulepreload" href="assets/l3x/core.js" />
   <script type="module" src="assets/l3x/menu.js"></script>
+  <script type="module" src="assets/l3x/fm.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -100,12 +102,12 @@
     <div class="sm-inner">
       <ol class="sm-list">
         <li><a href="#entrada"><span class="mono">01</span><b data-i18n="menu.home">Inicio</b></a></li>
-        <li><a href="sobre-l3x.html"><span class="mono">02</span><b data-i18n="menu.about">Sobre mí</b></a><small><a href="#identidad">Capítulo</a> · <a href="#perfil">Perfil en 30 s</a></small></li>
+        <li><a href="sobre-l3x.html"><span class="mono">02</span><b data-i18n="menu.about">Sobre mí</b></a><small><a href="empresas.html">Para empresas</a> · <a href="#perfil">Perfil en 30 s</a> · <a href="ahora.html">Ahora</a></small></li>
         <li><a href="formacion.html"><span class="mono">03</span><b data-i18n="menu.edu">Formación</b></a></li>
         <li><a href="habilidades.html"><span class="mono">04</span><b data-i18n="menu.skills">Habilidades</b></a></li>
         <li><a href="proyectos.html"><span class="mono">05</span><b data-i18n="menu.projects">Proyectos</b></a><small><a href="comunidades.html">Discord</a> · <a href="creativo.html">Creativo</a> · <a href="experiencia.html">Experiencia</a></small></li>
         <li><a href="lab.html"><span class="mono">06</span><b data-i18n="menu.lab">Laboratorio</b></a><small><a href="#arcade">Arcade</a> · <a href="#frecuencia">Frequency</a></small></li>
-        <li><a href="mi-mundo.html"><span class="mono">07</span><b data-i18n="menu.more">Más sobre mí</b></a><small><a href="#mi-mundo">Beyond the screen</a> · <a href="trayectoria.html">Trayectoria</a></small></li>
+        <li><a href="mi-mundo.html"><span class="mono">07</span><b data-i18n="menu.more">Más sobre mí</b></a><small><a href="musica.html">Música · L3X FM</a> · <a href="gaming.html">Gaming</a> · <a href="setup.html">Setup</a> · <a href="trayectoria.html">Trayectoria</a> · <a href="bitacora.html">Bitácora</a></small></li>
         <li><a href="servicios.html"><span class="mono">08</span><b data-i18n="menu.services">Servicios</b></a></li>
         <li><a href="contacto.html"><span class="mono">09</span><b data-i18n="menu.contact">Contacto</b></a></li>
       </ol>
@@ -404,6 +406,8 @@
     </section>
 
     <!-- ═══════════ PORTAL · trama de puntos que se abre con el scroll ═══════════ -->
+    <section id="l3x-fm" data-l3x-fm></section>
+
     <section class="portal" id="portal" aria-labelledby="portal-title">
       <div class="portal-stick">
         <canvas class="portal-canvas" id="portal-canvas" aria-hidden="true"></canvas>
@@ -572,6 +576,12 @@
       <a href="servicios.html" data-i18n="ft.services2">Servicios</a>
       <a href="experiencia.html">Experiencia práctica</a>
       <a href="lab.html" data-i18n="ft.lab">Laboratorio</a>
+      <a href="musica.html">L3X FM</a>
+      <a href="gaming.html">Gaming</a>
+      <a href="setup.html">Setup</a>
+      <a href="ahora.html">Now</a>
+      <a href="bitacora.html">Changelog</a>
+      <a href="empresas.html">Recruiters</a>
       <a href="recursos.html" data-i18n="ft.faq">FAQ y recursos</a>
       <a href="comunidades.html" data-i18n="ft.dc">Comunidades</a>
       <a href="mi-mundo.html" data-i18n="ft.world">Mi mundo</a>
