@@ -1,6 +1,6 @@
 /* L3X — páginas secundarias generadas desde data.js (misma fuente que la web principal). */
-import { CASES, CATEGORIES, STATES, LAB, OFFER, AREAS } from './portfolio.js';
-import { LINKS } from './data.js';
+import { CASES, CATEGORIES, STATES, LAB, OFFER, AREAS, USES, LOG, BIZ_FAQ } from './portfolio.js';
+import { LINKS, PROFILE, TRAITS } from './data.js';
 import { DISCORD, DISCORD_CATS, VERIF, MYWORLD, CREATIVE, JOURNEY, GOALS, GOAL_STATUS, PROJECTS, STATUS } from './data.js';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -170,6 +170,23 @@ Object.assign(R, {
       msg.className = 'cf-status is-ok';
       msg.innerHTML = `Listo: se ha abierto tu aplicación de correo con el mensaje preparado. <b>Envíalo desde allí</b> para que me llegue. Si no se ha abierto nada, escríbeme a <a href="mailto:${LINKS.email}">${LINKS.email}</a>.`;
     });
+  },
+});
+Object.assign(R, {
+  setup() {
+    $('#uses-list').innerHTML = USES.map(u => `<article class="uses-card"><p class="mono uses-k">${esc(u.k)}</p><h3>${esc(u.n)}</h3><p>${esc(u.d)}</p><ul class="tags">${u.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+  },
+  ahora() {
+    $('#now-list').innerHTML = GOALS.map(g => `<article class="now-card now-${g.status}"><span class="pg-status">${esc(GOAL_STATUS[g.status].es)}</span><h3>${esc(g.t.es)}</h3><p>${esc(g.d.es)}</p></article>`).join('');
+  },
+  bitacora() {
+    $('#log-list').innerHTML = LOG.slice().reverse().map(l => `<li><p class="when">${esc(l.when)} · <b class="mono">${esc(l.v)}</b></p><h3>${esc(l.t)}</h3><p class="meta">${esc(l.d)}</p>${l.pr ? `<a class="pg-more" href="https://github.com/l3xssj/l3xssj.github.io/pull/${l.pr}" target="_blank" rel="noopener noreferrer">Ver cambios (PR ${l.pr}) ↗</a>` : ''}</li>`).join('');
+  },
+  empresas() {
+    const facts = [['Nombre', 'Alex González (Lex)'], ['Ubicación', PROFILE.city.es], ['Formación', 'ESO · Institut de Lliçà d’Amunt · 2016–2020'], ['Idiomas', PROFILE.languages.es], ['Busco', GOALS.find(g => g.id === 'career').d.es], ['Contacto', `<a href="mailto:${LINKS.email}">${LINKS.email}</a>`]];
+    $('#biz-facts').innerHTML = facts.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${k === 'Contacto' ? v : esc(v)}</dd></div>`).join('');
+    $('#biz-traits').innerHTML = TRAITS.es.map(x => `<li>${esc(x)}</li>`).join('');
+    $('#biz-faq').innerHTML = BIZ_FAQ.map(([q, a]) => `<details class="pg-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   },
 });
 R[document.body.dataset.page]?.();

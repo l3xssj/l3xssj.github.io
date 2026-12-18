@@ -29,7 +29,7 @@ const CASES = [
     role: 'Todo el proyecto: idea, diseño visual, estructura de contenidos, programación, pruebas y publicación.',
     process: ['05 / 2026 · Primera versión: un currículum online en GitHub Pages.', '10 / 2026 · Reconstrucción completa con nuevas páginas y estructura.', '12 / 2026 · Universo L3X: núcleo 3D, L3X OS, terminal, arcade y L3X WORLD.', '12 / 2026 · La web cuenta quién soy: perfil, capítulos, CV en ES/EN y nuevas páginas.'],
     result: 'Una web publicada y en uso, trilingüe en la portada (ES · CA · EN), con perfil profesional, CV descargable, archivo de comunidades y experimentos jugables.',
-    tools: ['VS Code', 'Git', 'GitHub', 'GitHub Pages', 'Navegador (DevTools)'],
+    tools: ['Git', 'GitHub', 'GitHub Pages', 'Navegador (DevTools)'],
     tech: ['HTML5', 'CSS3', 'JavaScript (módulos)', 'WebGL', 'Canvas', 'Web Audio'],
     shots: [{ src: 'assets/img/proyecto-web-2026.jpg', alt: 'Captura de la portada de la web L3X' }],
     links: [['Web en vivo', LINKS.web], ['Código en GitHub', LINKS.repo]] },
@@ -155,3 +155,35 @@ export const OFFER = [
 ];
 
 export const AREAS = ['Informática', 'Soporte técnico', 'Sistemas', 'Tecnología', 'Desarrollo web', 'Diseño digital', 'Comunidades digitales', 'Producción audiovisual'];
+
+/* Mi setup: solo herramientas que aparecen en proyectos o en el CV */
+export const USES = [
+  { k: 'SYS', n: 'Sistemas', d: 'Donde empieza todo: instalar, configurar y dejar el equipo a punto.', items: ['Windows', 'Linux · Ubuntu', 'Montaje de PC', 'Drivers y actualizaciones', 'Copias de seguridad'] },
+  { k: 'WEB', n: 'Desarrollo web', d: 'Con lo que está hecha esta web, sin frameworks pesados.', items: ['HTML5', 'CSS3', 'JavaScript', 'WebGL · Canvas', 'Web Audio', 'Git', 'GitHub', 'GitHub Pages'] },
+  { k: 'AV', n: 'Edición y diseño', d: 'Vídeo, imagen y sonido para mis propias piezas.', items: ['Premiere', 'After Effects', 'Sony Vegas', 'Photoshop', 'GIMP'] },
+  { k: 'TV', n: 'Streaming', d: 'Escenas, overlays e identidad para mis directos.', items: ['OBS Studio', 'Twitch'] },
+  { k: 'DSC', n: 'Comunidades', d: 'Lo que uso para montar y mantener servidores.', items: ['Discord', 'Bots de Discord', 'Onboarding', 'Verificación de miembros'] },
+  { k: 'AI', n: 'IA y herramientas nuevas', d: 'Me gusta probar apps y herramientas nuevas para crear y trabajar mejor.', items: ['Herramientas de IA', 'Automatizaciones'] },
+];
+
+/* Bitácora: 05 y 10/2026 del CV y de la web; diciembre, del historial de Git */
+export const LOG = [
+  { when: '05 / 2026', v: 'v0.1', t: 'Primera versión', d: 'Un currículum online en GitHub Pages. El punto de partida.' },
+  { when: '10 / 2026', v: 'v0.5', t: 'Reconstrucción completa', d: 'Nuevas páginas, nueva estructura y más proyectos.' },
+  { when: '16 / 12 / 2026', v: 'v0.9', t: 'Limpieza', d: 'Fuera una invitación de Discord caducada.' },
+  { when: '17 / 12 / 2026', v: 'v1.0', t: 'El universo L3X', d: 'Núcleo 3D, L3X OS, terminal, arcade y el archivo de 14 comunidades.', pr: 4 },
+  { when: '17 / 12 / 2026', v: 'v1.1', t: 'Portal y L3X WORLD', d: 'Portal en trama de puntos y un recorrido en siete pistas.', pr: 5 },
+  { when: '17 / 12 / 2026', v: 'v1.2', t: 'La web cuenta quién soy', d: 'Perfil en 30 segundos, ocho capítulos y CV en español e inglés.', pr: 6 },
+  { when: '17 / 12 / 2026', v: 'v1.3', t: 'Más páginas', d: 'Comunidades, Mi mundo, Creativo y Trayectoria.', pr: 7 },
+  { when: '17 / 12 / 2026', v: 'v2.0', t: 'L3X Universe 2.0', d: 'Menú nuevo, fichas de proyecto, laboratorio, servicios, formulario y página 404.', pr: 8 },
+  { when: '18 / 12 / 2026', v: 'v2.1', t: 'L3X FM y seis páginas', d: 'Mi playlist en un tocadiscos, y las páginas de Música, Gaming, Mi setup, Ahora, Bitácora y Para empresas.' },
+];
+
+export const BIZ_FAQ = [
+  ['¿Tienes experiencia laboral?', 'Mi experiencia está en proyectos propios: esta web, 14 servidores de Discord y la configuración y optimización de equipos. Estoy buscando mi primera oportunidad profesional.'],
+  ['¿Qué tipo de puesto buscas?', 'Atención al cliente y entornos tecnológicos o digitales: soporte, sistemas, web, diseño digital, comunidades o producción audiovisual. Sitios donde pueda aprender y aportar.'],
+  ['¿Qué formación tienes?', 'Educación Secundaria Obligatoria (ESO), 2016–2020, en el Institut de Lliçà d’Amunt. Lo demás lo he aprendido por mi cuenta, construyendo.'],
+  ['¿Qué nivel de inglés tienes?', 'B2. Estoy preparando el examen de nivel Advanced, que todavía no he aprobado.'],
+  ['¿Tienes carnet de conducir?', 'Todavía no: estoy preparando el examen.'],
+  ['¿Cómo te contacto?', 'Por correo a contactol3x@gmail.com o con el formulario de contacto. Respondo yo directamente.'],
+];
