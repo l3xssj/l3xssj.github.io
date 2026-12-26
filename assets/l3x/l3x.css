@@ -1245,3 +1245,4 @@ main { position: relative; z-index: 1; }
   .dock a.is-active { display: inline-flex; width: auto; gap: 8px; padding: 0 14px; }
   .dock a.is-active b { display: inline; font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
 }
+[data-l3x-fm]:empty { display: block; min-height: 100vh; }

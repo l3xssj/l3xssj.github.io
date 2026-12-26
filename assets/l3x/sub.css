@@ -262,7 +262,7 @@
 .pg-q[open] summary::after { content: "−"; }
 .pg-q p { margin: 0 0 18px; color: var(--soft); }
 #uses-list:empty, #now-list:empty, #log-list:empty, #biz-facts:empty { min-height: 60vh; }
-.fm[data-l3x-fm]:empty { min-height: 100vh; }
+[data-l3x-fm]:empty { display: block; min-height: 100vh; }
 
 /* ---------- Páginas legales (privacidad · aviso legal) ---------- */
 .legal { max-width: 760px; }
