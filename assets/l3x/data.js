@@ -120,7 +120,7 @@ export const DISCORD = [
     desc: { es: 'Servidor personal con identidad visual propia bajo el sello SSJ, anuncios estilizados y verificación media.',
       ca: 'Servidor personal amb identitat visual pròpia sota el segell SSJ, anuncis estilitzats i verificació mitjana.',
       en: 'Personal server with its own SSJ visual identity, styled announcements and medium verification.' } },
-].map((s, i) => ({ ...s, n: i + 1, url: s.code ? `https://discord.com/${s.code}` : null, icon: s.code ? `assets/img/discord/${s.code}.png` : null }));
+].map((s, i) => ({ ...s, n: i + 1, url: s.code ? `https://discord.com/${s.code}` : null, icon: s.code ? `assets/img/discord/${s.code}.webp` : null }));
 
 export const VERIF = {
   0: { es: 'Nivel 0 · Estándar', ca: 'Nivell 0 · Estàndard', en: 'Level 0 · Standard' },
